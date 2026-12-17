@@ -54,6 +54,25 @@ def summarize(folder, task, mode):
         "usage": {k: sum(u[k] for u in usage) for k in token_fields} if usage else None,
         "calls_with_observations": sum(c["observations"] > 0 for c in calls),
     }
+    if calls and all("pts_ms" in c for c in calls):
+        wakeups = {r["call"]: r for r in events if r["event"] == "wait_resume"}
+        details["timeline"] = []
+        for call in calls:
+            entry = {
+                k: call[k]
+                for k in (
+                    "call",
+                    "frame",
+                    "pts_ms",
+                    "action",
+                    "reply_frame",
+                    "changed_during_call",
+                    "observation_sources",
+                )
+            }
+            if wake := wakeups.get(call["call"]):
+                entry["resume"] = {k: wake[k] for k in ("reason", "frame", "wait_ms")}
+            details["timeline"].append(entry)
     if mode == "hybrid":
         counts = {
             k: sum(m.get(k, 0) for m in metrics)

@@ -65,6 +65,14 @@ export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
 uv run python -m benchmarks.osworld.decision_pair runs/pair --task 052
 ```
 
+### 复核等待原因
+
+默认日志按调用记录画面时间、回复时的帧号、观察文字的来源和年龄，以及请求前后的画面差异。设置 `wait_heartbeat_s = 10` 后，模型主动等待时会额外记录唤醒原因和等待毫秒数。若没有剩余调用就直接结束。
+
+如需在本机逐张核对，可在 agent 参数中加 `--review-dir .local/osworld/reviews/052-hybrid`，放在分隔符 `--` 之前。每轮使用新目录。每个任务代次下的 `001.png` 是第 1 次决策实际收到的画面，`001-source-0.png` 对应第 1 条观察文字的源帧。`001.json` 保存两者的帧号、时间、观察文字、动作种类和简短可见依据。源帧不在最近 20 帧内时不保存该图。指定该选项会在本机留下原始画面和文字，复核文件夹权限为 0700。不要把这些文件发布到仓库。
+
+配对报告只读取常规日志和评分文件。`timeline` 中的 `changed_during_call` 比较请求帧和回复到达时的最新帧。`resume.reason` 为 `changed` 时，画面已变化。为 `heartbeat` 时，达到等待上限。被守卫拦截后发给主机的 WAIT 由 `blocked` 另行统计。
+
 ## 数据权限与题单
 
 [本机清单](macos-inventory.json) · [版本和摘要](source.json) · [六题](streaming.json) · [全量 108 题](all.json)

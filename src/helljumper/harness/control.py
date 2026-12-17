@@ -71,9 +71,10 @@ def consistent(before, after, command):
 
 
 class Control:
-    def __init__(self, planner, goal, record, observer=None):
+    def __init__(self, planner, goal, record, observer=None, review=None):
         self.planner = planner
         self.observer = observer
+        self.review = review
         self.config = planner.config
         self.goal = goal
         self.record = record
@@ -192,8 +193,14 @@ class Control:
                     for ms, s, source in self.observations
                     if 0 <= frame.ms - ms <= 4000
                 ]
+        if self.review:
+            self.review.prepare(self.calls, frame, context.get("observations", ()))
         start = monotonic()
         reply = await self.planner.decide(frame.png, context)
+        latency = round((monotonic() - start) * 1000)
+        current = self.latest or frame
+        if self.review:
+            self.review.finish(self.calls, reply)
         self.record(
             {
                 "event": "decision",
@@ -201,12 +208,22 @@ class Control:
                 "model": self.config.model,
                 "provider": self.config.provider,
                 "frame": frame.number,
+                "pts_ms": frame.ms,
                 "call": self.calls,
                 "observations": len(context.get("observations", [])),
+                "observation_sources": [
+                    {"source": item["source"], "age_ms": frame.ms - item["ms"]}
+                    for item in context.get("observations", [])
+                ],
+                "reply_frame": current.number,
+                "changed_during_call": current.pixels.size != frame.pixels.size
+                or visible_change(
+                    wait_preview(frame.pixels), wait_preview(current.pixels)
+                ),
                 **({"stream": context["stream"]} if "stream" in context else {}),
                 "action": reply.action,
                 "usage": getattr(self.planner, "usage", {}),
-                "latency_ms": round((monotonic() - start) * 1000),
+                "latency_ms": latency,
             }
         )
         return reply
@@ -278,6 +295,15 @@ class Control:
                 and self.calls < self.config.max_calls
                 and self.config.wait_heartbeat_s
             ):
+                start = monotonic()
                 resumed = await self.wait_for_change(original)
-                self.record({"event": "wait_resume", "reason": resumed})
+                self.record(
+                    {
+                        "event": "wait_resume",
+                        "reason": resumed,
+                        "call": self.calls,
+                        "frame": self.latest.number,
+                        "wait_ms": round((monotonic() - start) * 1000),
+                    }
+                )
         await send(await self.fresh(last), None)

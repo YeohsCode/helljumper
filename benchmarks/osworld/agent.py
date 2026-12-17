@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import io
 import json
+from collections import deque
 from pathlib import Path
 
 from PIL import Image
@@ -25,14 +26,53 @@ SYSTEM = (
 )
 
 
-async def episode(reader, writer, backend, begin, log, planner=None):
+class Review:
+    """Optional, local-only evidence for individual OSWorld decisions."""
+
+    def __init__(self, folder):
+        folder.mkdir(mode=0o700, parents=True, exist_ok=False)
+        (folder / ".gitignore").write_text("*\n")
+        self.folder = folder
+        self.frames = deque(maxlen=20)
+
+    def capture(self, frame, payload):
+        self.frames.append((frame.frame, frame.pts_ms, payload))
+
+    def prepare(self, call, snapshot, observations):
+        stem = f"{call:03}"
+        (self.folder / f"{stem}.png").write_bytes(snapshot.png)
+        sources = []
+        for index, obs in enumerate(observations):
+            source = dict(obs)
+            for number, ms, data in reversed(self.frames):
+                if ms == obs["ms"]:
+                    name = f"{stem}-source-{index}.png"
+                    (self.folder / name).write_bytes(data)
+                    source.update(frame=number, image=name)
+                    break
+            sources.append(source)
+        self.pending = {
+            "frame": snapshot.number,
+            "ms": snapshot.ms,
+            "observations": sources,
+        }
+
+    def finish(self, call, reply):
+        stem = f"{call:03}"
+        row = dict(self.pending, action=reply.action, evidence=reply.evidence)
+        (self.folder / f"{stem}.json").write_text(json.dumps(row, ensure_ascii=False))
+
+
+async def episode(reader, writer, backend, begin, log, planner=None, review=None):
     generation = begin["generation"]
 
     def record(row):
         log.write(json.dumps(row) + "\n")
 
     control = (
-        Control(planner, begin["instruction"], record, backend) if planner else None
+        Control(planner, begin["instruction"], record, backend, review)
+        if planner
+        else None
     )
     if backend:
         await backend.instruct(
@@ -116,6 +156,8 @@ async def episode(reader, writer, backend, begin, log, planner=None):
                     raise ValueError("Unexpected desktop resolution")
                 frame = Frame(message["frame"], message["ms"], img.convert("RGB"))
             if control:
+                if review:
+                    review.capture(frame, payload)
                 control.update(
                     Snapshot(
                         frame.frame,
@@ -164,11 +206,13 @@ async def receive(reader):
     return json.loads(line)
 
 
-async def run(host, log_path, model, max_pixels, config):
+async def run(host, log_path, model, max_pixels, config, review_dir=None):
     if not host:
         raise ValueError("Pass the OSWorld host command after --")
     log_path.parent.mkdir(parents=True, exist_ok=True)
     planner = Planner(config) if config.mode != "direct" else None
+    if review_dir is not None and planner is None:
+        raise ValueError("Decision review requires planner or hybrid mode")
     if log_path.exists():
         raise FileExistsError(log_path)
     proc = await asyncio.create_subprocess_exec(
@@ -225,7 +269,14 @@ async def run(host, log_path, model, max_pixels, config):
                     break
                 if msg["kind"] != "begin":
                     raise ValueError("Expected episode")
-                await episode(proc.stdout, proc.stdin, backend, msg, log, planner)
+                review = (
+                    Review(review_dir / str(int(msg["generation"])))
+                    if review_dir
+                    else None
+                )
+                await episode(
+                    proc.stdout, proc.stdin, backend, msg, log, planner, review
+                )
                 proc.stdin.write(b'{"stopped":true}\n')
                 await proc.stdin.drain()
     finally:
@@ -250,6 +301,11 @@ async def run(host, log_path, model, max_pixels, config):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", type=Path, required=True)
+    parser.add_argument(
+        "--review-dir",
+        type=Path,
+        help="Opt in to local copies of decision screenshots, observer text and evidence",
+    )
     parser.add_argument(
         "--model",
         choices=["efficientstream-mlx", "qwen-frame"],
@@ -287,5 +343,6 @@ if __name__ == "__main__":
             args.model,
             args.max_pixels,
             config,
+            args.review_dir,
         )
     )

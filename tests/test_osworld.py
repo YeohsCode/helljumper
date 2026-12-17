@@ -213,3 +213,47 @@ def test_macos_review_reads_verified_source_without_execution(tmp_path):
     }
     path.write_bytes(b"unverified / invalid Python!")
     assert inspect_task(path, sha)["status"] == "hash_mismatch"
+
+
+def test_review_pairs_observer_and_planner_images_without_logging_text(tmp_path):
+    from helljumper.harness.control import Control, Snapshot
+    from helljumper.harness.decision import Config, Decision
+
+    review = agent.Review(tmp_path / "review")
+    rows = []
+    source = png((10, 20, 210, 110))
+    target = png((60, 150, 525, 458))
+    review.capture(SimpleNamespace(frame=12, pts_ms=3000), source)
+    review.capture(SimpleNamespace(frame=13, pts_ms=3250), target)
+
+    async def decide(image, context):
+        # Capture continues during a slow planner call. The source frame can expire.
+        review.frames.clear()
+        return Decision("WAIT", "", "private evidence")
+
+    c = Control(
+        SimpleNamespace(config=Config(), decide=decide),
+        "private goal",
+        rows.append,
+        review=review,
+    )
+    c.observe(
+        SimpleNamespace(
+            frame=12,
+            pts_ms=3000,
+            metrics={},
+            raw="private observation",
+            event="Observe",
+        )
+    )
+    snapshot = Snapshot(13, 3250, Image.open(io.BytesIO(target)).convert("RGB"), target)
+    c.update(snapshot)
+    asyncio.run(c.ask(snapshot))
+    assert (review.folder / "001.png").read_bytes() == target
+    assert (review.folder / "001-source-0.png").read_bytes() == source
+    details = json.loads((review.folder / "001.json").read_text())
+    assert details["observations"][0]["frame"] == 12
+    assert details["evidence"] == "private evidence"
+    assert "private goal" not in json.dumps(details)
+    assert rows[0]["observation_sources"] == [{"source": "spontaneous", "age_ms": 250}]
+    assert "private" not in json.dumps(rows)
