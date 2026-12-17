@@ -8,6 +8,8 @@ OSWorld 2.1 [完整题单](all.json)有 108 题，其中 82 题列入[无需外�
 
 ## 当前方案
 
+[052 同预算对照](052-terra-paired.json)已完成。两组各调用 GPT‑6.1 Terra 6 次，得分均为 0。单独决策组执行 1 次点击，混合组 6 次均等待。混合组每次都拿到了视频缓存追问文字，主动报告仍为 0。两组的决策中位耗时分别为 6.799 和 5.817 秒。
+
 在 Apple Silicon Mac 上使用 OrbStack，启动[官方 2.1 运行镜像](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/benchmark_releases/osworld-v2.1.json)和匹配的 Ubuntu x86 系统盘。Mac 端运行 Helljumper。Ubuntu 运行 Chrome 和桌面应用。Mac 运行官方任务初始化、对应的网站服务和评分代码。
 
 [本机实测](mac-docker-display.json)使用 M4 Pro、OrbStack 和已校验的 14.89 GB 官方系统盘归档。QEMU 默认 CPU 型号 `max` 下，GNOME Shell 两次因 LLVM 的 64 位代码生成错误退出。改为 `Nehalem-v1` 后，Ubuntu 桌面正常显示。端口只绑定到本机回环地址。

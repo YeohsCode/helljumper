@@ -54,6 +54,19 @@ uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "�
 
 ## 实测进展
 
+### OSWorld 2.1 第 052 题
+
+[同预算对照](benchmarks/osworld/052-terra-paired.json)使用相同的决策模型、来宾镜像和 6 次调用上限。两组均耗尽调用预算。
+
+| 模式 | 得分 | Terra 调用中位耗时 | 实际操作 | 总 token 数 |
+|---|---:|---:|---:|---:|
+| Terra 单独决策 | 0 | 6.80 秒 | 点击 1 次 | 53,179 |
+| EfficientStream + Terra | 0 | 5.82 秒 | 0 次 | 53,517 |
+
+本地模型编码了 170 帧，85 次更新全部静默。6 次规划请求都带上了视频缓存追问回答，Terra 全部选择等待。表中延迟只统计 Terra 调用，本地观察耗时另计。两轮运行后新增了等待画面变化的逻辑，设置 `wait_heartbeat_s = 0` 可以复现本轮的固定请求间隔。
+
+### 首轮记录
+
 [OSWorld 2.1 第 052 题](benchmarks/osworld/052-hybrid.json)首次混合运行得 **0 分**。本地模型编码了 538 帧，269 次更新全部静默。Terra 提出 5 次点击，实际执行 2 次，另外 3 次因画面变化被拦截。达到本轮 6 次调用上限后结束。单次决策耗时 14.56 至 54.50 秒。
 
 [评测环境](benchmarks/osworld/README.md)通过 Docker 和 QEMU 在 macOS 上运行 Ubuntu 来宾系统。模型权重和受限评测数据需要单独获取。Qwen3.5‑0.8B 用作单帧对照。

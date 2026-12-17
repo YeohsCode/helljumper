@@ -54,6 +54,19 @@ The default Codex transport reuses a single local process and opens an isolated 
 
 ## What works today
 
+### OSWorld 2.1 task 052
+
+[Matched runs](benchmarks/osworld/052-terra-paired.json) used the same model, guest image and six-call limit. Both exhausted that limit.
+
+| Mode | Score | Median Terra call | Executed actions | Total tokens |
+|---|---:|---:|---:|---:|
+| Terra alone | 0 | 6.80 s | 1 click | 53,179 |
+| EfficientStream + Terra | 0 | 5.82 s | 0 | 53,517 |
+
+The observer encoded 170 frames. It stayed silent on all 85 updates. Each of the six planning requests included a prompted answer from the video cache. Terra chose WAIT every time. The measured latency covers the Terra call, excluding local observation. The new wait-for-change behavior was added after these runs. Set `wait_heartbeat_s = 0` to reproduce their polling behavior.
+
+### Earlier run
+
 [OSWorld 2.1 task 052](benchmarks/osworld/052-hybrid.json) scored **0** in the first hybrid run. The observer encoded 538 frames and returned silence on all 269 updates. Terra proposed five clicks. Two executed and three were blocked after the screen changed. The run stopped at its six-call budget. Decision latency ranged from 14.56 to 54.50 seconds.
 
 The [benchmark setup](benchmarks/osworld/README.md) runs an Ubuntu guest via Docker and QEMU on macOS. Model weights and gated benchmark data are separate downloads. Qwen3.5‑0.8B is the single-frame comparison model.
