@@ -50,6 +50,8 @@ Edit [helljumper.toml](helljumper.toml) or override it with `--mode`, `--decisio
 
 In hybrid mode, the observer keeps processing frames during planning. The planner receives a screenshot per request. A changed target blocks the action. A completion claim triggers a separate review on a fresh frame. Optional speech input uses local whisper.cpp transcription and can interrupt planning.
 
+The default Codex transport reuses a single local process and opens an isolated thread for each decision. If the observer has no recent text, the agent asks a short question using the live video cache. Logs distinguish these answers from spontaneous events.
+
 ## What works today
 
 [OSWorld 2.1 task 052](benchmarks/osworld/052-hybrid.json) scored **0** in the first hybrid run. The observer encoded 538 frames and returned silence on all 269 updates. Terra proposed five clicks. Two executed and three were blocked after the screen changed. The run stopped at its six-call budget. Decision latency ranged from 14.56 to 54.50 seconds.

@@ -57,6 +57,7 @@ class Config:
     provider: str = "codex"
     model: str = "gpt-6.1-terra"
     codex_bin: str = ""
+    codex_transport: str = "stdio"
     timeout_s: float = 60
     interval_s: float = 1
     max_calls: int = 16
@@ -69,7 +70,8 @@ class Config:
 
     def __post_init__(self):
         if (
-            not isinstance(self.codex_bin, str)
+            self.codex_transport not in ("stdio", "exec")
+            or not isinstance(self.codex_bin, str)
             or not isinstance(self.model, str)
             or type(self.max_calls) is not int
             or any(
@@ -122,6 +124,8 @@ class Decision:
 class Planner:
     def __init__(self, config):
         self.config = config
+        self.session = None
+        self.usage = {}
         if config.provider == "openai" and not os.getenv("OPENAI_API_KEY"):
             raise RuntimeError("The openai provider requires OPENAI_API_KEY")
         if config.provider == "codex":
@@ -134,10 +138,22 @@ class Planner:
             if not self.binary:
                 raise RuntimeError("Set decision.codex_bin to an installed Codex CLI")
 
+            if config.codex_transport == "stdio":
+                from .codex_stdio import CodexStdio
+
+                self.session = CodexStdio(self.binary, config.model)
+
+    async def close(self):
+        if self.session:
+            await self.session.close()
+
     async def decide(self, png, context):
         prompt = RULES + "\n" + json.dumps(context, ensure_ascii=False)
         async with asyncio.timeout(self.config.timeout_s):
-            if self.config.provider == "codex":
+            if self.session:
+                result = await self.session.decide(png, RULES, context, SCHEMA)
+                self.usage = self.session.usage
+            elif self.config.provider == "codex":
                 result = await self._codex(png, prompt)
             else:
                 result = await asyncio.to_thread(self._responses, png, prompt)

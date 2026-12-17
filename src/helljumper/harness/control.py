@@ -57,8 +57,9 @@ def consistent(before, after, command):
 
 
 class Control:
-    def __init__(self, planner, goal, record):
+    def __init__(self, planner, goal, record, observer=None):
         self.planner = planner
+        self.observer = observer
         self.config = planner.config
         self.goal = goal
         self.record = record
@@ -97,7 +98,39 @@ class Control:
             not in {"none", "null", "noop", "no_op", "no action"}
             and event.event not in ("Silence", "Standby")
         ):
-            self.observations.append((event.pts_ms, event.raw[:256]))
+            self.observations.append((event.pts_ms, event.raw[:256], "spontaneous"))
+
+    async def supplement(self):
+        if self.observer is None or self.config.mode != "hybrid":
+            return
+        if self.observations and self.latest.ms - self.observations[-1][0] <= 4000:
+            return
+        start = monotonic()
+        try:
+            async with asyncio.timeout(2.5):
+                result = await self.observer.probe(self.reset_frame)
+        except TimeoutError:
+            self.record({"event": "probe", "status": "timeout"})
+            return
+        if result is None:
+            return
+        number, ms, text = result
+        text = text.strip()
+        status = "accepted"
+        if number < self.reset_frame or not 0 <= self.latest.ms - ms <= 2500:
+            status = "stale"
+        elif not text or text.startswith(("</Silence>", "</Standby>")):
+            status = "empty"
+        else:
+            self.observations.append((ms, text[:256], "prompted"))
+        self.record(
+            {
+                "event": "probe",
+                "frame": number,
+                "status": status,
+                "latency_ms": round((monotonic() - start) * 1000),
+            }
+        )
 
     async def fresh(self, after, ack=0):
         while (
@@ -127,8 +160,8 @@ class Control:
                     stream["last_refresh_ms"] = self.refresh_ms
                 context["stream"] = stream
                 context["observations"] = [
-                    {"ms": ms, "text": s}
-                    for ms, s in self.observations
+                    {"ms": ms, "text": s, "source": source}
+                    for ms, s, source in self.observations
                     if 0 <= frame.ms - ms <= 4000
                 ]
         start = monotonic()
@@ -144,6 +177,7 @@ class Control:
                 "observations": len(context.get("observations", [])),
                 **({"stream": context["stream"]} if "stream" in context else {}),
                 "action": reply.action,
+                "usage": getattr(self.planner, "usage", {}),
                 "latency_ms": round((monotonic() - start) * 1000),
             }
         )
@@ -158,7 +192,9 @@ class Control:
         last = -1
         previous = None
         while self.calls < self.config.max_calls:
-            original = await self.fresh(last)
+            await self.fresh(last)
+            await self.supplement()
+            original = self.latest
             reply = await self.ask(original)
             current = await self.fresh(original.number)
             reason = None

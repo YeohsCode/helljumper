@@ -31,7 +31,9 @@ async def episode(reader, writer, backend, begin, log, planner=None):
     def record(row):
         log.write(json.dumps(row) + "\n")
 
-    control = Control(planner, begin["instruction"], record) if planner else None
+    control = (
+        Control(planner, begin["instruction"], record, backend) if planner else None
+    )
     if backend:
         await backend.instruct(
             UserCommand(
@@ -195,6 +197,9 @@ async def run(host, log_path, model, max_pixels, config):
                             "mode": config.mode,
                             "provider": config.provider,
                             "model": config.model,
+                            "codex_transport": config.codex_transport
+                            if config.provider == "codex"
+                            else None,
                             "max_calls": config.max_calls,
                             "timeout_s": config.timeout_s,
                             "interval_s": config.interval_s,
@@ -231,6 +236,8 @@ async def run(host, log_path, model, max_pixels, config):
                 pass
 
         pending = asyncio.create_task(discard())
+        if planner:
+            await planner.close()
         if started:
             await backend.close()
         await pending

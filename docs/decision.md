@@ -14,6 +14,7 @@
 [decision]
 mode = "hybrid"
 provider = "codex"
+codex_transport = "stdio"
 model = "gpt-6.1-terra"
 timeout_s = 60
 interval_s = 1.0
@@ -21,11 +22,17 @@ max_calls = 16
 ```
 
 - 通过 `--config` 指定配置文件。`--mode`、`--decision-provider`、`--decision-model` 和 `--max-calls` 覆盖对应配置。OSWorld 的 `--model` 仅选择本地后端。
-- `codex` 使用现有登录和 [Codex 非交互式调用](https://developers.openai.com/codex/noninteractive)。优先选择 ChatGPT 桌面版自带的 Codex，再查找 PATH。可在配置中用 `codex_bin` 明确指定可执行文件。每次单独发起只读、临时、无网页搜索和 shell 的请求，使用 JSON Schema 约束动作。版本或权限不支持时报告错误，不切换模型。
+- `codex` 使用现有登录。默认的 `stdio` 通过 [Codex App Server](https://developers.openai.com/codex/app-server/) 在整个运行期间复用一个进程。每次决策创建独立的临时会话，完成后取消订阅。可切换为 `codex_transport = "exec"`，每次通过 [Codex 非交互命令](https://developers.openai.com/codex/noninteractive) 启动新进程。优先选择 ChatGPT 桌面版自带的 Codex，再查找 PATH。可在配置中用 `codex_bin` 明确指定可执行文件。每次单独发起只读、临时、无网页搜索和 shell 的请求，使用 JSON Schema 约束动作。版本或权限不支持时报告错误，不切换模型。
 - `openai` 使用 [Responses API](https://developers.openai.com/api/docs/quickstart)，从进程环境读取 `OPENAI_API_KEY`，请求设置 `store=false`。两种方式都要求所选模型支持图片理解和结构化输出。
 - 每个任务最多调用 `max_calls` 次，完成复核也占一次。每轮只保留一个在途请求，避免连续帧触发并行计费。Codex 进程启动和上下文开销计入延迟。
 
-**发送范围**　hybrid 和 planner 会把任务文字、选定的窗口或来宾桌面图片、最近动作及状态送到所选服务。hybrid 还会发送近期观察摘要、最新观察的帧号、事件类型和延迟、上次页面刷新时间及两次规划之间的丢帧数。即使没有文字观察，规划器仍可看图。图片和动作历史可能包含敏感信息。Codex 路径在临时目录生成一张 PNG 和结构化结果，调用退出时清理。Helljumper 决策日志只记录动作种类、来源帧、耗时和拒绝类别。语音仅在指定语音模型后采集，本地转写的最终指令会进入模型请求。
+**发送范围**　hybrid 和 planner 会把任务文字、选定的窗口或来宾桌面图片、最近动作及状态送到所选服务。hybrid 还会发送近期观察摘要、最新观察的帧号、事件类型和延迟、上次页面刷新时间及两次规划之间的丢帧数。即使没有文字观察，规划器仍可看图。图片和动作历史可能包含敏感信息。stdio 通过进程管道传图。exec 在临时目录生成一张 PNG 和结构化结果，调用退出时清理。决策日志记录动作种类、来源帧、观察统计、耗时、拒绝类别和服务返回的 token 用量。语音仅在指定语音模型后采集，本地转写的最终指令会进入模型请求。
+
+## 观察器静默时如何处理
+
+流式模型每次原始输出保留在事件统计中。连续四秒没有可用文字，或者切换页面后旧事件已清空时，在下一次规划前询问本地模型当前界面可见的内容。追问使用 [stream_question](../src/helljumper/models/efficientstream_mlx.py) 复制当前视频上下文，在独立缓存中解码至多 28 个 token，不重复编码截图。超过 2.5 秒、早于当前页面或来自已取消指令的结果直接丢弃。
+
+规划器接收的文字标明来源。`spontaneous` 表示主动报告，`prompted` 表示追问回答。追问的接受计数代表文本通过时间和非空检查，内容准确度需要对照画面评估。完成复核只看最新截图和任务目标。
 
 ## Mac 单窗口
 

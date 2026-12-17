@@ -202,6 +202,33 @@ class Backend:
             if event.generation == self.command.generation and not self.stop.is_set():
                 yield event
 
+    async def probe(self, minimum_frame):
+        """Read the latest committed stream state on the same worker as update()."""
+        if self.name != "efficientstream-mlx" or self.closed:
+            return None
+        stop = self.stop
+        generation = self.command.generation
+
+        def branch():
+            if (
+                stop.is_set()
+                or not self.previous_chunk
+                or self.previous_chunk[0] != generation
+            ):
+                return None
+            frame = self.engine.last_frame
+            if frame is None or frame.frame < minimum_frame:
+                return None
+            text = self.engine.stream_question(
+                "Describe the current screen in one short phrase. Include one visible "
+                "label if legible. Do not suggest actions or infer success.",
+                limit=28,
+            )
+            return frame.frame, frame.pts_ms, text
+
+        answer = await self.loop.run_in_executor(self.worker, branch)
+        return None if stop.is_set() else answer
+
     async def drain(self):
         await self.inbox.join()
         if self.fault:

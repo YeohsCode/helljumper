@@ -166,3 +166,89 @@ def test_voice_barge_in_and_final_without_device(monkeypatch, tmp_path):
         ("partial", "打开"),
         ("final", "打开文档"),
     ]
+
+
+def test_silent_observer_probes_live_state_and_discards_stale_text():
+    async def run():
+        probe = AsyncMock(side_effect=[(2, 200, "old"), (5, 500, "ready")])
+        planner = SimpleNamespace(
+            config=Config(), decide=AsyncMock(return_value=Decision("WAIT", "", ""))
+        )
+        log = []
+        c = Control(planner, "task", log.append, SimpleNamespace(probe=probe))
+        c.update(Snapshot(6, 600, Image.new("RGB", (2, 2)), b"png"))
+        c.observe(
+            SimpleNamespace(
+                frame=4,
+                pts_ms=400,
+                event="Silence",
+                metrics={"page_refresh": True},
+                raw="",
+            )
+        )
+        await c.supplement()
+        assert not c.observations and log[-1]["status"] == "stale"
+        await c.supplement()
+        await c.supplement()
+        assert probe.await_count == 2
+        await c.ask(c.latest)
+        assert planner.decide.call_args.args[1]["observations"] == [
+            {"ms": 500, "source": "prompted", "text": "ready"}
+        ]
+        assert "ready" not in json.dumps(log)
+
+    asyncio.run(run())
+
+
+def test_stdio_plans_in_distinct_threads_and_rejects_model_substitution():
+    import pytest
+
+    from helljumper.harness.codex_stdio import CodexStdio
+
+    async def run():
+        server = CodexStdio("unused", "vision")
+        server.temp = SimpleNamespace(name="/tmp", cleanup=lambda: None)
+        server.proc = SimpleNamespace(returncode=0, communicate=AsyncMock())
+        server.start = AsyncMock()
+        server.request = AsyncMock(
+            side_effect=[
+                {"model": "vision", "thread": {"id": "a"}},
+                {"turn": {"id": "1"}},
+                {},
+                {"model": "vision", "thread": {"id": "b"}},
+                {"turn": {"id": "2"}},
+                {},
+                {"model": "other", "thread": {"id": "c"}},
+            ]
+        )
+        events = []
+        for tid, turn in [("a", "1"), ("b", "2")]:
+            events.extend(
+                [
+                    {
+                        "method": "item/completed",
+                        "params": {
+                            "threadId": tid,
+                            "turnId": turn,
+                            "item": {"type": "agentMessage", "text": tid},
+                        },
+                    },
+                    {
+                        "method": "turn/completed",
+                        "params": {
+                            "threadId": tid,
+                            "turn": {"id": turn, "status": "completed"},
+                        },
+                    },
+                ]
+            )
+        server.receive = AsyncMock(side_effect=events)
+        for value in ["a", "b"]:
+            assert await server.decide(b"abc", "rules", {}, {}) == value
+        calls = server.request.call_args_list
+        assert all(calls[i].args[1]["ephemeral"] for i in [0, 3])
+        assert [calls[i].args[1]["threadId"] for i in [1, 4]] == ["a", "b"]
+        with pytest.raises(RuntimeError, match="different decision model"):
+            await server.decide(b"abc", "rules", {}, {})
+
+    asyncio.run(run())

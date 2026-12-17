@@ -192,7 +192,7 @@ async def assist(args, emit):
         scheduler = ChunkScheduler(4, 500)
         if observer:
             await observer.instruct(UserCommand(generation, goal))
-        active = Control(planner, goal, record)
+        active = Control(planner, goal, record, observer)
         active.calls = calls
         running = group.create_task(active.run(send))
 
@@ -240,5 +240,6 @@ async def assist(args, emit):
                 task.cancel()
             await interrupt()
     finally:
+        await planner.close()
         if observer:
             await observer.close()

@@ -1,0 +1,157 @@
+"""A process per planner and an independent ephemeral thread per decision."""
+
+import asyncio
+import base64
+import json
+import os
+import tempfile
+import tomllib
+from pathlib import Path
+
+
+def isolated_flags():
+    flags = ["-c", 'web_search="disabled"', "-c", "project_doc_max_bytes=0"]
+    for name in (
+        "apps",
+        "shell_tool",
+        "plugins",
+        "computer_use",
+        "hooks",
+        "memories",
+        "multi_agent",
+    ):
+        flags.extend(["--disable", name])
+    # The app server has no --ignore-user-config. Disable configured MCP servers
+    # for this child only. Never pass their commands, URLs or secrets on argv.
+    home = Path(os.getenv("CODEX_HOME") or Path.home() / ".codex")
+    config = home / "config.toml"
+    if config.is_file():
+        for name in tomllib.loads(config.read_text()).get("mcp_servers", {}):
+            if not name.replace("-", "").replace("_", "").isalnum():
+                raise ValueError("Use codex_transport=exec for complex MCP names")
+            flags.extend(["-c", f"mcp_servers.{name}.enabled=false"])
+    return flags
+
+
+class CodexStdio:
+    def __init__(self, binary, model):
+        self.binary, self.model = binary, model
+        self.proc = self.temp = None
+        self.seq = 0
+        self.usage = {}
+
+    async def close(self):
+        if self.proc:
+            if self.proc.returncode is None:
+                self.proc.kill()
+            await self.proc.communicate()
+            self.proc = None
+        if self.temp:
+            self.temp.cleanup()
+            self.temp = None
+
+    async def send(self, message):
+        self.proc.stdin.write(json.dumps(message, ensure_ascii=False).encode() + b"\n")
+        await self.proc.stdin.drain()
+
+    async def receive(self):
+        line = await self.proc.stdout.readline()
+        if not line:
+            raise RuntimeError(
+                "Codex app-server disconnected. Check CLI version or use codex_transport=exec."
+            )
+        msg = json.loads(line)
+        if "id" in msg and "method" in msg:
+            raise RuntimeError("Unexpected Codex server request. Action cancelled.")
+        return msg
+
+    async def request(self, method, params):
+        self.seq += 1
+        await self.send({"id": self.seq, "method": method, "params": params})
+        while True:
+            msg = await self.receive()
+            if msg.get("id") == self.seq:
+                if "error" in msg:
+                    code = msg["error"].get("code")
+                    raise RuntimeError(f"Codex {method} failed ({code})")
+                return msg["result"]
+
+    async def start(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="hj-planner-")
+        self.proc = await asyncio.create_subprocess_exec(
+            self.binary,
+            "app-server",
+            "--stdio",
+            *isolated_flags(),
+            cwd=self.temp.name,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.DEVNULL,
+            limit=32 * 1024**2,
+        )
+        await self.request(
+            "initialize", {"clientInfo": {"name": "helljumper", "version": "0.1.0"}}
+        )
+        await self.send({"method": "initialized"})
+
+    async def decide(self, png, rules, context, schema):
+        try:
+            if not self.proc:
+                await self.start()
+            self.usage = {}
+            thread = await self.request(
+                "thread/start",
+                {
+                    "model": self.model,
+                    "sandbox": "read-only",
+                    "approvalPolicy": "never",
+                    "baseInstructions": rules,
+                    "ephemeral": True,
+                    "cwd": self.temp.name,
+                },
+            )
+            if thread["model"] != self.model:
+                raise RuntimeError("Codex returned a different decision model")
+            tid = thread["thread"]["id"]
+            result = await self.request(
+                "turn/start",
+                {
+                    "threadId": tid,
+                    "effort": "low",
+                    "outputSchema": schema,
+                    "input": [
+                        {
+                            "type": "text",
+                            "text": json.dumps(context, ensure_ascii=False),
+                        },
+                        {
+                            "type": "image",
+                            "url": "data:image/png;base64,"
+                            + base64.b64encode(png).decode(),
+                        },
+                    ],
+                },
+            )
+            turn_id = result["turn"]["id"]
+            answer = None
+            while True:
+                message = await self.receive()
+                p = message.get("params") or {}
+                if p.get("threadId") != tid or p.get("turnId", turn_id) != turn_id:
+                    continue
+                method = message.get("method")
+                if method == "thread/tokenUsage/updated":
+                    self.usage = p["tokenUsage"]["last"]
+                elif method == "item/completed" and p["item"]["type"] == "agentMessage":
+                    answer = p["item"]["text"]
+                elif method == "turn/completed" and p["turn"]["id"] == turn_id:
+                    if p["turn"]["status"] != "completed" or not answer:
+                        raise RuntimeError(
+                            "Codex returned no completed decision. Check model access."
+                        )
+                    break
+            await self.request("thread/unsubscribe", {"threadId": tid})
+            return answer
+        except BaseException:
+            await self.close()
+            raise
