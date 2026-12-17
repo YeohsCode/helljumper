@@ -1,0 +1,227 @@
+import asyncio
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+
+from helljumper.contracts import UserCommand, VisualEvent
+from helljumper.models.mock import Mock
+
+
+def load(name, window_ms, bits=16, max_pixels=230400, reuse_visual=False):
+    if name == "mock":
+        if bits != 16:
+            raise ValueError("Mock has no weight precision")
+        return Mock()
+    from helljumper.models.weights import verify
+    from helljumper.platforms.macos.memory import require_headroom
+
+    path = verify(name)
+    require_headroom()
+    from helljumper.models.efficientstream_mlx import Engine
+
+    return Engine(
+        name,
+        path,
+        window_ms,
+        bits=bits,
+        max_pixels=max_pixels,
+        reuse_visual=reuse_visual,
+    )
+
+
+class Backend:
+    """All lifecycle and submit calls run on one event loop. Only the worker touches MLX."""
+
+    def __init__(
+        self, name, *, bits=16, max_pixels=230400, reuse_visual=False, bridge_ms=0
+    ):
+        self.bridge_ms = bridge_ms
+        self.previous_chunk = None
+        self.max_pixels = max_pixels
+        self.reuse_visual = reuse_visual
+        self.bits = bits
+        self.name = name
+        self.command = UserCommand(0, "")
+        self.stop = threading.Event()
+        self.closed = False
+        self.fault = None
+        self.reset = "session_start"
+
+    async def start(self, config):
+        if config.capacity < 1:
+            raise ValueError("queue capacity must be positive")
+        self.config = config
+        self.loop = asyncio.get_running_loop()
+        self.inbox = asyncio.Queue(config.capacity)
+        self.outbox = asyncio.Queue()
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inference")
+        try:
+            self.engine = await self.loop.run_in_executor(
+                self.worker,
+                load,
+                self.name,
+                config.window_ms,
+                self.bits,
+                self.max_pixels,
+                self.reuse_visual,
+            )
+        except BaseException:
+            self.worker.shutdown()
+            raise
+        self.task = asyncio.create_task(self._run())
+
+    def _event(self, chunk, cmd, kind, metrics, raw=None):
+        last = chunk.frames[-1]
+        self.outbox.put_nowait(
+            VisualEvent(
+                self.config.session,
+                cmd.generation,
+                self.name,
+                kind,
+                last.window,
+                last.frame,
+                last.pts_ms,
+                chunk.start_ms,
+                chunk.end_ms,
+                metrics,
+                raw,
+            )
+        )
+
+    async def append(self, chunk):
+        if self.closed or self.stop.is_set():
+            raise RuntimeError("Session inactive")
+        if self.fault:
+            raise self.fault
+        if not chunk.frames:
+            raise ValueError("Empty chunk")
+        if self.inbox.full():
+            # Flush the stale backlog together so the next retained chunk starts a new epoch.
+            lost_reset = None
+            while not self.inbox.empty():
+                dropped, cmd, _, _ = self.inbox.get_nowait()
+                self.inbox.task_done()
+                if dropped.reset and dropped.reset != "backpressure":
+                    lost_reset = dropped.reset
+                self._event(
+                    dropped,
+                    cmd,
+                    "gap",
+                    {"reason": "backpressure", "dropped": len(dropped.frames)},
+                )
+            self.reset = (lost_reset if self.bridge_ms else None) or "backpressure"
+        if self.reset:
+            chunk = replace(chunk, reset=chunk.reset or self.reset)
+            self.reset = None
+        self.inbox.put_nowait((chunk, self.command, self.stop, time.monotonic_ns()))
+
+    async def instruct(self, command):
+        if command.generation <= self.command.generation or self.closed:
+            raise ValueError("Generation must advance")
+        await self.cancel(self.command.generation)
+        self.command = command
+        self.stop = threading.Event()
+
+    async def cancel(self, generation):
+        if generation != self.command.generation:
+            return
+        self.stop.set()
+        while not self.inbox.empty():
+            self.inbox.get_nowait()
+            self.inbox.task_done()
+        self.reset = "new_task"
+
+    def _update(self, chunk, command, stop):
+        start = time.monotonic_ns()
+        # A short queue gap need not erase the user goal and visual context.
+        # Window switches, task changes and explicit discontinuities always reset.
+        prev = self.previous_chunk
+        first = chunk.frames[0]
+        bridged = (
+            self.bridge_ms > 0
+            and chunk.reset == "backpressure"
+            and prev is not None
+            and prev[0] == command.generation
+            and prev[1] == first.window
+            and prev[2] == first.pixels.size
+            and prev[3] == first.scale
+            and not first.discontinuity
+            and 0 < first.pts_ms - prev[4] <= self.bridge_ms
+        )
+        if bridged:
+            chunk = replace(chunk, reset=None)
+        if chunk.reset:
+            self.engine.reset()
+        kind, raw, metrics = self.engine.update(chunk, command, stop)
+        last = chunk.frames[-1]
+        self.previous_chunk = (
+            command.generation,
+            last.window,
+            last.pixels.size,
+            last.scale,
+            last.pts_ms,
+        )
+        if bridged:
+            metrics["bridged_gap_ms"] = first.pts_ms - prev[4]
+        metrics.update(
+            update_ms=round((time.monotonic_ns() - start) / 1e6, 3),
+            frames=[f.frame for f in chunk.frames],
+            idle_frames=sum(f.idle for f in chunk.frames),
+            complete=chunk.complete,
+            reset=chunk.reset,
+        )
+        return kind, raw, metrics, start
+
+    async def _run(self):
+        while True:
+            item = await self.inbox.get()
+            try:
+                if item is None:
+                    return
+                chunk, cmd, stop, submit = item
+                if stop.is_set() or self.fault:
+                    continue
+                kind, raw, metrics, start = await self.loop.run_in_executor(
+                    self.worker, self._update, chunk, cmd, stop
+                )
+                if not stop.is_set():
+                    metrics.update(
+                        queue_ms=round((start - submit) / 1e6, 3),
+                        sealed_ns=submit,
+                        event_ns=time.monotonic_ns(),
+                    )
+                    self._event(chunk, cmd, kind, metrics, raw)
+            except Exception as error:  # noqa: BLE001 - propagate worker errors on drain
+                self.fault = error
+            finally:
+                self.inbox.task_done()
+
+    async def events(self):
+        while (event := await self.outbox.get()) is not None:
+            if event.generation == self.command.generation and not self.stop.is_set():
+                yield event
+
+    async def drain(self):
+        await self.inbox.join()
+        if self.fault:
+            raise self.fault
+
+    def _release(self):
+        self.engine.reset()
+        self.engine = None
+
+    async def close(self):
+        if self.closed:
+            return
+        self.closed = True
+        try:
+            await self.inbox.join()
+            self.inbox.put_nowait(None)
+            await self.task
+            await self.loop.run_in_executor(self.worker, self._release)
+        finally:
+            self.worker.shutdown()
+            self.outbox.put_nowait(None)
+        if self.fault:
+            raise self.fault

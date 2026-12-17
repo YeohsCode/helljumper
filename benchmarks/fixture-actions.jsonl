@@ -1,0 +1,4 @@
+{"case": "open", "passed": true, "actions": 1, "details": ["detail_B"], "ready_to_detail_ms": 652.0, "ready_to_verify_ms": 700.1, "ready_to_dispatch_ms": null}
+{"case": "retarget", "passed": true, "actions": 1, "details": ["detail_C"], "ready_to_detail_ms": 651.9, "ready_to_verify_ms": 699.9, "ready_to_dispatch_ms": 651.4}
+{"case": "stop", "passed": true, "actions": 0, "details": []}
+{"case": "retry", "passed": true, "actions": 0, "details": []}

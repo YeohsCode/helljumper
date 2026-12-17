@@ -1,0 +1,26 @@
+{
+  "status": "paired",
+  "interface_order": [
+    "Helljumper-efficientstream-mlx-921600",
+    "Helljumper-qwen-frame-921600"
+  ],
+  "different_interfaces": {},
+  "tasks": 1,
+  "joint_successes": [],
+  "systems": {
+    "Helljumper-efficientstream-mlx-921600": {
+      "completion_rate": 0.0,
+      "timeouts": 0,
+      "all_elapsed_s": 68.02455441599886,
+      "joint_success_median_s": null,
+      "mean_evaluator_score": 0.0
+    },
+    "Helljumper-qwen-frame-921600": {
+      "completion_rate": 0.0,
+      "timeouts": 1,
+      "all_elapsed_s": 904.5819772079994,
+      "joint_success_median_s": null,
+      "mean_evaluator_score": 0.0
+    }
+  }
+}

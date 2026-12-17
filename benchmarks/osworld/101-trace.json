@@ -1,0 +1,376 @@
+{
+  "backend": "efficientstream-mlx",
+  "episode": "101",
+  "size": [
+    1280,
+    704
+  ],
+  "encoded": 62,
+  "reused": 0,
+  "cache_hits": 28,
+  "gaps": [
+    {
+      "last_frame": 36,
+      "dropped": 2
+    },
+    {
+      "last_frame": 38,
+      "dropped": 2
+    },
+    {
+      "last_frame": 66,
+      "dropped": 2
+    },
+    {
+      "last_frame": 68,
+      "dropped": 2
+    }
+  ],
+  "resets": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "reason": "new_task"
+    },
+    {
+      "pair": [
+        39,
+        40
+      ],
+      "reason": "backpressure"
+    },
+    {
+      "pair": [
+        69,
+        70
+      ],
+      "reason": "backpressure"
+    }
+  ],
+  "page_refreshes": 0,
+  "invalid": {
+    "unrecognized_syntax": 2,
+    "no_action_literal": 16,
+    "verb_case": 12
+  },
+  "last_action": {
+    "frame": 70,
+    "issued_s": 18.09162683300383,
+    "returned_s": 18.33285487499961,
+    "action": "DONE"
+  },
+  "updates": [
+    {
+      "frames": [
+        1,
+        2
+      ],
+      "cache_hits": 0,
+      "kv_tokens": 1147,
+      "reset": "new_task",
+      "generated_tokens": 10
+    },
+    {
+      "frames": [
+        3,
+        4
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 2056,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        5,
+        6
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 2965,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        7,
+        8
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 3874,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        9,
+        10
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 4783,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        11,
+        12
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 5692,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        13,
+        14
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 6601,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        15,
+        16
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 7510,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        17,
+        18
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 8419,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        19,
+        20
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 9328,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        21,
+        22
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 10237,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        23,
+        24
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 11146,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        25,
+        26
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 12055,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        27,
+        28
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 12964,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        29,
+        30
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 13873,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        31,
+        32
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 14782,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        33,
+        34
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 15691,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        39,
+        40
+      ],
+      "cache_hits": 0,
+      "kv_tokens": 1147,
+      "reset": "backpressure",
+      "generated_tokens": 10
+    },
+    {
+      "frames": [
+        41,
+        42
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 2059,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        43,
+        44
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 2971,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        45,
+        46
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 3883,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        47,
+        48
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 4795,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        49,
+        50
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 5707,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        51,
+        52
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 6619,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        53,
+        54
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 7531,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        55,
+        56
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 8443,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        57,
+        58
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 9355,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        59,
+        60
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 10267,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        61,
+        62
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 11179,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        63,
+        64
+      ],
+      "cache_hits": 1,
+      "kv_tokens": 12091,
+      "reset": null,
+      "generated_tokens": 1
+    },
+    {
+      "frames": [
+        69,
+        70
+      ],
+      "cache_hits": 0,
+      "kv_tokens": 1141,
+      "reset": "backpressure",
+      "generated_tokens": 1
+    }
+  ]
+}

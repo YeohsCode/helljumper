@@ -1,0 +1,11 @@
+{"window":1429,"source":"ax","status":"verified","action":"focus"}
+{"window":1429,"source":"quartz","status":"sent","action":"find"}
+{"event": "find_focused", "same_window": false}
+{"window":1429,"source":"quartz","status":"sent","action":"escape"}
+{"window":1429,"source":"ax","status":"verified","action":"focus_document"}
+{"window":1429,"source":"quartz","status":"sent","action":"page_down"}
+{"event": "scroll_pixels_changed"}
+{"window":1429,"source":"quartz","status":"sent","action":"location"}
+{"window":1429,"source":"ax","status":"sent","action":"insert"}
+{"event": "address_text_verified"}
+{"window":1429,"source":"quartz","status":"sent","action":"escape"}

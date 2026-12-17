@@ -1,0 +1,1 @@
+{"event":"summary","session":"49856c5de0974300aceedf01822d3d75","backend":"mock","source":"live","mode":"paced","fps":10,"chunk_ms":200,"seed":null,"input_frames":142,"sampled_frames":49,"complete_chunks":24,"updates":25,"dropped_chunks":0,"elapsed_s":5.0072,"update_p50_ms":3.558,"update_p95_ms":7.394,"process_peak_bytes":221003776,"revision":null,"actions":0}

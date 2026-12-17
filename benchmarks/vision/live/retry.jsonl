@@ -1,0 +1,6 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 5320631189458, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5321616712125, "reason": "stable_pixels", "generation": 1}
+{"source": "efficientstream-mlx", "result": "wait", "monotonic_ns": 5321817950666, "generation": 1, "frame": 2, "read": "wait", "box": null, "fixture_response": "供应商报价单 正在加载..."}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5323620726208, "reason": "stable_pixels", "generation": 1}
+{"source": "efficientstream-mlx", "result": "notify_retry", "monotonic_ns": 5323966915500, "generation": 1, "frame": 4, "read": "retry", "box": null, "fixture_response": "加載失敗，請重試"}
+{"source": "fixture_api", "result": "replay_end", "generation": 2, "monotonic_ns": 5325718417958}

@@ -1,0 +1,3 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 5327680575875, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "fixture_api", "result": "stopped", "generation": 2, "monotonic_ns": 5328464609708}
+{"source": "fixture_api", "result": "replay_end", "generation": 2, "monotonic_ns": 5332766217041}

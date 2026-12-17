@@ -1,0 +1,4 @@
+{"backend":"mock","seed":0,"source":"mpeg4","fps":10,"chunk_ms":200,"failure":"pixel hash sensitive to codec noise","expected_changed_chunks":1,"actual_changed_chunks":25,"regression":"test_video_roundtrip"}
+{"backend":"efficientstream-mlx","seed":0,"fps":10,"chunk_ms":200,"ready_ms":1100,"observation_end_ms":1200,"first_ready_frame":33,"observed_states":["Silence","Silence"],"failure":"No ready event within the observed interval","trace":"efficientstream-two.jsonl"}
+{"backend":"efficientstream-mlx","seed":0,"ready_ms":1100,"response_chunk_start_ms":1200,"observation_end_ms":5000,"failure":"Final same-cache answer reversed the correct earlier readiness report","trace":"efficientstream-full.jsonl"}
+{"backend":"efficientstream-mlx","source":"local_web_pixels","query_frame_ms":5071,"failure":"Said enabled blue button was already opened, then reported loading and disabled gray button despite fresh frame","trace":"efficientstream-web.jsonl"}

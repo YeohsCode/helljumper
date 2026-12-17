@@ -1,0 +1,20 @@
+{
+  "release": "osworld-v2.1",
+  "repo": "xlang-ai/OSWorld-V2",
+  "tree": "3d778a3c9a34a079316f70df023b166700445792",
+  "tasks": "0a1aadad95aa79b00b3783e717d865089ab06e26",
+  "assets": "384b3834faba5700a7b589e6cc181490c9808949",
+  "groups": {
+    "test_v2": "193d0363313a144c68f0a0b141a2bceb32375128",
+    "streaming_interaction": "a5bb737cd7f5cc149034be1b0d3350f99bdf2b55",
+    "test_v2_offline_no_internet": "01d6e7f01b102203d7e5fbb2c7bad5b7e0bf7009"
+  },
+  "streaming_offline": [
+    "047",
+    "048",
+    "052",
+    "068",
+    "101"
+  ],
+  "ledger_sha256": "978686683bdf9f946703c1d316cbbd29c0e3ea97396e48d940ee92c597806ecf"
+}

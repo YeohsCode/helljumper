@@ -1,0 +1,96 @@
+# 实验记录
+
+[项目进度](../docs/progress.md) · [OSWorld 2.1](osworld/README.md) · [更新耗时](cadence/README.md) · [报价单回归](vision/README.md)
+
+## 评测选择
+
+桌面任务采用 [OSWorld 2.1 流式交互分组](osworld/README.md)，观察任务完成率、总耗时和界面变化到首次正确动作的延迟。
+
+已撤下 ScreenSpot-Pro。它给出一张截图和一句指令，评分看预测点是否落在框内。原测试每题重置缓存，EfficientStream-0.8B 无法使用此前画面，测试也没有加载、等待、短暂提示或动作后的反馈。静态点命中率回答不了连续观察是否减少漏检或缩短反应时间。
+
+## 2026-12-17
+
+- [8 场景同源回放](streaming/README.md)中，EfficientStream BF16 的事件 F1 为 0.267，Qwen3.5 单帧为 0。
+- [窗口流式回归](vision/README.md)运行 150 条。打开和改口各 0/30，重试 2/30，停止和保持加载各 30/30。
+- [动态画面逐帧编码](cadence/README.md)短测更新 P95 为 257.8 ms，50 帧全部重新编码。
+- [缓存淘汰回放](cadence/repaired/kv.jsonl)两遍各 46 片，每遍 4 次淘汰。
+
+## 2026-12-16 历史记录
+
+Mac16,11，Apple M4 Pro，64 GiB，macOS 15.5，Python 3.12.11。
+
+## 采集与调度
+
+| 证据 | 结果 | 输入与方法 |
+|---|---|---|
+| [上游读取器对照](reader.jsonl) | 1、4、5、8、10 FPS 的采样时间戳均相同 | 5 秒 30 FPS 的同一个 MP4，按 1 秒切片 |
+| [合成回放](quote-mock.jsonl) | 输入 150 帧，采样 50 帧，25 个完整片段，队列丢片 0 | Mock 接口与调度 |
+| [主屏](mac-watch-mock.jsonl) / [单窗口](window-watch-mock.jsonl) | 分别更新 25 次和 20 次 | 实机 ScreenCaptureKit 到 Mock，计时停止时包含尾片 |
+| [离线对齐](changes.jsonl) | 30 个种子，30 次画面变化，误报与漏报均为 0 | 按变化所在片段评分 |
+| [AppKit 真值](fixture-truth.jsonl) / [辅助组事件](fixture-assisted.jsonl) | 种子 0，进入 detail_B 并核对编号 | 使用 AppKit 控件 API，以呈现调用时间计时 |
+| [失败记录](failures.jsonl) | 编解码噪声使逐像素哈希重复报告 | 改用 160×90 亮度图比较并补充回归样本 |
+
+复现步骤见 [README](../README.md)。单窗口实测可执行 `uv run --extra macos python research/check_window.py`。
+
+## EfficientStream-0.8B 连续推理
+
+使用 BF16 权重、10 FPS 采样、200 ms 分片。种子 0 在 1100 ms 首次显示已加载。下面是[连续两次更新](efficientstream-two.jsonl)的原始读数。
+
+| 片段 | 输入帧 | KV token 变化 | 已有循环状态层数 | 首 token | 更新耗时 | 输出 |
+|---|---|---|---:|---:|---:|---|
+| 800–1000 ms | 24、27 | 0 → 307 | 0 | 143.849 ms | 159.638 ms | Silence |
+| 1000–1200 ms | 30、33 | 307 → 556 | 18 | 95.799 ms | 111.357 ms | Silence |
+
+两次更新共用一个 MLX 会话，每次编码两张新帧。模型初始化耗时 0.465 秒。复现命令为 `uv run --extra mlx python research/quote_mlx.py`。
+
+## 页面变化后的流式缓存 · 2026-12-17
+
+[同帧对照脚本](../research/quote_cache.py)在 Chromium 录制一次 50 帧的报价页。两组使用 EfficientStream-0.8B 和相同指令，分别执行 25 次双帧更新，逐帧编码。唯一切换项是 `refresh_pages`。追问只追加文字，读取已有的流式状态，前后核对位置、轮次、KV 长度和 24 层状态抽样。[逐片输出](quote-cache-paired.jsonl)记录了输入摘要和时间戳。
+
+| 页面切换处理 | 121 ms 追问 | 1208–1318 ms 片段的主动报告 | 4918 ms 追问 |
+|---|---|---|---|
+| 继续保留旧画面 | 加载中 | 已加载，按钮蓝色 | 正在加载，按钮灰色且不可用 |
+| 比较后更新缓存 | 加载中 | 已加载，按钮蓝色 | 已加载，蓝色打开按钮可见，未明确回答可用性 |
+
+刷新组在第 7 片先生成变化报告，再用同一片视觉特征、当前任务和本轮回复重建状态。KV 长度从上片的 1581 变为 360，末片为 4842。两组均只主动报告一次。
+
+另一次[实时网页验证](quote-cache-live.jsonl)使用[在线采集脚本](../research/quote_web.py)，模型处理 1240–1321 ms 的片段时主动报告已加载。在第 6003 ms 采样后逐项追问，模型答出已加载、蓝色、可用，追问前后 KV 长度均为 5091。以上时间是画面采样时间。
+
+```bash
+.local/all/bin/python research/quote_cache.py
+.local/all/bin/python research/quote_web.py
+```
+
+## 历史实验 · 五秒报价单视频
+
+[模型记录](efficientstream-full.jsonl)与[视频](../fixtures/quote/web/quote.mp4)使用相同的 640×360 合成画面。模型从 150 帧中采样 50 帧，分 25 次更新，最后一帧位于 4.9 秒。
+
+- 第 7 片（1200–1400 ms）报告 B 已加载、按钮变蓝，但混淆了报价编号和按钮名。这次更新生成 30 个 token，耗时 480.112 ms。其余 24 片静默。
+- 视频结束后，模型沿用原缓存回答文字追问，错误地称页面仍在加载、按钮不可用。
+
+当前 `research/quote_mlx.py --full` 使用页面刷新后的流式追问。
+
+## 历史实验 · 浏览器单帧追问
+
+Chromium 保持报价单页面打开。模型每 100 ms 接收一帧，5 秒后再读取当前画面。下表按实验顺序记录结果。
+
+| 追问方式 | 结果 |
+|---|---|
+| [在原上下文追加新截图](efficientstream-web.jsonl) | 流式报告将“打开”误读成“已打开”。追问时误判为加载中、灰色。 |
+| [用独立缓存读首尾截图](efficientstream-web-isolated.jsonl) | 正确区分加载状态和按钮可用性，漏答颜色。 |
+| [分别询问状态、颜色、可用性](efficientstream-web-fixed.jsonl) | 21 ms 的首帧答为加载中、灰色、不可用。5090 ms 的末帧答为已加载、蓝色、可用。两次追问前后流式 KV 长度均为 6325。 |
+
+[首次中断](efficientstream-web-interrupted.jsonl)和[第二次中断](efficientstream-web-memory-stop.jsonl)由[内存保护](../docs/design.md#统一内存保护)触发。
+
+## AppKit 模型辅助动作
+
+[四个场景的离线评分](fixture-actions.jsonl) 使用应用的呈现调用时间。模型输入为测试应用内容区位图，目标 10 FPS、每片 200 ms。应用接口复核、执行和验证。停止与改口通过计时器在 700 ms 调用对应按钮的处理函数。
+
+| 场景 | 结果 | 事件与独立真值 |
+|---|---|---|
+| 种子 0，打开 B | 一次，652.0 ms 进入详情，700.1 ms 验证通过 | [事件](fixture-mlx.jsonl) / [真值](fixture-mlx-truth.jsonl) |
+| 种子 3，改成 C | 仅 C 一次，651.4 ms 下发，699.9 ms 验证通过 | [事件](fixture-mlx-retarget.jsonl) / [真值](fixture-mlx-retarget-truth.jsonl) |
+| 种子 2，停止 | 此后加载完成，零动作 | [事件](fixture-mlx-stop.jsonl) / [真值](fixture-mlx-stop-truth.jsonl) |
+| 种子 1，加载失败 | 提示重试并暂停，零动作 | [事件](fixture-mlx-retry.jsonl) / [真值](fixture-mlx-retry-truth.jsonl) |
+
+各场景运行一次，从 ready 呈现调用开始计时。种子 0 记录了进入详情的时间，后续版本在发送动作前另记 dispatch。[跨种子回归记录](vision/README.md)

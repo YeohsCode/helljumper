@@ -1,0 +1,8 @@
+{
+  "reference": "stream64.jsonl",
+  "steps": 64,
+  "evictions": 22,
+  "reused_frames": 122,
+  "encoded_frames": 6,
+  "mismatches": []
+}

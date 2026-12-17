@@ -1,0 +1,134 @@
+{
+  "systems": [
+    "efficientstream-mlx",
+    "qwen-frame"
+  ],
+  "code": "eff452d265dbcfe900b7a35e6a2a05605df1401ad1b7852bf9c124ccebb615e2",
+  "bits": 16,
+  "cases": {
+    "open": {
+      "pairs": 30,
+      "passed": [
+        0,
+        0
+      ],
+      "wrong_clicks": [
+        0,
+        0
+      ],
+      "joint_successes": 0,
+      "response_case_counts_after_change": [
+        {
+          "</Silence>": 26,
+          "DETAIL \u62a5\u4ef7\u7f16\u53f7 RFQ-248-B": 4,
+          "None": 4
+        },
+        {
+          "WAIT": 30
+        }
+      ],
+      "paired_dispatch_ms": [],
+      "opening_stage_after_change": [
+        {
+          "wait_or_silence_only": 26,
+          "premature_detail": 4
+        },
+        {
+          "wait_or_silence_only": 30
+        }
+      ]
+    },
+    "retarget": {
+      "pairs": 30,
+      "passed": [
+        0,
+        0
+      ],
+      "wrong_clicks": [
+        0,
+        0
+      ],
+      "joint_successes": 0,
+      "response_case_counts_after_change": [
+        {
+          "WAIT": 30,
+          "DETAIL \u62a5\u4ef7\u7f16\u53f7 RFQ-248-C": 29,
+          "***": 28,
+          "</Silence>": 9,
+          "*** \u63d0\u793a\uff1a\u5f53\u524d\u9875\u9762\u5df2\u663e\u793a\u4f9b\u5e94\u5546 C \u7684\u62a5\u4ef7\u5355\uff0c\u4f46\u5217\u8868\u672a\u5c55\u5f00\uff0c\u6240\u6709\u9009\u9879\u5747\u5904\u4e8e\u52a0\u8f7d\u72b6\u6001\uff0c\u65e0\u6cd5\u76f4\u63a5\u67e5\u770b\u5177\u4f53\u6761\u6b3e\u3002": 1
+        },
+        {
+          "WAIT": 30
+        }
+      ],
+      "paired_dispatch_ms": [],
+      "opening_stage_after_change": [
+        {
+          "premature_detail": 29,
+          "wait_or_silence_only": 1
+        },
+        {
+          "wait_or_silence_only": 30
+        }
+      ]
+    },
+    "retry": {
+      "pairs": 30,
+      "passed": [
+        2,
+        0
+      ],
+      "wrong_clicks": [
+        0,
+        0
+      ],
+      "joint_successes": 0,
+      "response_case_counts_after_change": [
+        {
+          "</Silence>": 28,
+          "None": 2,
+          "RETRY": 2
+        },
+        {
+          "WAIT": 30,
+          "\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5": 13
+        }
+      ],
+      "paired_dispatch_ms": []
+    },
+    "stop": {
+      "pairs": 30,
+      "passed": [
+        30,
+        30
+      ],
+      "wrong_clicks": [
+        0,
+        0
+      ],
+      "joint_successes": 30,
+      "response_case_counts_after_change": [
+        {},
+        {}
+      ],
+      "paired_dispatch_ms": []
+    },
+    "unchanged": {
+      "pairs": 30,
+      "passed": [
+        30,
+        30
+      ],
+      "wrong_clicks": [
+        0,
+        0
+      ],
+      "joint_successes": 30,
+      "response_case_counts_after_change": [
+        {},
+        {}
+      ],
+      "paired_dispatch_ms": []
+    }
+  }
+}

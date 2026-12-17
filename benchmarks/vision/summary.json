@@ -1,0 +1,52 @@
+{
+  "open": {
+    "total": 30,
+    "passed": 30,
+    "distinct_seeds": 30,
+    "actions": 30,
+    "wrong_clicks": 0,
+    "failed_seeds": [],
+    "offline_p50_ms": 1161.18,
+    "offline_p95_ms": 1412.48
+  },
+  "retarget": {
+    "total": 30,
+    "passed": 30,
+    "distinct_seeds": 30,
+    "actions": 30,
+    "wrong_clicks": 0,
+    "failed_seeds": [],
+    "offline_p50_ms": 2113.725,
+    "offline_p95_ms": 2595.51
+  },
+  "stop": {
+    "total": 30,
+    "passed": 30,
+    "distinct_seeds": 30,
+    "actions": 0,
+    "wrong_clicks": 0,
+    "failed_seeds": [],
+    "offline_p50_ms": 950.255,
+    "offline_p95_ms": 1181.45
+  },
+  "retry": {
+    "total": 30,
+    "passed": 30,
+    "distinct_seeds": 30,
+    "actions": 0,
+    "wrong_clicks": 0,
+    "failed_seeds": [],
+    "offline_p50_ms": 170.15,
+    "offline_p95_ms": 176.31
+  },
+  "unchanged": {
+    "total": 30,
+    "passed": 30,
+    "distinct_seeds": 30,
+    "actions": 0,
+    "wrong_clicks": 0,
+    "failed_seeds": [],
+    "offline_p50_ms": 185.13,
+    "offline_p95_ms": 200.46
+  }
+}

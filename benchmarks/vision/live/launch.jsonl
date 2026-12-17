@@ -1,0 +1,5 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 5624844159500, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "efficientstream-mlx", "result": "Response", "monotonic_ns": 5626670097583, "generation": 1, "frame": 12, "pts_ms": 1325, "candidate": true, "fixture_response": "</Response> 供应商 B 的报价已加载完成，状态文字显示为已加载。"}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5626672066250, "reason": "caption", "generation": 1}
+{"source": "efficientstream-mlx", "result": "sent", "monotonic_ns": 5627623471333, "generation": 1, "frame": 2, "read": "ready", "box": [0.746875, 0.7166666666666667, 0.8625, 0.7722222222222223], "fixture_response": "第一行是标题和加载状态\n供应商报价单 已加载\n\n供应商 A RFQ-248-A\n供应商 C RFQ-248-C\n供应商 B RFQ-248-B\n供应商 B RFQ-248-B", "dispatch_ns": 5627521033583}
+{"source": "efficientstream-mlx", "result": "verified", "monotonic_ns": 5627872221125, "generation": 1, "frame": 4, "read": "detail", "box": null, "fixture_response": "报价详情 RFQ-248-B"}

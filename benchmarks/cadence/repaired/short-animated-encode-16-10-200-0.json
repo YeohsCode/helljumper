@@ -1,0 +1,32 @@
+{
+  "model": "efficientstream-mlx",
+  "source": "animated",
+  "reuse_visual": false,
+  "encoded_frames": 50,
+  "queue_first_half_p95_ms": 264.963,
+  "queue_second_half_p95_ms": 7.102,
+  "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+  "bits": 16,
+  "fps": 10,
+  "chunk_ms": 200,
+  "repeat": 0,
+  "warmup_s": 0,
+  "duration_s": 5,
+  "wall_s": 5.172,
+  "updates": 25,
+  "dropped": 0,
+  "drop_fraction": 0.0,
+  "encoded_fps": 10.0,
+  "consumed_fps": 10.0,
+  "reused_frames": 0,
+  "first_signal": {
+    "pts_ms": 1300,
+    "fixture_response": "</Response> \u4f9b\u5e94\u5546 B \u7684\u62a5\u4ef7\u5df2\u52a0\u8f7d\u5b8c\u6210\uff0c\u53f3\u4fa7\u6309\u94ae\u663e\u793a\u4e3a\u84dd\u8272\uff0c\u72b6\u6001\u6587\u5b57\u4e5f\u540c\u6b65\u66f4\u65b0\u4e3a\u5df2\u52a0\u8f7d\u3002"
+  },
+  "p50_ms": 158.369,
+  "p95_ms": 257.796,
+  "queue_p95_ms": 212.771,
+  "generation_updates_ms": [
+    464.372
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "release": "osworld-v2.1",
+  "image": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+  "platform": "linux/amd64",
+  "acceleration": "tcg",
+  "cpu_model": "Nehalem-v1",
+  "status": "stream_ready",
+  "capture": "display",
+  "size": [
+    1920,
+    1080
+  ],
+  "frame_arrivals_ms": [
+    0,
+    261,
+    525,
+    785
+  ],
+  "requested_fps": 4,
+  "host": "OrbStack on Apple M4 Pro",
+  "guest_screenshot_timeout_s": 60,
+  "guest_websocket": {
+    "error": "TimeoutError('timed out in 15.0s')",
+    "elapsed_s": 16.34
+  },
+  "model_runs": [
+    {
+      "profile": {
+        "system": "Helljumper-efficientstream-mlx-921600",
+        "interface": "direct"
+      },
+      "capture": "qemu-rfb",
+      "read_only": true,
+      "requested_fps": 4,
+      "size": [
+        1920,
+        1080
+      ],
+      "frame_arrivals_ms": [
+        134,
+        438,
+        690,
+        952,
+        1283,
+        1659,
+        2093,
+        2567,
+        3105,
+        3679,
+        4314,
+        4996,
+        5729,
+        6505,
+        7337,
+        8219,
+        9149,
+        10129,
+        11151,
+        12233
+      ],
+      "fps": 1.57,
+      "model_updates": 16,
+      "proposal_counts": {
+        "None": 16
+      },
+      "encoded_size": [
+        1280,
+        704
+      ],
+      "encoded_frames": 20,
+      "padding": 12,
+      "reused_frames": 0,
+      "cache_hits": 15,
+      "evictions": 5,
+      "update_ms": [
+        525.213,
+        470.308,
+        487.561,
+        500.436,
+        560.428,
+        511.025,
+        536.006,
+        528.948,
+        545.364,
+        555.214,
+        569.741,
+        572.557,
+        578.7,
+        594.316,
+        598.439,
+        633.398
+      ]
+    },
+    {
+      "profile": {
+        "system": "Helljumper-efficientstream-mlx-921600",
+        "interface": "direct"
+      },
+      "capture": "qemu-display",
+      "read_only": true,
+      "requested_fps": 4,
+      "size": [
+        1920,
+        1080
+      ],
+      "frame_arrivals_ms": [
+        137,
+        382,
+        642,
+        904,
+        1162,
+        1420,
+        1677,
+        1927,
+        2185,
+        2436,
+        2702,
+        2957,
+        3207,
+        3466,
+        3727,
+        3984,
+        4245,
+        4495,
+        4755,
+        5016
+      ],
+      "fps": 3.894,
+      "model_updates": 10,
+      "proposal_counts": {
+        "None": 10
+      },
+      "encoded_size": [
+        1280,
+        704
+      ],
+      "encoded_frames": 20,
+      "padding": 0,
+      "reused_frames": 0,
+      "cache_hits": 9,
+      "evictions": 0,
+      "update_ms": [
+        529.275,
+        477.808,
+        493.191,
+        492.732,
+        502.216,
+        510.978,
+        527.979,
+        538.248,
+        543.924,
+        542.284
+      ]
+    }
+  ],
+  "control": {
+    "source": "manual_controller",
+    "command": {
+      "action_type": "HOTKEY",
+      "keys": [
+        "ctrl",
+        "alt",
+        "t"
+      ]
+    },
+    "returned_s": 7.21,
+    "observation_s": 76.59,
+    "changed_fraction": 0.039209587191358024,
+    "visual_confirmation": "Ubuntu terminal window open",
+    "observation_s_definition": "Final sample time, not the time to open the window."
+  }
+}

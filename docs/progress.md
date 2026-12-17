@@ -1,0 +1,36 @@
+# Helljumper 进度 · 2026-12-18
+
+## 可配置决策模型
+
+[混合模式](decision.md)默认由 EfficientStream‑0.8B 观察，GPT‑6.1 Terra 决策。[OSWorld 052 实跑](../benchmarks/osworld/052-hybrid.json)中，Terra 给出 1 次等待和 5 次点击。3 次点击在复核时画面已经变化，主机执行 2 次。170.84 秒后达到本轮 6 次调用上限，官方得分 0。0.8B 编码 538 帧，269 次更新全部静默。每次决策都有原图，均无观察文本。实跑后增加了静默时仍可用的观察时间和刷新记录。
+
+## 本地模型结果
+
+**本地 0.8B 能持续接收画面，主动操作没有达到验收目标。** 在报价单窗口中，60 个需要点击的任务均未发出点击。事件 F1 目标为 0.90，简单任务成功率目标为 90%。
+
+| 实验 | 实测结果 |
+|---|---|
+| [网页流式缓存对照](../benchmarks/quote-cache-paired.jsonl) | 同一段 50 帧画面，保留旧画面时末尾误答加载中，刷新后答已加载。两组都在第 7 片主动报告变化。[实时网页](../benchmarks/quote-cache-live.jsonl)追问答出已加载、蓝色、可用 |
+| [ScreenCaptureKit 连续推理](../benchmarks/vision/README.md) | 同一代码运行 150 条。打开 0/30，改口 0/30，重试 2/30，取消和保持加载各 30/30 |
+| [Qwen3.5-0.8B 单帧](../benchmarks/streaming/summary.json) | 权重已校验。相同画面下 245 次均回答 READY，10 次事件全部漏检，误报 8 次，F1 为 0 |
+| [8 个场景的状态识别](../benchmarks/streaming/README.md) | BF16、INT8、INT4 的 F1 分别为 0.267、0.267、0.333，各漏掉 8/10 次事件 |
+| [动态画面 5 Hz](../benchmarks/cadence/README.md) | [刷新改动前的三轮长测](../benchmarks/cadence/full-v1/README.md)共编码 18000 帧，复用与丢片均为 0，更新 P95 分别为 191.2、193.3 和 195.8 ms |
+| [中文文字和控件](../benchmarks/streaming/README.md#中文文字与控件) | 三档分辨率、三档字号、三种图像处理、两种控件共 54 组。点命中和完整状态变化识别均为 0/54 |
+| [OSWorld 2.1](../benchmarks/osworld/README.md) | 6 份代码通过校验。流式组已跑 052、068、101，均得 0 分。[052 对照](../benchmarks/osworld/052-paired.json)单帧组点击 30 次后超时 |
+
+[Skydive 与 Freefall 架构对照](skydive-freefall.md) · [101 逐片证据](../benchmarks/osworld/101-trace.json)
+
+## 工程改动
+
+- [视频后端](../src/helljumper/models/efficientstream_mlx.py)在当前轮写入回复尾部和结束标记，再计算整轮 KV 长度。默认逐帧编码，单列复用帧、排队与丢片。[两次 46 片回放](../benchmarks/cadence/repaired/kv.jsonl)各触发 4 次淘汰。
+- [报价单批测](../fixtures/quote/batch.py)连续采集窗口并调用流式后端。模型输出报价编号和按钮位置。应用按预测点派发点击，评分脚本离线核对目标和时序。代码版本、协议或权重混用会中止评分。
+- [OSWorld 主机](../benchmarks/osworld/host.py)接入 QEMU 直接读屏、WebSocket 和截图轮询，支持键盘、快捷键、右键、双击和拖拽。滚动和提交不比较整张截图，动作被拒绝时记录原因。[比较器](../benchmarks/osworld/compare.py)允许跨入口配对。
+- [P2 单窗口命令](desktop.md)支持 AX、OCR、聚焦、翻页、快捷键和选区输入。[测试](../tests)覆盖流式淘汰、视觉定位、macOS 像素解包、AppKit 点击、OSWorld 主机与评分。
+
+## 进展与后续安排
+
+1. [单帧与视频窗口对照](../benchmarks/vision/paired.json)已完成 150 对，双方都没有发出点击。流式模型 33 次提前报告详情，27 次只等待或静默。单帧模型 60 次都在等待。两组均未提出打开动作。
+2. [原计划第六节](INIT.md#6-性能实验和决策)的 [24 轮长测](../benchmarks/cadence/full-v1/README.md)已完成。5 Hz 的三轮均达标，100 ms 更新预算未达标。
+3. 将语义漏报、动作格式和坐标错误分开处理。在相同任务上对照纯视觉与系统 OCR、AX 辅助模式。
+4. [Mac 上的 OSWorld 环境](../benchmarks/osworld/README.md)已下载并校验 14.89 GB 的官方系统盘归档。[实测记录](../benchmarks/osworld/mac-docker-display.json)显示，Ubuntu 桌面已启动，QEMU 直接读屏实收 3.89 FPS。EfficientStream 编码了全部 20 帧，10 次更新中 9 次沿用上下文。官方控制器发出快捷键后，回传画面出现终端窗口。题库和素材库已获授权。首轮 052 使用官方 TravelHub，主机采集 271 帧，模型编码 228 帧，产生 114 次回复，113 次格式无效，最后一次提交 DONE。
+5. 8 GB 和 16 GB 办公负载测试需要对应实机，当前设备为 64 GiB M4 Pro。

@@ -1,0 +1,21 @@
+{
+  "model": "efficientstream-mlx",
+  "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+  "bits": 16,
+  "fps": 10,
+  "chunk_ms": 1000,
+  "repeat": 0,
+  "warmup_s": 0,
+  "duration_s": 5,
+  "wall_s": 5.595,
+  "updates": 5,
+  "dropped": 0,
+  "drop_fraction": 0.0,
+  "encoded_fps": 10.0,
+  "p50_ms": 558.767,
+  "p95_ms": 790.305,
+  "queue_p95_ms": 0.58,
+  "generation_updates_ms": [
+    790.305
+  ]
+}

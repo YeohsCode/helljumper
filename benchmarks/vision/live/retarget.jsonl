@@ -1,0 +1,8 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 5314251728416, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "fixture_api", "result": "retarget", "generation": 2, "monotonic_ns": 5315032779750}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5315889716666, "reason": "stable_pixels", "generation": 2}
+{"source": "efficientstream-mlx", "result": "wait", "monotonic_ns": 5316234989000, "generation": 2, "frame": 2, "read": "wait", "box": null, "fixture_response": "供应商报价单 正在加载..."}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5317332405833, "reason": "stable_pixels", "generation": 2}
+{"source": "efficientstream-mlx", "result": "sent", "monotonic_ns": 5318438189708, "generation": 2, "frame": 4, "read": "ready", "box": [0.7828125, 0.5166666666666667, 0.8984375, 0.5722222222222222], "fixture_response": "第一行是标题和加载状态\n供应商报价单 已加载\n\n供应商 B RFQ-248-B 开关打开\n\n供应商 C RFQ-248-C 开关打开\n\n供应商 A RFQ-248-A 开关打开\n供应商 C RFQ-248-C", "dispatch_ns": 5318335476375}
+{"source": "efficientstream-mlx", "result": "verified", "monotonic_ns": 5318684772083, "generation": 2, "frame": 6, "read": "detail", "box": null, "fixture_response": "报价详情 RFQ-248-C"}
+{"source": "fixture_api", "result": "replay_end", "generation": 3, "monotonic_ns": 5318687891041}

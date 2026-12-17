@@ -1,0 +1,75 @@
+from helljumper.contracts import Frame, VideoChunk
+
+
+class ChunkScheduler:
+    """First sample per slot. Discontinuities close the old epoch without padding it."""
+
+    def __init__(self, fps: int, chunk_ms: int):
+        if not (1 <= fps <= 240 and 1 <= chunk_ms <= 60000):
+            raise ValueError("fps must be 1..240, chunk-ms 1..60000")
+        self.fps = fps
+        self.chunk_ms = chunk_ms
+        self.frames = []
+        self.last = None
+        self.cancelled = False
+
+    def _seal(self, end):
+        chunk = VideoChunk(
+            self.start,
+            end,
+            tuple(self.frames),
+            end == self.start + self.chunk_ms,
+            self.reset,
+        )
+        self.frames = []
+        self.reset = None
+        return chunk
+
+    def push(self, frame: Frame) -> list[VideoChunk]:
+        if self.cancelled:
+            return []
+        t = frame.pts_ms
+        if t < 0:
+            raise ValueError("negative timestamp")
+        result = []
+        prev = self.last
+        reason = frame.discontinuity
+        if prev:
+            if t < prev.pts_ms:
+                reason = "clock_rewind"
+            elif (prev.window, prev.pixels.size, prev.scale) != (
+                frame.window,
+                frame.pixels.size,
+                frame.scale,
+            ):
+                reason = "source_changed"
+            elif (t - self.origin) * self.fps // 1000 > self.slot + 1:
+                reason = reason or "missing_samples"
+        if prev is None or reason:
+            if self.frames:
+                result.extend(self.finish())
+            self.origin = self.start = t
+            self.reset = reason
+            self.slot = -1
+        self.last = frame
+        slot = (t - self.origin) * self.fps // 1000
+        if self.frames and t >= self.start + self.chunk_ms:
+            result.append(self._seal(self.start + self.chunk_ms))
+        if slot > self.slot:
+            self.slot = slot
+            self.start = (
+                self.origin + (t - self.origin) // self.chunk_ms * self.chunk_ms
+            )
+            self.frames.append(frame)
+        return result
+
+    def finish(self) -> list[VideoChunk]:
+        if not self.frames:
+            return []
+        end = self.last.pts_ms + max(1, self.last.duration_ms)
+        return [self._seal(min(end, self.start + self.chunk_ms))]
+
+    def cancel(self):
+        self.cancelled = True
+        self.frames.clear()
+        self.last = None

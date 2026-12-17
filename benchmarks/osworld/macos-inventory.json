@@ -1,0 +1,135 @@
+{
+  "release": "osworld-v2.1",
+  "host": "Darwin",
+  "architecture": "arm64",
+  "official_image_platforms": {
+    "aws": [
+      "ubuntu"
+    ],
+    "docker": [
+      "ubuntu"
+    ]
+  },
+  "repositories": {
+    "tasks": {
+      "repo": "xlangai/osworld_v2_tasks",
+      "access": "not_checked"
+    },
+    "assets": {
+      "repo": "xlangai/osworld_v2_assets_gated",
+      "access": "not_checked"
+    }
+  },
+  "asset_inventory_present": true,
+  "tasks": [
+    {
+      "id": "033",
+      "offline_group": false,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "download",
+        "execute",
+        "launch"
+      ],
+      "indicators": [
+        "browser",
+        "linux_paths",
+        "shell",
+        "web"
+      ]
+    },
+    {
+      "id": "047",
+      "offline_group": true,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "download",
+        "execute"
+      ],
+      "indicators": [
+        "linux_paths",
+        "shell"
+      ]
+    },
+    {
+      "id": "048",
+      "offline_group": true,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "download",
+        "execute"
+      ],
+      "indicators": [
+        "browser",
+        "linux_desktop",
+        "linux_paths",
+        "shell",
+        "web"
+      ]
+    },
+    {
+      "id": "052",
+      "offline_group": true,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "launch"
+      ],
+      "indicators": [
+        "browser"
+      ]
+    },
+    {
+      "id": "068",
+      "offline_group": true,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "execute",
+        "get_file",
+        "launch"
+      ],
+      "indicators": [
+        "browser",
+        "shell",
+        "web"
+      ]
+    },
+    {
+      "id": "101",
+      "offline_group": true,
+      "status": "needs_native_review",
+      "methods": [
+        "evaluate",
+        "setup"
+      ],
+      "controller_calls": [
+        "download",
+        "get_vm_file",
+        "launch"
+      ],
+      "indicators": [
+        "browser",
+        "linux_paths"
+      ]
+    }
+  ]
+}

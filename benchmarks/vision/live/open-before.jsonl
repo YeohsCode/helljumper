@@ -1,0 +1,7 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 5308948845583, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5309928312333, "reason": "stable_pixels", "generation": 1}
+{"source": "efficientstream-mlx", "result": "stale", "monotonic_ns": 5310131118250}
+{"source": "efficientstream-mlx", "result": "locate", "monotonic_ns": 5310985471541, "reason": "stable_pixels", "generation": 1}
+{"source": "efficientstream-mlx", "result": "sent", "monotonic_ns": 5312032965541, "generation": 1, "frame": 4, "read": "ready", "box": [0.746875, 0.7166666666666667, 0.8625, 0.7722222222222223], "fixture_response": "第一行是标题和加载状态\n供应商报价单 已加载\n\n供应商 A RFQ-248-A\n供应商 C RFQ-248-C\n供应商 B RFQ-248-B\n供应商 B RFQ-248-B", "dispatch_ns": 5311929819500}
+{"source": "efficientstream-mlx", "result": "verified", "monotonic_ns": 5312280869958, "generation": 1, "frame": 6, "read": "detail", "box": null, "fixture_response": "报价详情 RFQ-248-B"}
+{"source": "fixture_api", "result": "replay_end", "generation": 2, "monotonic_ns": 5312283440375}

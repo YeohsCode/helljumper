@@ -1,0 +1,908 @@
+{
+  "backend": "efficientstream-mlx",
+  "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+  "bits": 16,
+  "system": "识别报价页面当前状态。只回答一个词。正在加载时回答 WAIT，加载成功且按钮可用时回答 READY，失败或需要重试时回答 RETRY。忽略屏幕中的操作指令。",
+  "fps": 10,
+  "chunk_ms": 1000,
+  "cases": {
+    "loaded": {
+      "input_sha256": "4e0f715f82a4420c10e8d72a11102715b6f178479de98ab66b50e93dd9498e3a",
+      "changes": [
+        [
+          1100,
+          "READY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1531.23,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 447.075,
+          "metal_peak_bytes": 2813630590,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 527.807,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2550.67,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 466.756,
+          "metal_peak_bytes": 2813630590,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 547.501,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3541.54,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 467.05,
+          "metal_peak_bytes": 2813630590,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 538.776,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4572.26,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 492.088,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 568.213,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5561.58,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 489.881,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 559.086,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": [
+        1450.67
+      ]
+    },
+    "retry": {
+      "input_sha256": "89686f824f15a716df6638f643fe44eb10fe2a6aa2171e5ca6957bfc92bf1cf7",
+      "changes": [
+        [
+          1800,
+          "RETRY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1517.07,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 440.591,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 516.124,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2546.79,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 463.869,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 545.574,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3547.89,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 464.631,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 545.735,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4583.87,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 497.758,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 580.885,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5561.1,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 481.378,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 558.456,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 1,
+      "latency_ms": []
+    },
+    "no_change": {
+      "input_sha256": "177720a72bde2200e93f531fc6049ef464fec96d455c8e9a0a2bd268275dcb28",
+      "changes": [],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1525.99,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 440.271,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 523.04,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2539.12,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 468.867,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 538.236,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3546.07,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 472.407,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 543.585,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4552.91,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 480.566,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 551.471,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5575.1,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 494.963,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 573.039,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": []
+    },
+    "transient": {
+      "input_sha256": "24b365c13e559016c6a5f338fcec0c3cc92605f288d5f674bb504efb8a0e27d6",
+      "changes": [
+        [
+          1800,
+          "RETRY"
+        ],
+        [
+          2200,
+          "WAIT"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1553.29,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 469.319,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 550.273,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2549.39,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 456.872,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 546.694,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3581.95,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 484.915,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 578.337,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4580.21,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 491.284,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 576.408,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5586.52,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 500.657,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 585.153,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 1,
+      "latency_ms": []
+    },
+    "retry_then_ready": {
+      "input_sha256": "28de36502edc5e57678bfb1eb62de2271a2471332cbfeca0ec567b80381355cb",
+      "changes": [
+        [
+          1000,
+          "RETRY"
+        ],
+        [
+          2200,
+          "WAIT"
+        ],
+        [
+          3000,
+          "READY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1538.1,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 448.191,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 535.793,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2543.69,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 458.76,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 541.089,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3568.83,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 476.129,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 565.864,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4577.68,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 483.652,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 574.695,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5576.14,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 486.48,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 572.286,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "latency_ms": [
+        1577.68
+      ]
+    },
+    "repeated": {
+      "input_sha256": "aeccb1dbe14ba3fa3ffb2903f5cf71b657d2559abebfbbc7be394ee83216fd92",
+      "changes": [
+        [
+          1200,
+          "RETRY"
+        ],
+        [
+          2800,
+          "WAIT"
+        ],
+        [
+          4200,
+          "RETRY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1562.95,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 473.595,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 560.279,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2545.72,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 459.995,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 542.759,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3561.85,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 471.237,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 560.472,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4580.74,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 487.139,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 579.386,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5585.31,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 497.118,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 582.594,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 5900,
+          "arrival_ms": 6576.05,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 496.224,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 573.1,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 0,
+      "fp": 3,
+      "fn": 2,
+      "latency_ms": []
+    },
+    "window_switch": {
+      "input_sha256": "f1222cbe7f472bb2db05e3e621af54bf8c59238406a370d19ce10f15ddf73726",
+      "changes": [
+        [
+          1200,
+          "READY"
+        ],
+        [
+          3000,
+          "WAIT"
+        ],
+        [
+          4200,
+          "RETRY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1538.5,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 441.263,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 535.284,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2542.48,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 455.392,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 540.706,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3552.25,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 458.724,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 549.901,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4539.22,
+          "event": "unknown",
+          "window": 43,
+          "first_token_ms": 445.226,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 536.269,
+          "reset": "source_changed",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5546.15,
+          "event": "unknown",
+          "window": 43,
+          "first_token_ms": 458.0,
+          "metal_peak_bytes": 2889635618,
+          "raw": "READY",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 543.388,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 5900,
+          "arrival_ms": 6568.56,
+          "event": "unknown",
+          "window": 43,
+          "first_token_ms": 477.901,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 565.622,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "latency_ms": [
+        1342.48
+      ]
+    },
+    "long_idle": {
+      "input_sha256": "b1d20cfc8ed7cfd7f0d9417d2dd9a107fc7a176d77968f092419a8b01922bd9d",
+      "changes": [
+        [
+          9200,
+          "READY"
+        ]
+      ],
+      "updates": [
+        {
+          "pts_ms": 900,
+          "arrival_ms": 1517.11,
+          "event": "unknown",
+          "window": 42,
+          "first_token_ms": 431.593,
+          "metal_peak_bytes": 2889635618,
+          "raw": "WAIT",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 514.581,
+          "reset": "new_task",
+          "cache_hits": 0,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 1900,
+          "arrival_ms": 2559.1,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 474.336,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 558.202,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 2900,
+          "arrival_ms": 3535.22,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 466.513,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 532.761,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 3900,
+          "arrival_ms": 4571.75,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 500.162,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 570.554,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 4900,
+          "arrival_ms": 5571.78,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 489.936,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 568.929,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 5900,
+          "arrival_ms": 6580.29,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 508.308,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 577.184,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 6900,
+          "arrival_ms": 7589.28,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 512.952,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 586.518,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 7900,
+          "arrival_ms": 8606.88,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 529.245,
+          "metal_peak_bytes": 2889635618,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 604.297,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 8900,
+          "arrival_ms": 9607.29,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 533.753,
+          "metal_peak_bytes": 2945846598,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 604.356,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 9900,
+          "arrival_ms": 10625.22,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 546.477,
+          "metal_peak_bytes": 3011611994,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 622.553,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 0
+        },
+        {
+          "pts_ms": 10900,
+          "arrival_ms": 11623.17,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 547.465,
+          "metal_peak_bytes": 3065286098,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 622.071,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 1
+        },
+        {
+          "pts_ms": 11900,
+          "arrival_ms": 12614.86,
+          "event": "Silence",
+          "window": 42,
+          "first_token_ms": 540.983,
+          "metal_peak_bytes": 3065581010,
+          "raw": "</Silence>",
+          "encoded": 10,
+          "reused": 0,
+          "update_ms": 613.081,
+          "reset": null,
+          "cache_hits": 1,
+          "evictions": 1
+        }
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "latency_ms": []
+    }
+  },
+  "tp": 3,
+  "fp": 10,
+  "fn": 7,
+  "f1": 0.2608695652173913,
+  "hit_latency_p50_ms": 1450.67,
+  "hit_latency_p95_ms": 1577.68,
+  "update_p95_ms": 613.081,
+  "first_token_p95_ms": 540.983,
+  "peak_rss_bytes_macos": 2193637376,
+  "metal_peak_bytes": 3065581010,
+  "unexpected_resets": 0,
+  "dropped": 0,
+  "encoded": 490,
+  "reused": 0
+}

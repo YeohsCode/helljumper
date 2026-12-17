@@ -1,0 +1,63 @@
+{
+  "environment_start": {
+    "time": "2026-12-17T17:36:53+0800",
+    "model": "Mac16,11",
+    "chip": "Apple M4 Pro",
+    "ram_bytes": 68719476736,
+    "macos": "15.5",
+    "mlx": "0.32.4",
+    "mlx_vlm": "0.8.5",
+    "power": "Now drawing from 'AC Power'",
+    "thermal_state": 0,
+    "load_average": [
+      1.36572265625,
+      1.3759765625,
+      1.33154296875
+    ]
+  },
+  "environment_end": {
+    "time": "2026-12-17T17:47:54+0800",
+    "model": "Mac16,11",
+    "chip": "Apple M4 Pro",
+    "ram_bytes": 68719476736,
+    "macos": "15.5",
+    "mlx": "0.32.4",
+    "mlx_vlm": "0.8.5",
+    "power": "Now drawing from 'AC Power'",
+    "thermal_state": 0,
+    "load_average": [
+      1.10205078125,
+      1.31005859375,
+      1.31298828125
+    ]
+  },
+  "input_size": [
+    640,
+    360
+  ],
+  "model": "efficientstream-mlx",
+  "source": "animated",
+  "reuse_visual": false,
+  "encoded_frames": 3000,
+  "queue_first_half_p95_ms": 3.03,
+  "queue_second_half_p95_ms": 2.88,
+  "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+  "bits": 16,
+  "fps": 5,
+  "chunk_ms": 1000,
+  "repeat": 2,
+  "warmup_s": 60,
+  "duration_s": 600,
+  "wall_s": 660.476,
+  "updates": 600,
+  "dropped": 0,
+  "drop_fraction": 0.0,
+  "encoded_fps": 5.0,
+  "consumed_fps": 5.0,
+  "reused_frames": 0,
+  "first_signal": null,
+  "p50_ms": 398.834,
+  "p95_ms": 437.772,
+  "queue_p95_ms": 3.006,
+  "generation_updates_ms": []
+}

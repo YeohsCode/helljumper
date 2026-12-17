@@ -1,0 +1,4 @@
+{"source": "efficientstream-mlx", "result": "start", "monotonic_ns": 4734319838750, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"source": "efficientstream-mlx", "result": "Response", "monotonic_ns": 4736145986583, "generation": 1, "frame": 12, "pts_ms": 1325, "candidate": true, "fixture_response": "</Response> 供应商 B 的报价已加载完成，状态文字显示为已加载。"}
+{"source": "fixture_api", "result": "sent", "generation": 1, "monotonic_ns": 4736147915125}
+{"source": "fixture_api", "result": "verified", "generation": 2, "monotonic_ns": 4736195938291}

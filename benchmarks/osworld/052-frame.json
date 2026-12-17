@@ -1,0 +1,49 @@
+{
+  "system": "Helljumper-qwen-frame-921600",
+  "release": "osworld-v2.1",
+  "episodes": [
+    {
+      "elapsed_s": 904.5819772079994,
+      "termination": "time_limit",
+      "frames": 3603,
+      "responses": 1336,
+      "steps": 30,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    }
+  ]
+}

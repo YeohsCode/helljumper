@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/ahmedheakl/EfficientStream",
+  "commit": "29736383d1c05a292bd195869e10ec7159b28810",
+  "sha256": {
+    "requirements/small.txt": "a3e23db3bcb04e332253ed672da6c72af4d1d1e4c48d7edc698e2cf06f469788",
+    "efficientstream/qwen35/video_frames.py": "b9ec59bd1ecd223110d5b3cc0109859db64cbaf0599ec9e19aa1202cda6fdb83",
+    "efficientstream/qwen35/stream_eval.py": "873e0fd904ec91fd4f6d41a038b4cf54bc5e566e7b12ecb104c4e8d82ab9be08",
+    "efficientstream/qwen35/streaming_qwen/model.py": "4906772ce06cff2614fa9720126f6861d26ef02342ea588b3019abdff1f78120",
+    "efficientstream/qwen35/kv_stream.py": "c8c65ecb66c7f6e56626cd4e477ad484783106ab366c7b9ef5a4e54006dcf3b3",
+    "efficientstream/qwen35/streaming_qwen/prompts.py": "4e20863a5d1acd2b443ad10a5eb0d140d05822236ec550ddc872e82726092d80"
+  }
+}

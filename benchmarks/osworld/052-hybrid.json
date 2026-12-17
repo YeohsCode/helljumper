@@ -1,0 +1,133 @@
+{
+  "system": "Helljumper-efficientstream-mlx-921600-hybrid-codex-gpt-6.1-terra",
+  "release": "osworld-v2.1",
+  "episodes": [
+    {
+      "elapsed_s": 170.84035833299276,
+      "termination": "decision_limit",
+      "frames": 681,
+      "responses": 6,
+      "steps": 2,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 6
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    }
+  ],
+  "decision_config": {
+    "mode": "hybrid",
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "max_calls": 6,
+    "timeout_s": 60,
+    "interval_s": 1.0
+  },
+  "budget_source": "decision_calls from agent configuration, steps and seconds from host",
+  "planner_input": "current screenshot, goal, action history and recent non-silent text events",
+  "observer": {
+    "events": {
+      "Silence": 269,
+      "gap": 70
+    },
+    "encoded_size": [
+      1280,
+      704
+    ],
+    "encoded_frames": 538,
+    "reused_frames": 0,
+    "dropped": 140,
+    "cache_hits": 268,
+    "page_refresh": 4,
+    "bridged_gaps": 35,
+    "unaccounted_at_stop": 3
+  },
+  "decisions": [
+    {
+      "call": 1,
+      "frame": 4,
+      "observations": 0,
+      "action": "WAIT",
+      "latency_ms": 18023,
+      "review_frame": 75,
+      "result": "wait"
+    },
+    {
+      "call": 2,
+      "frame": 81,
+      "observations": 0,
+      "action": "CLICK",
+      "latency_ms": 54503,
+      "review_frame": 298,
+      "result": "scene_changed"
+    },
+    {
+      "call": 3,
+      "frame": 303,
+      "observations": 0,
+      "action": "CLICK",
+      "latency_ms": 14743,
+      "review_frame": 361,
+      "result": "executed"
+    },
+    {
+      "call": 4,
+      "frame": 424,
+      "observations": 0,
+      "action": "CLICK",
+      "latency_ms": 14564,
+      "review_frame": 482,
+      "result": "scene_changed"
+    },
+    {
+      "call": 5,
+      "frame": 487,
+      "observations": 0,
+      "action": "CLICK",
+      "latency_ms": 14716,
+      "review_frame": 545,
+      "result": "executed"
+    },
+    {
+      "call": 6,
+      "frame": 572,
+      "observations": 0,
+      "action": "CLICK",
+      "latency_ms": 26143,
+      "review_frame": 676,
+      "result": "scene_changed"
+    }
+  ]
+}

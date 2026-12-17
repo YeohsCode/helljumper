@@ -1,0 +1,11 @@
+{
+  "patches_sha256": [
+    "88ec626a4f2ec602e25954b3ef44ef7afbd7dbe694122b180d6229ddec3e34cc",
+    "a0d1ca4385b6c1406741e39f6647276a96669234a7b3cc68fbb6391a79bb2901",
+    "928859e29c516a77a62b2ab0db2715f62fbee554d204cce69a4e5f007bfbab5a"
+  ],
+  "image_tokens": 220,
+  "matching_template": true,
+  "matching_position_ids": true,
+  "pixel_tolerance": 1e-06
+}
