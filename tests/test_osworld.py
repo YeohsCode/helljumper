@@ -229,7 +229,8 @@ def test_review_pairs_observer_and_planner_images_without_logging_text(tmp_path)
     async def decide(image, context):
         # Capture continues during a slow planner call. The source frame can expire.
         review.frames.clear()
-        return Decision("WAIT", "", "private evidence")
+        c.update(Snapshot(46, 11500, Image.new("RGB", host.SIZE), b"reply frame"))
+        return Decision("CLICK", "327 515", "private evidence")
 
     c = Control(
         SimpleNamespace(config=Config(), decide=decide),
@@ -254,6 +255,9 @@ def test_review_pairs_observer_and_planner_images_without_logging_text(tmp_path)
     details = json.loads((review.folder / "001.json").read_text())
     assert details["observations"][0]["frame"] == 12
     assert details["evidence"] == "private evidence"
+    assert details["reply_frame"] == 46 and details["point_1000"] == [327, 515]
+    assert (review.folder / "001-reply.png").read_bytes() == b"reply frame"
+    assert "point_1000" not in rows[0]
     assert "private goal" not in json.dumps(details)
     assert rows[0]["observation_sources"] == [{"source": "spontaneous", "age_ms": 250}]
     assert "private" not in json.dumps(rows)

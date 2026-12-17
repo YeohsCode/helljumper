@@ -277,3 +277,25 @@ def test_wait_uses_new_pixels_and_has_a_bounded_heartbeat():
         assert await c.wait_for_change(c.latest) == "heartbeat"
 
     asyncio.run(run())
+
+
+def test_click_can_survive_distant_content_loading_only_with_stable_context():
+    from helljumper.harness.control import consistent
+
+    before = Image.new("RGB", (800, 600), "white")
+    after = before.copy()
+    click = Decision("CLICK", "500 500", "")
+    after.paste("black", (0, 500, 800, 600))
+    assert consistent(before, after, click)
+    for verb, args in (
+        ("TYPE", "x"),
+        ("DONE", ""),
+        ("DRAG", "500 500 100 100"),
+        ("DOUBLE_CLICK", "500 500"),
+    ):
+        assert not consistent(before, after, Decision(verb, args, ""))
+    local = after.copy()
+    local.paste("black", (460, 300, 490, 330))
+    assert not consistent(before, local, click)
+    after.paste("black", (0, 0, 800, 150))
+    assert not consistent(before, after, click)
