@@ -5,4 +5,5 @@ codex_transport = "stdio"
 model = "gpt-6.1-terra"
 timeout_s = 60
 interval_s = 1.0
+wait_heartbeat_s = 10
 max_calls = 16

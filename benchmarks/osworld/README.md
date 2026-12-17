@@ -53,6 +53,16 @@ export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
   .local/osworld/upstream/.venv/bin/python benchmarks/osworld/host.py --capture display --out runs/osworld-mac --environment m4-orbstack-tcg
 ```
 
+## 复现同预算决策对照
+
+两轮从相同的初始系统盘启动，分别用 `--mode planner` 和 `--mode hybrid`。两轮均设置 `--max-calls 6`，使用同一份配置文件。复现首次配对时设 `wait_heartbeat_s = 0`。指定相同的任务、环境名、网站、采集方式和主机预算，每轮独立启动来宾并完成评分。
+
+将两组的 agent 日志分别保存为 `runs/pair/planner/agent.jsonl`、`runs/pair/hybrid/agent.jsonl`。各自传给 host 的 `--out` 指向同目录下的 `score`。以下命令汇总结果，排除原始图片、任务文字、输入内容和坐标。
+
+```bash
+uv run python -m benchmarks.osworld.decision_pair runs/pair --task 052
+```
+
 ## 数据权限与题单
 
 [本机清单](macos-inventory.json) · [版本和摘要](source.json) · [六题](streaming.json) · [全量 108 题](all.json)

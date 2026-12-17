@@ -20,6 +20,20 @@ class Snapshot:
     status: str = ""
 
 
+def wait_preview(image):
+    return image.resize((160, 90), Image.Resampling.BOX)
+
+
+def visible_change(before, after):
+    """Wake on a page change or a compact update such as a newly enabled button."""
+    r, g, b = ImageChops.difference(before, after).split()
+    diff = ImageChops.lighter(r, ImageChops.lighter(g, b))
+    mask = diff.point(lambda value: 255 if value >= 32 else 0)
+    if mask.histogram()[255] >= 144:
+        return True
+    return mask.resize((16, 9), Image.Resampling.BOX).getextrema()[1] >= 102
+
+
 def consistent(before, after, command):
     # Ignore minor animation but never blindly attach a slow decision to a newer frame.
     if before.size != after.size:
@@ -140,6 +154,20 @@ class Control:
             await self.changed.wait()
         return self.latest
 
+    async def wait_for_change(self, original):
+        # Compare to the actual request image, including updates during inference.
+        baseline = wait_preview(original.pixels)
+        sample = self.latest
+        try:
+            async with asyncio.timeout(self.config.wait_heartbeat_s):
+                while sample.pixels.size == original.pixels.size:
+                    if visible_change(baseline, wait_preview(sample.pixels)):
+                        break
+                    sample = await self.fresh(sample.number)
+                return "changed"
+        except TimeoutError:
+            return "heartbeat"
+
     async def ask(self, frame, verify=False):
         self.calls += 1
         context = {
@@ -244,4 +272,12 @@ class Control:
                     self.refresh_ms = None
                     self.reset_frame = acknowledged.number
             await asyncio.sleep(self.config.interval_s)
+            if (
+                reply.action == "WAIT"
+                and not reason
+                and self.calls < self.config.max_calls
+                and self.config.wait_heartbeat_s
+            ):
+                resumed = await self.wait_for_change(original)
+                self.record({"event": "wait_resume", "reason": resumed})
         await send(await self.fresh(last), None)

@@ -60,6 +60,7 @@ class Config:
     codex_transport: str = "stdio"
     timeout_s: float = 60
     interval_s: float = 1
+    wait_heartbeat_s: float = 10
     max_calls: int = 16
 
     @classmethod
@@ -75,7 +76,8 @@ class Config:
             or not isinstance(self.model, str)
             or type(self.max_calls) is not int
             or any(
-                type(v) not in (int, float) for v in (self.timeout_s, self.interval_s)
+                type(v) not in (int, float)
+                for v in (self.timeout_s, self.interval_s, self.wait_heartbeat_s)
             )
         ):
             raise ValueError("Invalid decision configuration types")
@@ -89,6 +91,7 @@ class Config:
         if not (
             0 < self.timeout_s <= 300
             and 0 <= self.interval_s <= 60
+            and 0 <= self.wait_heartbeat_s <= 60
             and 2 <= self.max_calls <= 1000
         ):
             raise ValueError("Invalid decision limits")

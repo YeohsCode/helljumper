@@ -203,6 +203,7 @@ async def run(host, log_path, model, max_pixels, config):
                             "max_calls": config.max_calls,
                             "timeout_s": config.timeout_s,
                             "interval_s": config.interval_s,
+                            "wait_heartbeat_s": config.wait_heartbeat_s,
                         }
                     )
                     + "\n"

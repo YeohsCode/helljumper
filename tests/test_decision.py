@@ -252,3 +252,28 @@ def test_stdio_plans_in_distinct_threads_and_rejects_model_substitution():
             await server.decide(b"abc", "rules", {}, {})
 
     asyncio.run(run())
+
+
+def test_wait_uses_new_pixels_and_has_a_bounded_heartbeat():
+    async def run():
+        c = Control(
+            SimpleNamespace(config=Config(wait_heartbeat_s=0.05)), "", lambda _: None
+        )
+        base = Image.new("RGB", (160, 90))
+        first = Snapshot(1, 0, base, b"")
+        c.update(first)
+        waiting = asyncio.create_task(c.wait_for_change(first))
+        await asyncio.sleep(0)
+        flicker = base.copy()
+        flicker.putpixel((1, 1), (255, 255, 255))
+        c.update(Snapshot(2, 250, flicker, b""))
+        await asyncio.sleep(0)
+        assert not waiting.done()
+        button = base.copy()
+        button.paste("white", (80, 40, 90, 46))
+        c.update(Snapshot(3, 500, button, b""))
+        assert await waiting == "changed"
+        assert await c.wait_for_change(first) == "changed"
+        assert await c.wait_for_change(c.latest) == "heartbeat"
+
+    asyncio.run(run())
