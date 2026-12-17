@@ -56,6 +56,17 @@ The default Codex transport reuses a single local process and opens an isolated 
 
 ### OSWorld 2.1 task 052
 
+[With screen-change wake-up](benchmarks/osworld/052-terra-wake.json), both agents saw a blank page on the first request. Each waited once and executed three clicks. Both scored **0** after using all six calls. The two runs produced the same action sequence. The local observer described the site in all six replies but did not report the selected value or menu state.
+
+| Mode | Extra wait before wake-up | Median Terra call | Episode duration |
+|---|---:|---:|---:|
+| Terra alone | 2.03 s | 6.61 s | 71.15 s |
+| EfficientStream + Terra | 6.57 s | 7.95 s | 85.30 s |
+
+Local replay identified two stale hints. The current code invalidates observations as soon as capture detects a changed screen. It also asks the observer to read visible text and checks a wider neighborhood around single clicks when distant images load. These changes followed the scored run.
+
+### Earlier fixed-interval comparison
+
 [Matched runs](benchmarks/osworld/052-terra-paired.json) used the same model, guest image and six-call limit. Both exhausted that limit.
 
 | Mode | Score | Median Terra call | Executed actions | Total tokens |

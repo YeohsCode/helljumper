@@ -1,0 +1,431 @@
+{
+  "task": "052",
+  "config": {
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "codex_transport": "stdio",
+    "max_calls": 6,
+    "timeout_s": 60,
+    "interval_s": 1.0,
+    "wait_heartbeat_s": 10
+  },
+  "comparison": {
+    "status": "paired",
+    "interface_order": [
+      "Helljumper-planner-codex-gpt-6.1-terra",
+      "Helljumper-efficientstream-mlx-921600-hybrid-codex-gpt-6.1-terra"
+    ],
+    "different_interfaces": {},
+    "tasks": 1,
+    "joint_successes": [],
+    "systems": {
+      "Helljumper-planner-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 71.15392133400019,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      },
+      "Helljumper-efficientstream-mlx-921600-hybrid-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 85.30300970800454,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      }
+    }
+  },
+  "planner": {
+    "episode": {
+      "elapsed_s": 71.15392133400019,
+      "termination": "decision_limit",
+      "frames": 283,
+      "responses": 6,
+      "steps": 3,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 6
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    },
+    "latency_ms": [
+      10240,
+      7200,
+      8533,
+      5678,
+      6028,
+      5733
+    ],
+    "median_latency_ms": 6614.0,
+    "proposals": [
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "TYPE",
+      "CLICK",
+      "CLICK"
+    ],
+    "executed": [
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "blocked": {
+      "scene_changed": 2
+    },
+    "host_rejections": {
+      "wait": 3
+    },
+    "calls_with_token_counts": 6,
+    "usage": {
+      "inputTokens": 53073,
+      "cachedInputTokens": 23040,
+      "outputTokens": 211,
+      "totalTokens": 53284
+    },
+    "calls_with_observations": 0,
+    "timeline": [
+      {
+        "call": 1,
+        "frame": 1,
+        "pts_ms": 1,
+        "action": "WAIT",
+        "reply_frame": 41,
+        "changed_during_call": false,
+        "observation_sources": [],
+        "resume": {
+          "reason": "changed",
+          "frame": 55,
+          "wait_ms": 2025
+        }
+      },
+      {
+        "call": 2,
+        "frame": 55,
+        "pts_ms": 13586,
+        "action": "CLICK",
+        "reply_frame": 83,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 3,
+        "frame": 88,
+        "pts_ms": 21898,
+        "action": "CLICK",
+        "reply_frame": 122,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 4,
+        "frame": 171,
+        "pts_ms": 42799,
+        "action": "TYPE",
+        "reply_frame": 193,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 5,
+        "frame": 199,
+        "pts_ms": 49852,
+        "action": "CLICK",
+        "reply_frame": 222,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 6,
+        "frame": 242,
+        "pts_ms": 60684,
+        "action": "CLICK",
+        "reply_frame": 264,
+        "changed_during_call": false,
+        "observation_sources": []
+      }
+    ]
+  },
+  "hybrid": {
+    "episode": {
+      "elapsed_s": 85.30300970800454,
+      "termination": "decision_limit",
+      "frames": 339,
+      "responses": 6,
+      "steps": 3,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 6
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    },
+    "latency_ms": [
+      8198,
+      7690,
+      9623,
+      7509,
+      7780,
+      8123
+    ],
+    "median_latency_ms": 7951.5,
+    "proposals": [
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "TYPE",
+      "CLICK",
+      "CLICK"
+    ],
+    "executed": [
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "blocked": {
+      "scene_changed": 2
+    },
+    "host_rejections": {
+      "wait": 3
+    },
+    "calls_with_token_counts": 6,
+    "usage": {
+      "inputTokens": 53464,
+      "cachedInputTokens": 23040,
+      "outputTokens": 208,
+      "totalTokens": 53672
+    },
+    "calls_with_observations": 6,
+    "timeline": [
+      {
+        "call": 1,
+        "frame": 6,
+        "pts_ms": 1260,
+        "action": "WAIT",
+        "reply_frame": 39,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 503
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 70,
+          "wait_ms": 6573
+        }
+      },
+      {
+        "call": 2,
+        "frame": 72,
+        "pts_ms": 17883,
+        "action": "CLICK",
+        "reply_frame": 103,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1007
+          }
+        ]
+      },
+      {
+        "call": 3,
+        "frame": 110,
+        "pts_ms": 27458,
+        "action": "CLICK",
+        "reply_frame": 149,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1511
+          }
+        ]
+      },
+      {
+        "call": 4,
+        "frame": 192,
+        "pts_ms": 48111,
+        "action": "TYPE",
+        "reply_frame": 222,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1007
+          }
+        ]
+      },
+      {
+        "call": 5,
+        "frame": 229,
+        "pts_ms": 57431,
+        "action": "CLICK",
+        "reply_frame": 260,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 756
+          }
+        ]
+      },
+      {
+        "call": 6,
+        "frame": 286,
+        "pts_ms": 71806,
+        "action": "CLICK",
+        "reply_frame": 318,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1008
+          }
+        ]
+      }
+    ],
+    "observer": {
+      "encoded_frames": 272,
+      "reused_frames": 0,
+      "dropped": 60,
+      "cache_hits": 135,
+      "page_refresh": 4,
+      "events": {
+        "Silence": 136,
+        "gap": 30
+      },
+      "probes": {
+        "accepted": 6
+      },
+      "probe_ms": [
+        666,
+        638,
+        739,
+        203,
+        409,
+        845
+      ],
+      "unaccounted_at_stop": 7
+    }
+  },
+  "revision": "aeb901a",
+  "local_review": {
+    "planner_wait_calls": [
+      1
+    ],
+    "hybrid_wait_calls": [
+      1
+    ],
+    "wait_screen": "blank page body",
+    "hybrid_generic_site_descriptions": 6,
+    "hybrid_observations_with_control_state": 0,
+    "offline_review": {
+      "method": "Six separate two-sample sequences. Each uses the observer source and decision image at their original timestamps. KV state is reused only within each pair.",
+      "source_frames": [
+        4,
+        68,
+        104,
+        188,
+        226,
+        282
+      ],
+      "decision_frames": [
+        6,
+        72,
+        110,
+        192,
+        229,
+        286
+      ],
+      "post_run_guard_rejected_calls": [
+        2,
+        6
+      ],
+      "blank_content_frames": [
+        4,
+        6,
+        68
+      ],
+      "blank_option_answers_blank": 12,
+      "read_text_correct_body_heading_frames": [
+        72,
+        110,
+        188,
+        192,
+        226,
+        229,
+        282,
+        286
+      ],
+      "read_text_placeholder_instead_of_entered_value": [
+        286
+      ]
+    }
+  }
+}

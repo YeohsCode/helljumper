@@ -100,8 +100,33 @@ class Control:
         self.last_update = None
         self.refresh_ms = None
         self.dropped = 0
+        self.scene = None
+        self.scene_size = None
 
     def update(self, snapshot):
+        if self.config.mode == "hybrid" and self.observer is not None:
+            preview = wait_preview(snapshot.pixels)
+            # Capture can be several frames ahead of the inference worker.
+            # Invalidate old text before the worker reports its own refresh.
+            if self.scene is None:
+                self.scene = preview
+            elif self.scene_size != snapshot.pixels.size or visible_change(
+                self.scene, preview
+            ):
+                self.scene = preview
+                self.reset_frame = snapshot.number
+                self.observations.clear()
+                self.observed.clear()
+                self.last_update = None
+                self.refresh_ms = None
+                self.record(
+                    {
+                        "event": "capture_change",
+                        "frame": snapshot.number,
+                        "pts_ms": snapshot.ms,
+                    }
+                )
+            self.scene_size = snapshot.pixels.size
         self.latest = snapshot
         self.changed.set()
 
@@ -132,6 +157,16 @@ class Control:
             return
         if self.observations and self.latest.ms - self.observations[-1][0] <= 4000:
             return
+        if self.reset_frame and not self.observed.is_set():
+            # Give the observer one chunk to catch up after a page transition.
+            # If it lags, plan from fresh pixels without a pre-transition hint.
+            try:
+                await asyncio.wait_for(self.observed.wait(), 0.75)
+            except TimeoutError:
+                self.record({"event": "probe", "status": "observer_behind"})
+                return
+            if self.observations:
+                return
         start = monotonic()
         try:
             async with asyncio.timeout(2.5):

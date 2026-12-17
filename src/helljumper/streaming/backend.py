@@ -7,6 +7,10 @@ from dataclasses import replace
 from helljumper.contracts import UserCommand, VisualEvent
 from helljumper.models.mock import Mock
 
+PROBE_QUESTION = (
+    "请直接读出页面正文里最显眼的标题、输入框或下拉菜单中的文字，保留英文原文。"
+)
+
 
 def load(name, window_ms, bits=16, max_pixels=230400, reuse_visual=False):
     if name == "mock":
@@ -219,11 +223,7 @@ class Backend:
             frame = self.engine.last_frame
             if frame is None or frame.frame < minimum_frame:
                 return None
-            text = self.engine.stream_question(
-                "Describe the current screen in one short phrase. Include one visible "
-                "label if legible. Do not suggest actions or infer success.",
-                limit=28,
-            )
+            text = self.engine.stream_question(PROBE_QUESTION, limit=28)
             return frame.frame, frame.pts_ms, text
 
         answer = await self.loop.run_in_executor(self.worker, branch)

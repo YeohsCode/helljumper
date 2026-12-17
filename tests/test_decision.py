@@ -299,3 +299,43 @@ def test_click_can_survive_distant_content_loading_only_with_stable_context():
     assert not consistent(before, local, click)
     after.paste("black", (0, 0, 800, 150))
     assert not consistent(before, after, click)
+
+
+def test_capture_change_rejects_late_probe_before_model_refresh():
+    async def run():
+        def snapshot(n, color):
+            return Snapshot(n, n * 250, Image.new("RGB", (160, 90), color), b"png")
+
+        async def probe(minimum):
+            c.update(snapshot(70, "navy"))
+            return 68, 17000, "previous page"
+
+        planner = SimpleNamespace(
+            config=Config(), decide=AsyncMock(return_value=Decision("WAIT", "", ""))
+        )
+        rows = []
+        c = Control(planner, "goal", rows.append, SimpleNamespace(probe=probe))
+        c.update(snapshot(68, "white"))
+        await c.supplement()
+        assert rows[-1]["status"] == "stale"
+        c.observe(
+            SimpleNamespace(
+                event="Observe", metrics={}, raw="previous page", frame=69, pts_ms=17250
+            )
+        )
+        await c.ask(c.latest)
+        context = planner.decide.call_args.args[1]
+        assert not context["observations"] and "frame" not in context["stream"]
+        c.observe(
+            SimpleNamespace(
+                event="Observe", metrics={}, raw="current page", frame=72, pts_ms=18000
+            )
+        )
+        c.update(snapshot(72, "navy"))
+        await c.ask(c.latest)
+        assert (
+            planner.decide.call_args.args[1]["observations"][0]["text"]
+            == "current page"
+        )
+
+    asyncio.run(run())
