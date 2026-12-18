@@ -37,7 +37,9 @@ def transfer(url, path, start, end):
                     "--range",
                     f"{offset}-{end - 1}",
                     "--max-filesize",
-                    str(end - offset),
+                    # curl also checks the intermediate redirect's Content-Length,
+                    # which can exceed a tiny config or the last bytes of a range.
+                    str(max(4096, end - offset)),
                     url,
                 ],
                 stdout=out,
