@@ -1,0 +1,1044 @@
+{
+  "task": "052",
+  "config": {
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "codex_transport": "stdio",
+    "max_calls": 16,
+    "timeout_s": 60,
+    "interval_s": 1.0,
+    "wait_heartbeat_s": 10
+  },
+  "comparison": {
+    "status": "paired",
+    "interface_order": [
+      "Helljumper-planner-codex-gpt-6.1-terra",
+      "Helljumper-minicpm-o-4_5-mlx-4bit-230400-hybrid-codex-gpt-6.1-terra"
+    ],
+    "different_interfaces": {},
+    "tasks": 1,
+    "joint_successes": [],
+    "systems": {
+      "Helljumper-planner-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 237.39299754198873,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      },
+      "Helljumper-minicpm-o-4_5-mlx-4bit-230400-hybrid-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 215.22187999999733,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      }
+    }
+  },
+  "planner": {
+    "episode": {
+      "elapsed_s": 237.39299754198873,
+      "termination": "decision_limit",
+      "frames": 943,
+      "responses": 16,
+      "steps": 4,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 16
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    },
+    "latency_ms": [
+      7852,
+      7127,
+      11385,
+      5690,
+      7029,
+      9176,
+      7315,
+      11929,
+      6837,
+      11127,
+      9488,
+      11626,
+      5338,
+      12117,
+      6750,
+      6960
+    ],
+    "median_latency_ms": 7583.5,
+    "proposals": [
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "TYPE",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "executed": [
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "controller_roundtrip_ms": [
+      15115,
+      8037,
+      5715,
+      40319
+    ],
+    "blocked": {
+      "scene_changed": 11
+    },
+    "host_rejections": {
+      "wait": 12
+    },
+    "calls_with_token_counts": 16,
+    "usage": {
+      "inputTokens": 142769,
+      "cachedInputTokens": 78080,
+      "outputTokens": 635,
+      "totalTokens": 143404
+    },
+    "calls_with_observations": 0,
+    "timeline": [
+      {
+        "call": 1,
+        "frame": 1,
+        "pts_ms": 1,
+        "action": "WAIT",
+        "reply_frame": 32,
+        "changed_during_call": false,
+        "observation_sources": [],
+        "resume": {
+          "reason": "changed",
+          "frame": 74,
+          "wait_ms": 9321
+        }
+      },
+      {
+        "call": 2,
+        "frame": 74,
+        "pts_ms": 18384,
+        "action": "CLICK",
+        "reply_frame": 102,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 3,
+        "frame": 107,
+        "pts_ms": 26683,
+        "action": "CLICK",
+        "reply_frame": 152,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 4,
+        "frame": 218,
+        "pts_ms": 54632,
+        "action": "TYPE",
+        "reply_frame": 240,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 5,
+        "frame": 246,
+        "pts_ms": 61680,
+        "action": "CLICK",
+        "reply_frame": 273,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 6,
+        "frame": 312,
+        "pts_ms": 78310,
+        "action": "CLICK",
+        "reply_frame": 348,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 7,
+        "frame": 354,
+        "pts_ms": 88885,
+        "action": "CLICK",
+        "reply_frame": 383,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 8,
+        "frame": 411,
+        "pts_ms": 103236,
+        "action": "CLICK",
+        "reply_frame": 458,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 9,
+        "frame": 463,
+        "pts_ms": 116339,
+        "action": "CLICK",
+        "reply_frame": 490,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 10,
+        "frame": 656,
+        "pts_ms": 164950,
+        "action": "CLICK",
+        "reply_frame": 700,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 11,
+        "frame": 705,
+        "pts_ms": 177294,
+        "action": "CLICK",
+        "reply_frame": 742,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 12,
+        "frame": 748,
+        "pts_ms": 188125,
+        "action": "CLICK",
+        "reply_frame": 794,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 13,
+        "frame": 799,
+        "pts_ms": 200974,
+        "action": "CLICK",
+        "reply_frame": 820,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 14,
+        "frame": 825,
+        "pts_ms": 207522,
+        "action": "CLICK",
+        "reply_frame": 873,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 15,
+        "frame": 878,
+        "pts_ms": 220873,
+        "action": "CLICK",
+        "reply_frame": 904,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 16,
+        "frame": 910,
+        "pts_ms": 228934,
+        "action": "CLICK",
+        "reply_frame": 937,
+        "changed_during_call": true,
+        "observation_sources": []
+      }
+    ]
+  },
+  "hybrid": {
+    "episode": {
+      "elapsed_s": 215.22187999999733,
+      "termination": "decision_limit",
+      "frames": 855,
+      "responses": 16,
+      "steps": 3,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 16
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    },
+    "latency_ms": [
+      7083,
+      6890,
+      10183,
+      7422,
+      11950,
+      7384,
+      8041,
+      8749,
+      8488,
+      6845,
+      5472,
+      6786,
+      8956,
+      9054,
+      7941,
+      11479
+    ],
+    "median_latency_ms": 7991.0,
+    "proposals": [
+      "WAIT",
+      "WAIT",
+      "CLICK",
+      "TYPE",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "PRESS",
+      "CLICK",
+      "CLICK"
+    ],
+    "executed": [
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "controller_roundtrip_ms": [
+      12232,
+      7538,
+      4212
+    ],
+    "blocked": {
+      "scene_changed": 10
+    },
+    "host_rejections": {
+      "wait": 13
+    },
+    "calls_with_token_counts": 16,
+    "usage": {
+      "inputTokens": 143417,
+      "cachedInputTokens": 74624,
+      "outputTokens": 616,
+      "totalTokens": 144033
+    },
+    "calls_with_observations": 8,
+    "timeline": [
+      {
+        "call": 1,
+        "frame": 7,
+        "pts_ms": 1513,
+        "action": "WAIT",
+        "reply_frame": 36,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "spontaneous",
+            "age_ms": 1512
+          }
+        ],
+        "resume": {
+          "reason": "heartbeat",
+          "frame": 80,
+          "wait_ms": 10003
+        }
+      },
+      {
+        "call": 2,
+        "frame": 82,
+        "pts_ms": 20385,
+        "action": "WAIT",
+        "reply_frame": 110,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1258
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 115,
+          "wait_ms": 4
+        }
+      },
+      {
+        "call": 3,
+        "frame": 115,
+        "pts_ms": 28694,
+        "action": "CLICK",
+        "reply_frame": 155,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "spontaneous",
+            "age_ms": 3527
+          }
+        ]
+      },
+      {
+        "call": 4,
+        "frame": 212,
+        "pts_ms": 53131,
+        "action": "TYPE",
+        "reply_frame": 242,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1008
+          }
+        ]
+      },
+      {
+        "call": 5,
+        "frame": 250,
+        "pts_ms": 62701,
+        "action": "CLICK",
+        "reply_frame": 297,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1511
+          }
+        ]
+      },
+      {
+        "call": 6,
+        "frame": 337,
+        "pts_ms": 84599,
+        "action": "CLICK",
+        "reply_frame": 366,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1508
+          }
+        ]
+      },
+      {
+        "call": 7,
+        "frame": 376,
+        "pts_ms": 94418,
+        "action": "CLICK",
+        "reply_frame": 408,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1257
+          }
+        ]
+      },
+      {
+        "call": 8,
+        "frame": 435,
+        "pts_ms": 109282,
+        "action": "WAIT",
+        "reply_frame": 470,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1258
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 475,
+          "wait_ms": 3
+        }
+      },
+      {
+        "call": 9,
+        "frame": 485,
+        "pts_ms": 121860,
+        "action": "CLICK",
+        "reply_frame": 518,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 10,
+        "frame": 534,
+        "pts_ms": 134195,
+        "action": "CLICK",
+        "reply_frame": 561,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 11,
+        "frame": 576,
+        "pts_ms": 144767,
+        "action": "CLICK",
+        "reply_frame": 597,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 12,
+        "frame": 613,
+        "pts_ms": 154081,
+        "action": "CLICK",
+        "reply_frame": 639,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 13,
+        "frame": 655,
+        "pts_ms": 164661,
+        "action": "CLICK",
+        "reply_frame": 690,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 14,
+        "frame": 706,
+        "pts_ms": 177499,
+        "action": "PRESS",
+        "reply_frame": 741,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 15,
+        "frame": 757,
+        "pts_ms": 190341,
+        "action": "CLICK",
+        "reply_frame": 788,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 16,
+        "frame": 804,
+        "pts_ms": 202175,
+        "action": "CLICK",
+        "reply_frame": 849,
+        "changed_during_call": true,
+        "observation_sources": []
+      }
+    ],
+    "observer": {
+      "model": "minicpm-o-4_5-mlx-4bit",
+      "unsampled_frames": 639,
+      "encoded_frames": 186,
+      "reused_frames": 0,
+      "dropped": 28,
+      "cache_hits": 171,
+      "page_refresh": 54,
+      "updates": 186,
+      "update_p95_ms": 1822.806,
+      "encoded_sizes_by_update": {
+        "630x350": 186
+      },
+      "encoded_fps": 0.864,
+      "reports_sent": {
+        "spontaneous": 2,
+        "prompted": 6
+      },
+      "calls_with_spontaneous_reports": 2,
+      "events": {
+        "Observe": 69,
+        "Silence": 117,
+        "gap": 28
+      },
+      "probes": {
+        "accepted": 6,
+        "observer_behind": 8
+      },
+      "probe_ms": [
+        474,
+        635,
+        795,
+        813,
+        1098,
+        1081
+      ],
+      "unaccounted_at_stop": 2
+    }
+  },
+  "control_comparison": {
+    "status": "paired",
+    "interface_order": [
+      "Helljumper-efficientstream-mlx-921600-hybrid-codex-gpt-6.1-terra",
+      "Helljumper-minicpm-o-4_5-mlx-4bit-230400-hybrid-codex-gpt-6.1-terra"
+    ],
+    "different_interfaces": {},
+    "tasks": 1,
+    "joint_successes": [],
+    "systems": {
+      "Helljumper-efficientstream-mlx-921600-hybrid-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 304.2390843329922,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      },
+      "Helljumper-minicpm-o-4_5-mlx-4bit-230400-hybrid-codex-gpt-6.1-terra": {
+        "completion_rate": 0.0,
+        "timeouts": 1,
+        "all_elapsed_s": 215.22187999999733,
+        "joint_success_median_s": null,
+        "mean_evaluator_score": 0.0
+      }
+    }
+  },
+  "control": {
+    "episode": {
+      "elapsed_s": 304.2390843329922,
+      "termination": "decision_limit",
+      "frames": 1205,
+      "responses": 16,
+      "steps": 7,
+      "task_id": "052",
+      "snapshot": "sha256:14b08aa7ba6c023ecb91d46de8df5de32af4d1d6bd75ea925519caf9677fc8b3",
+      "instruction_sha256": "e1c45a8fa28e7c2311bf9070cd030c537449a964f39904cef84f075fea5b6ad8",
+      "environment": {
+        "runtime": "happysixd/osworld-docker@sha256:0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9",
+        "provider_mode": "mac-docker-tcg",
+        "size": [
+          1920,
+          1080
+        ],
+        "fps_target": 4,
+        "capture": "display",
+        "web": "localhost:18521",
+        "host": "mac-orbstack-tcg-local",
+        "interface": "direct"
+      },
+      "permissions": [
+        "pixels",
+        "click",
+        "double_click",
+        "right_click",
+        "drag",
+        "typing_ascii",
+        "press",
+        "hotkey",
+        "vertical_scroll",
+        "done"
+      ],
+      "budget": {
+        "steps": 200,
+        "seconds": 900,
+        "decision_calls": 16
+      },
+      "status": "timeout",
+      "score": 0.0,
+      "completed": false,
+      "completion_rule": "full_score_within_budget"
+    },
+    "latency_ms": [
+      12166,
+      8918,
+      7137,
+      7640,
+      13354,
+      9229,
+      5914,
+      8481,
+      5589,
+      10014,
+      4814,
+      6979,
+      6750,
+      6041,
+      8233,
+      8573
+    ],
+    "median_latency_ms": 7936.5,
+    "proposals": [
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "TYPE",
+      "CLICK",
+      "CLICK",
+      "WAIT",
+      "WAIT",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "executed": [
+      "CLICK",
+      "CLICK",
+      "TYPING",
+      "CLICK",
+      "CLICK",
+      "CLICK",
+      "CLICK"
+    ],
+    "controller_roundtrip_ms": [
+      19554,
+      38669,
+      6338,
+      4489,
+      4217,
+      33793,
+      8559
+    ],
+    "blocked": {
+      "scene_changed": 6
+    },
+    "host_rejections": {
+      "wait": 9
+    },
+    "calls_with_token_counts": 16,
+    "usage": {
+      "inputTokens": 143932,
+      "cachedInputTokens": 71168,
+      "outputTokens": 627,
+      "totalTokens": 144559
+    },
+    "calls_with_observations": 11,
+    "timeline": [
+      {
+        "call": 1,
+        "frame": 7,
+        "pts_ms": 1511,
+        "action": "WAIT",
+        "reply_frame": 55,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 756
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 88,
+          "wait_ms": 6813
+        }
+      },
+      {
+        "call": 2,
+        "frame": 96,
+        "pts_ms": 23923,
+        "action": "CLICK",
+        "reply_frame": 132,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1513
+          }
+        ]
+      },
+      {
+        "call": 3,
+        "frame": 141,
+        "pts_ms": 35256,
+        "action": "CLICK",
+        "reply_frame": 169,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1764
+          }
+        ]
+      },
+      {
+        "call": 4,
+        "frame": 253,
+        "pts_ms": 64273,
+        "action": "CLICK",
+        "reply_frame": 283,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1761
+          }
+        ]
+      },
+      {
+        "call": 5,
+        "frame": 443,
+        "pts_ms": 112140,
+        "action": "TYPE",
+        "reply_frame": 496,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 6,
+        "frame": 531,
+        "pts_ms": 134294,
+        "action": "CLICK",
+        "reply_frame": 568,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1764
+          }
+        ]
+      },
+      {
+        "call": 7,
+        "frame": 601,
+        "pts_ms": 151921,
+        "action": "CLICK",
+        "reply_frame": 625,
+        "changed_during_call": false,
+        "observation_sources": []
+      },
+      {
+        "call": 8,
+        "frame": 652,
+        "pts_ms": 164774,
+        "action": "WAIT",
+        "reply_frame": 686,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 2016
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 691,
+          "wait_ms": 4
+        }
+      },
+      {
+        "call": 9,
+        "frame": 694,
+        "pts_ms": 175350,
+        "action": "WAIT",
+        "reply_frame": 716,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1510
+          }
+        ],
+        "resume": {
+          "reason": "changed",
+          "frame": 754,
+          "wait_ms": 8076
+        }
+      },
+      {
+        "call": 10,
+        "frame": 762,
+        "pts_ms": 192475,
+        "action": "CLICK",
+        "reply_frame": 802,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1509
+          }
+        ]
+      },
+      {
+        "call": 11,
+        "frame": 943,
+        "pts_ms": 238055,
+        "action": "CLICK",
+        "reply_frame": 962,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 12,
+        "frame": 977,
+        "pts_ms": 246614,
+        "action": "CLICK",
+        "reply_frame": 1005,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 13,
+        "frame": 1021,
+        "pts_ms": 257700,
+        "action": "CLICK",
+        "reply_frame": 1047,
+        "changed_during_call": true,
+        "observation_sources": []
+      },
+      {
+        "call": 14,
+        "frame": 1057,
+        "pts_ms": 266769,
+        "action": "CLICK",
+        "reply_frame": 1081,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1260
+          }
+        ]
+      },
+      {
+        "call": 15,
+        "frame": 1089,
+        "pts_ms": 274830,
+        "action": "CLICK",
+        "reply_frame": 1121,
+        "changed_during_call": false,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1260
+          }
+        ]
+      },
+      {
+        "call": 16,
+        "frame": 1165,
+        "pts_ms": 293976,
+        "action": "CLICK",
+        "reply_frame": 1199,
+        "changed_during_call": true,
+        "observation_sources": [
+          {
+            "source": "prompted",
+            "age_ms": 1765
+          }
+        ]
+      }
+    ],
+    "observer": {
+      "model": "efficientstream-mlx",
+      "unsampled_frames": 0,
+      "encoded_frames": 928,
+      "reused_frames": 0,
+      "dropped": 272,
+      "cache_hits": 463,
+      "page_refresh": 30,
+      "updates": 464,
+      "update_p95_ms": 762.242,
+      "encoded_sizes_by_update": {
+        "1280x704": 464
+      },
+      "encoded_fps": 3.05,
+      "reports_sent": {
+        "prompted": 11
+      },
+      "calls_with_spontaneous_reports": 0,
+      "events": {
+        "Silence": 464,
+        "gap": 136
+      },
+      "probes": {
+        "accepted": 11,
+        "stale": 1,
+        "observer_behind": 2
+      },
+      "probe_ms": [
+        872,
+        1309,
+        871,
+        795,
+        1161,
+        2483,
+        1125,
+        862,
+        1362,
+        1095,
+        569,
+        824
+      ],
+      "unaccounted_at_stop": 5
+    }
+  }
+}

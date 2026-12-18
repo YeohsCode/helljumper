@@ -402,9 +402,9 @@ async def run(args, pipe):
 
     if sys.platform == "darwin":
         if __package__:
-            from .docker_boot import configure_mac_provider
+            from .docker_boot import check_frame, configure_mac_provider
         else:
-            from docker_boot import configure_mac_provider
+            from docker_boot import check_frame, configure_mac_provider
         configure_mac_provider(
             env_module, image["runtime_image"], use_display=args.capture == "display"
         )
@@ -460,6 +460,10 @@ async def run(args, pipe):
             await asyncio.to_thread(env.reset, task_config=task)
             if not env.instruction:
                 raise ValueError("Missing task instruction")
+            if sys.platform == "darwin" and args.capture == "display":
+                # Setup can outlast the guest idle timer even after a valid boot.
+                # Reject an inactive display before spending any planner calls.
+                check_frame(await asyncio.to_thread(env.controller.get_screenshot))
             with (path / "actions.jsonl").open("x", buffering=1) as trace:
                 if args.capture == "websocket":
                     with env.controller.open_stream(

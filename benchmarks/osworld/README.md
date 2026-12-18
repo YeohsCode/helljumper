@@ -4,9 +4,13 @@
 
 OSWorld 2.1 [完整题单](all.json)有 108 题，其中 82 题列入[无需外网分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/test_v2_offline_no_internet.json)。Helljumper 首轮从 108 题中选取[流式交互分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/streaming_interaction.json)。[官方定义](https://osworld-v2.xlang.ai/)强调观察和执行之间仍在变化的画面。[Skydive 发布说明](https://openai.com/index/meet-skydive/)公布了 OSWorld 2.1 的耗时与完成情况，没有列出逐题清单或运行环境。六题单独报告，完整评测按 108 题统计。当前 host.py 支持运行六题或用 `--task` 指定其中一题，prepare.py 支持两种题单。
 
-[052 旧版 EfficientStream 混合模式实跑](052-hybrid.json)记录了 6 次 GPT‑6.1 Terra 调用和 2 次实际点击，得分 0。[决策与拦截明细](../../docs/decision.md#osworld-052-实跑)列出本轮的限制和流式观察结果。
+## 当前对照
 
-## 当前方案
+第 052 题分别运行了 [6 次调用](052-minicpm-6.json)和 [16 次调用](052-minicpm-16.json)两轮。每轮包含 MiniCPM + Terra、Terra 单独决策和 EfficientStream + Terra。详见[结果与移动弹窗分析](../../docs/minicpm-plan.md)。
+
+## 历史记录
+
+[052 旧版 EfficientStream 混合模式实跑](052-hybrid.json)记录了 6 次 GPT‑6.1 Terra 调用和 2 次实际点击，得分 0。[决策与拦截明细](../../docs/decision.md#osworld-052-实跑)列出本轮的限制和流式观察结果。
 
 [052 画面变化唤醒对照](052-terra-wake.json)已完成。两个模式各等 1 次、执行 3 次点击、得 0 分。两组都在 6 次调用后结束。6 对画面的本地回放查出 2 条旧观察，采集端已增加即时失效检查。
 
@@ -25,7 +29,7 @@ OSWorld 2.1 [完整题单](all.json)有 108 题，其中 82 题列入[无需外�
 
 两组模型回复均为 `None`。另用官方 PythonController 发送 `Ctrl+Alt+T`，控制器在 7.21 秒后返回，读屏确认终端窗口已打开。正式任务由评测入口载入题目、执行动作并调用官方评分器。
 
-[视频接收端](agent.py)等待第二帧最多 500 ms。超时后把已有帧作为单帧片段送入同一个流式会话，编码器记录补齐帧数。相邻输入相隔超过 1.5 秒时重置上下文。
+[视频接收端](agent.py)把每张来宾截图交给决策层。MiniCPM 每秒取第一帧，收到后立即编码。EfficientStream 等待第二帧最多 500 ms，超时后编码已有帧并记录补齐帧数。相邻输入相隔超过 1.5 秒时，EfficientStream 重置上下文。
 
 [上游启动代码](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/desktop_env/providers/docker/provider.py)在缺少 KVM 时设置 `KVM=N`。[本机适配](docker_boot.py)使用 TCG 软件模拟、4 核、4 GiB 内存和用户态网络，显式转发端口。每次用只读底盘和独立写入层，容器退出时移除写入层。任务耗时单列主机和加速模式。
 
@@ -66,6 +70,14 @@ export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
 ```bash
 uv run python -m benchmarks.osworld.decision_pair runs/pair --task 052
 ```
+
+做三组对照时，在 `runs/pair/efficient` 保存同一预算下的 `--mode hybrid --model efficientstream-mlx --max-pixels 921600` 结果。保留 `runs/pair/hybrid` 给默认的 MiniCPM 组，`runs/pair/planner` 给 Terra 单独决策组。三组共用同一任务文件和底盘，各自创建独立来宾，逐组执行。下面的命令会核对任务、环境、预算、权限和决策配置。
+
+```bash
+uv run python -m benchmarks.osworld.decision_pair runs/pair --task 052 --control runs/pair/efficient
+```
+
+报告里的 `unsampled_frames` 表示观察器按采样节奏跳过的来宾帧数，`dropped` 表示队列积压时丢弃的帧数。`reports_sent` 按实际发送次数统计每次决策附带的文字，其中 `spontaneous` 来自本地观察事件，`prompted` 来自决策前的缓存追问。
 
 ### 复核等待原因
 

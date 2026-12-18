@@ -345,3 +345,41 @@ def test_capture_change_rejects_late_probe_before_model_refresh():
         )
 
     asyncio.run(run())
+
+
+def test_wait_for_changed_page_after_stale_probe():
+    async def run():
+        def frame(n, color):
+            return Snapshot(n, 250 * n, Image.new("RGB", (160, 90), color), b"png")
+
+        async def probe(minimum):
+            control.update(frame(350, "navy"))
+            return 347, 86750, "old screen"
+
+        planner = SimpleNamespace(
+            config=Config(), decide=AsyncMock(return_value=Decision("WAIT", "", ""))
+        )
+        log = []
+        control = Control(planner, "goal", log.append, SimpleNamespace(probe=probe))
+        control.update(frame(347, "white"))
+        pending = asyncio.create_task(control.supplement())
+        await asyncio.sleep(0)
+        assert not pending.done()
+        control.update(frame(351, "navy"))
+        control.observe(
+            SimpleNamespace(
+                event="Observe",
+                metrics={"page_refresh": True},
+                raw="new screen",
+                frame=351,
+                pts_ms=87750,
+            )
+        )
+        await pending
+        await control.ask(control.latest)
+        assert [r["status"] for r in log if r["event"] == "probe"] == ["stale"]
+        assert planner.decide.call_args.args[1]["observations"] == [
+            {"ms": 87750, "text": "new screen", "source": "spontaneous"}
+        ]
+
+    asyncio.run(run())

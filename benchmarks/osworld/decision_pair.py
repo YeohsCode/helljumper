@@ -1,12 +1,47 @@
-"""Compare one planner-only episode and one hybrid episode, without screenshot data."""
+"""Compare planner-only and hybrid episodes without exporting screenshots or text."""
 
 import argparse
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from statistics import median
 
 from .compare import compare, read_run
+
+
+def observer_stats(events, calls, episode):
+    """Separate capture, inference and the subset of reports sent to the planner."""
+    updates = [r for r in events if "update_ms" in r.get("metrics", {})]
+    durations = sorted(r["metrics"]["update_ms"] for r in updates)
+    reports = Counter(
+        obs["source"] for call in calls for obs in call.get("observation_sources", [])
+    )
+    sizes = Counter(
+        "x".join(map(str, row["metrics"]["encoded_size"]))
+        for row in updates
+        if "encoded_size" in row["metrics"]
+    )
+    return {
+        "updates": len(updates),
+        "update_p95_ms": durations[math.ceil(0.95 * len(durations)) - 1]
+        if durations
+        else None,
+        "encoded_sizes_by_update": sizes,
+        "encoded_fps": round(
+            sum(r["metrics"].get("encoded_frames", 0) for r in updates)
+            / episode["elapsed_s"],
+            3,
+        ),
+        "reports_sent": reports,
+        "calls_with_spontaneous_reports": sum(
+            any(
+                obs["source"] == "spontaneous"
+                for obs in c.get("observation_sources", [])
+            )
+            for c in calls
+        ),
+    }
 
 
 def summarize(folder, task, mode):
@@ -47,6 +82,11 @@ def summarize(folder, task, mode):
         "proposals": [c["action"] for c in calls],
         "executed": [
             op["action_type"] if isinstance(op, dict) else op for op in executed
+        ],
+        "controller_roundtrip_ms": [
+            round((row["returned_s"] - row["issued_s"]) * 1000)
+            for row in actions
+            if "action" in row and "returned_s" in row and "issued_s" in row
         ],
         "blocked": Counter(r["reason"] for r in events if r["event"] == "blocked"),
         "host_rejections": Counter(r["rejected"] for r in actions if "rejected" in r),
@@ -89,6 +129,7 @@ def summarize(folder, task, mode):
             "model": config.get("observer"),
             "unsampled_frames": skipped,
             **counts,
+            **observer_stats(events, calls, episode),
             "events": Counter(r["event"] for r in events if "metrics" in r),
             "probes": Counter(r["status"] for r in events if r["event"] == "probe"),
             "probe_ms": [
@@ -109,23 +150,35 @@ def summarize(folder, task, mode):
     )
 
 
-def paired(root, task):
+def paired(root, task, control=None):
     left, config, planner = summarize(root / "planner", task, "planner")
     right, other, hybrid = summarize(root / "hybrid", task, "hybrid")
     if config != other:
         raise ValueError("Decision configuration differs")
-    return {
+    result = {
         "task": task,
         "config": config,
         "comparison": compare([task], left, right),
         "planner": planner,
         "hybrid": hybrid,
     }
+    if control:
+        baseline, settings, details = summarize(control, task, "hybrid")
+        if config != settings:
+            raise ValueError("Control decision configuration differs")
+        if baseline[0] == right[0]:
+            raise ValueError("Select a different observer for the control")
+        result["control_comparison"] = compare([task], baseline, right)
+        result["control"] = details
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--task", required=True)
+    parser.add_argument(
+        "--control", type=Path, help="Second hybrid run with a different observer"
+    )
     args = parser.parse_args()
-    print(json.dumps(paired(args.root, args.task), indent=2))
+    print(json.dumps(paired(args.root, args.task, args.control), indent=2))

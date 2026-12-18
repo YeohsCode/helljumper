@@ -110,11 +110,42 @@ def check_frame(data):
         return image.convert("RGB")
 
 
+def keep_guest_awake(opener, port):
+    """Keep the disposable GNOME session visible during setup and inference."""
+    for command in (
+        ["gsettings", "set", "org.gnome.desktop.session", "idle-delay", "uint32 0"],
+        ["xset", "dpms", "force", "on"],
+        ["xset", "-dpms"],
+        ["xset", "s", "off"],
+        [
+            "gdbus",
+            "call",
+            "--session",
+            "--dest",
+            "org.gnome.ScreenSaver",
+            "--object-path",
+            "/org/gnome/ScreenSaver",
+            "--method",
+            "org.gnome.ScreenSaver.SetActive",
+            "false",
+        ],
+    ):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{port}/execute",
+            data=json.dumps({"command": command, "shell": False}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with opener.open(request, timeout=30) as response:
+            if json.load(response).get("returncode") != 0:
+                raise ValueError(f"Guest display setup not ready: {command[0]}")
+
+
 def desktop(cid, port, timeout, *, display=None):
     deadline = time.monotonic() + timeout
     url = f"http://127.0.0.1:{port}/screenshot"
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     last = "not ready"
+    awake = False
     while time.monotonic() < deadline:
         if docker("inspect", "-f", "{{.State.Running}}", cid) != "true":
             raise RuntimeError("OSWorld VM exited")
@@ -142,6 +173,9 @@ def desktop(cid, port, timeout, *, display=None):
                     or state.get("output", "").strip() != "active"
                 ):
                     raise ValueError("GNOME Shell not yet active")
+                if not awake:
+                    keep_guest_awake(opener, port)
+                    awake = True
                 return check_frame(display.get_screenshot())
             with opener.open(url, timeout=10) as res:
                 return check_frame(res.read(16 * 1024**2))

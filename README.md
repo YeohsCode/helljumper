@@ -54,33 +54,17 @@ In hybrid mode, the observer keeps processing frames during planning. The planne
 
 The default Codex transport reuses a single local process and opens an isolated thread for each decision. If the observer has no recent text, the agent asks a short question using the live video cache. Logs distinguish these answers from spontaneous events.
 
-## What works today
+## OSWorld 2.1 · Task 052
 
-### OSWorld 2.1 task 052 with the previous EfficientStream observer
+The task asks the agent to select a hotel suite on TravelHub. In the [six-call runs](benchmarks/osworld/052-minicpm-6.json), all three agents reached the search step. In the [sixteen-call runs](benchmarks/osworld/052-minicpm-16.json), a moving offer dialog blocked the booking flow.
 
-[With screen-change wake-up](benchmarks/osworld/052-terra-wake.json), both agents saw a blank page on the first request. Each waited once and executed three clicks. Both scored **0** after using all six calls. The two runs produced the same action sequence. The local observer described the site in all six replies but did not report the selected value or menu state.
+| Configuration | 6 calls · score / time | 16 calls · score / time |
+|---|---:|---:|
+| Terra | 0 / 75.42 s | 0 / 237.39 s |
+| MiniCPM + Terra | 0 / 103.12 s | 0 / 215.22 s |
+| EfficientStream + Terra | 0 / 84.54 s | 0 / 304.24 s |
 
-| Mode | Extra wait before wake-up | Median Terra call | Episode duration |
-|---|---:|---:|---:|
-| Terra alone | 2.03 s | 6.61 s | 71.15 s |
-| EfficientStream + Terra | 6.57 s | 7.95 s | 85.30 s |
-
-Local replay identified two stale hints. The current code invalidates observations as soon as capture detects a changed screen. It also asks the observer to read visible text and checks a wider neighborhood around single clicks when distant images load. These changes followed the scored run.
-
-### Earlier fixed-interval comparison
-
-[Matched runs](benchmarks/osworld/052-terra-paired.json) used the same model, guest image and six-call limit. Both exhausted that limit.
-
-| Mode | Score | Median Terra call | Executed actions | Total tokens |
-|---|---:|---:|---:|---:|
-| Terra alone | 0 | 6.80 s | 1 click | 53,179 |
-| EfficientStream + Terra | 0 | 5.82 s | 0 | 53,517 |
-
-The observer encoded 170 frames. It stayed silent on all 85 updates. Each of the six planning requests included a prompted answer from the video cache. Terra chose WAIT every time. The measured latency covers the Terra call, excluding local observation. The new wait-for-change behavior was added after these runs. Set `wait_heartbeat_s = 0` to reproduce their polling behavior.
-
-### Earlier run
-
-[OSWorld 2.1 task 052](benchmarks/osworld/052-hybrid.json) scored **0** in the first hybrid run. The observer encoded 538 frames and returned silence on all 269 updates. Terra proposed five clicks. Two executed and three were blocked after the screen changed. The run stopped at its six-call budget. Decision latency ranged from 14.56 to 54.50 seconds.
+With MiniCPM, Terra received local text on 8 of 16 calls. None reached the last eight calls while the dialog was moving. Its Close button moved about 175 pixels during one 6.55-second decision. The next step is to measure target motion and input delivery delay separately. [Frame analysis](docs/minicpm-plan.md) · [Earlier runs](docs/decision.md)
 
 The [benchmark setup](benchmarks/osworld/README.md) runs an Ubuntu guest via Docker and QEMU on macOS. Model weights and gated benchmark data are separate downloads. Qwen3.5‑0.8B is the single-frame comparison model.
 

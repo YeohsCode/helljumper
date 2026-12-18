@@ -152,29 +152,37 @@ class Control:
         ):
             self.observations.append((event.pts_ms, event.raw[:256], "spontaneous"))
 
+    async def wait_for_observer(self, deadline):
+        # A change can occur while the previous probe is decoding. A late frame
+        # from that generation cannot satisfy the new page's readiness event.
+        while self.reset_frame and not self.observed.is_set():
+            try:
+                async with asyncio.timeout_at(deadline):
+                    await self.observed.wait()
+            except TimeoutError:
+                self.record({"event": "probe", "status": "observer_behind"})
+                return False
+        return True
+
     async def supplement(self):
         if self.observer is None or self.config.mode != "hybrid":
             return
+        # Share one time budget between waiting for a sampled frame, decoding
+        # a probe, and waiting for a new page if it changes during the probe.
+        deadline = asyncio.get_running_loop().time() + 2.5
+        if not await self.wait_for_observer(deadline):
+            return
         if self.observations and self.latest.ms - self.observations[-1][0] <= 4000:
             return
-        if self.reset_frame and not self.observed.is_set():
-            # Give the observer one chunk to catch up after a page transition.
-            # If it lags, plan from fresh pixels without a pre-transition hint.
-            try:
-                await asyncio.wait_for(self.observed.wait(), 0.75)
-            except TimeoutError:
-                self.record({"event": "probe", "status": "observer_behind"})
-                return
-            if self.observations:
-                return
         start = monotonic()
         try:
-            async with asyncio.timeout(2.5):
+            async with asyncio.timeout_at(deadline):
                 result = await self.observer.probe(self.reset_frame)
         except TimeoutError:
             self.record({"event": "probe", "status": "timeout"})
             return
         if result is None:
+            await self.wait_for_observer(deadline)
             return
         number, ms, text = result
         text = text.strip()
@@ -185,6 +193,8 @@ class Control:
             status = "empty"
         else:
             self.observations.append((ms, text[:256], "prompted"))
+        if status == "stale":
+            await self.wait_for_observer(deadline)
         self.record(
             {
                 "event": "probe",
