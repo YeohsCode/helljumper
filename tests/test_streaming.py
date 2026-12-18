@@ -1,13 +1,8 @@
-import asyncio
-import threading
 from dataclasses import replace
 
 import av
 import pytest
 
-from helljumper.contracts import SessionConfig, UserCommand
-from helljumper.models.mock import Mock
-from helljumper.streaming.backend import Backend
 from helljumper.streaming.scheduler import ChunkScheduler
 from helljumper.streaming.sources import replay, synthetic
 
@@ -57,97 +52,10 @@ def test_video_roundtrip(tmp_path):
     path = tmp_path / "quote.mp4"
     with av.open(str(path), "w") as output:
         video = output.add_stream("mpeg4", rate=30)
-        video.cctx.width, video.cctx.height = 640, 360
+        video.codec_context.width, video.codec_context.height = 640, 360
         for frame in synthetic():
             output.mux(video.encode(av.VideoFrame.from_image(frame.pixels)))
         output.mux(video.encode())
     result = chunks(replay(path))
     assert len(result) == 25
     assert all(c.complete and len(c.frames) == 2 for c in result)
-    mock = Mock()
-    mock.reset()
-    assert [mock.update(c, None, None)[0] for c in result].count("changed") == 1
-
-
-def test_static_and_change():
-    async def run():
-        backend = Backend("mock")
-        await backend.start(SessionConfig("s"))
-        await backend.instruct(UserCommand(1, "private"))
-        events = backend.events()
-        for chunk in chunks(synthetic()):
-            await backend.append(chunk)
-            yield await asyncio.wait_for(anext(events), 2)
-        await backend.close()
-        assert await anext(events, None) is None
-
-    async def check():
-        events = [e async for e in run()]
-        assert [e.event for e in events if e.event != "Silence"] == [
-            "initial",
-            "changed",
-        ]
-        assert all(
-            e.backend == "mock" and "private" not in str(e.record()) for e in events
-        )
-
-    asyncio.run(check())
-
-
-def test_overload():
-    async def check():
-        backend = Backend("mock")
-        await backend.start(SessionConfig("s", capacity=1))
-        for chunk in chunks(synthetic(duration_ms=400)):
-            await backend.append(chunk)
-        await backend.close()
-        gap, update = [e async for e in backend.events()]
-        assert gap.event == "gap" and gap.start_ms == 0 and gap.end_ms == 200
-        assert update.metrics["reset"] == "backpressure"
-
-    asyncio.run(check())
-
-
-def test_interrupt_while_model_busy():
-    async def check():
-        backend = Backend("mock")
-        await backend.start(SessionConfig("s"))
-        entered = threading.Event()
-        release = threading.Event()
-        original = backend.engine.update
-
-        def busy(*args):
-            entered.set()
-            release.wait(3)
-            return original(*args)
-
-        backend.engine.update = busy
-        a, b = chunks(synthetic(duration_ms=400))
-        await backend.append(a)
-        await backend.append(b)
-        assert await asyncio.to_thread(entered.wait, 1)
-        await asyncio.wait_for(backend.instruct(UserCommand(2, "C")), 0.2)
-        release.set()
-        await backend.append(a)
-        await backend.close()
-        (event,) = [e async for e in backend.events()]
-        assert event.generation == 2 and event.metrics["reset"] == "new_task"
-
-    asyncio.run(check())
-
-
-def test_fault_propagates_and_closes():
-    async def check():
-        backend = Backend("mock")
-        await backend.start(SessionConfig("s"))
-
-        def fail(*args):
-            raise RuntimeError("inference failed")
-
-        backend.engine.update = fail
-        await backend.append(chunks(synthetic(duration_ms=100))[0])
-        with pytest.raises(RuntimeError, match="inference failed"):
-            await backend.close()
-        assert await anext(backend.events(), None) is None
-
-    asyncio.run(check())

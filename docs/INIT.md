@@ -1,3 +1,5 @@
+> 历史启动说明。2026-12-17 用户规则已覆盖其中 mock 和 FixtureApp 验收建议；以根目录 AGENTS.md 为准。
+
 # Helljumper · macOS 项目启动说明
 
 **2026-12-16 · Python 3.12 · 独立仓库 · Apple Silicon 优先**
@@ -177,9 +179,9 @@ class StreamingBackend(Protocol):
 ```bash
 uv sync --python 3.12
 uv run pytest -q
-uv run helljumper bench replay --fixture quote --fps 10 --chunk-ms 200 --backend mock
+uv run --extra mlx helljumper bench replay --fixture quote --fps 1 --chunk-ms 1000 --backend minicpm-o-4_5-mlx-4bit
 uv run --extra macos helljumper doctor
-uv run --extra macos helljumper watch --backend mock --fps 10 --chunk-ms 200
+uv run --extra macos helljumper watch --backend minicpm-o-4_5-mlx-4bit --fps 1 --chunk-ms 1000
 ```
 
 真实模型适配完成并配置权重后运行以下验收命令。

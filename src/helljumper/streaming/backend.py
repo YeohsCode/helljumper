@@ -5,7 +5,6 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 from helljumper.contracts import UserCommand, VisualEvent
-from helljumper.models.mock import Mock
 from helljumper.models.weights import BACKENDS, MINICPM, verify
 
 from .scheduler import ChunkScheduler
@@ -25,10 +24,6 @@ def precision(name, bits):
 
 def load(name, window_ms, bits=None, max_pixels=230400, reuse_visual=False):
     bits = precision(name, bits)
-    if name == "mock":
-        if bits != 16:
-            raise ValueError("Mock has no weight precision")
-        return Mock()
     from helljumper.platforms.macos.memory import require_headroom
 
     if name not in BACKENDS:
@@ -59,6 +54,8 @@ class Backend:
     def __init__(
         self, name, *, bits=None, max_pixels=230400, reuse_visual=False, bridge_ms=0
     ):
+        if name not in BACKENDS:
+            raise ValueError(f"No real streaming adapter for {name}")
         self.bridge_ms = bridge_ms
         self.previous_chunk = None
         self.max_pixels = max_pixels

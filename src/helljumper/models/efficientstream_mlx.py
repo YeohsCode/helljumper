@@ -2,6 +2,7 @@
 
 import time
 from collections import deque
+from copy import copy
 from hashlib import sha256
 
 import mlx.core as mx
@@ -12,7 +13,7 @@ from tokenizers import Tokenizer
 
 from helljumper.platforms.macos.memory import LOAD_BUDGET, require_headroom
 
-from .scene import changed, preview
+from .page_policy import comparison_question, confirmed_change
 from .temporal import native_state, pair_frames, positions, resize_grid
 
 
@@ -56,6 +57,7 @@ class Engine:
     ):
         self.streaming = name == "efficientstream-mlx"
         self.refresh_pages = refresh_pages
+        self.vision_calls = 0
         self.window_ms = window_ms
         self.max_pixels = max_pixels
         self.reuse_visual = reuse_visual
@@ -98,32 +100,17 @@ class Engine:
         self.turns = deque()
         self.last_frame = None
         self.previous_visual = None
-        self.page = None
-        self.previous_preview = None
+        self.last_comparison = None
         self.system_state = None
         self.system_ids = []
         self.page_index = 0
 
-    def page_changed(self, actual):
-        first = preview(actual[0])
-        last = first if len(actual) == 1 else preview(actual[-1])
-        previous = self.previous_preview if len(actual) == 1 else first
-        self.previous_preview = last
-        if self.page is None:
-            self.page = first
-            return False
-        if not changed(self.page, last) or changed(previous, last):
-            return False
-        self.page = last
-        return True
-
     def evict(self, start):
-        # Retain the instruction and first turn. Keep absolute rotary positions for remaining keys.
+        # Only the text anchor is permanent. Every visual turn may expire.
         count = 0
-        while len(self.turns) > 1 and self.turns[1][0] <= start - self.window_ms:
-            _, length = self.turns[1]
-            del self.turns[1]
-            prefix = self.turns[0][1]
+        while self.turns and self.turns[0][0] <= start - self.window_ms:
+            _, length = self.turns.popleft()
+            prefix = len(self.system_ids)
             for layer in self.kv:
                 layer.state = tuple(
                     mx.concatenate(
@@ -153,8 +140,8 @@ class Engine:
             text = "<|im_start|>user\n" + visual
         elif stream_system:
             text = (
-                f"<|im_start|>system\n{stream_system}<|im_end|>\n"
-                f"<|im_start|>user\n{visual}\n{instruction}"
+                f"<|im_start|>system\n{stream_system}\nUser goal: {instruction}<|im_end|>\n"
+                f"<|im_start|>user\n{visual}"
             )
         else:
             text = (
@@ -162,7 +149,8 @@ class Engine:
                 "when nothing is ready. Start observations with </Observe> and summaries with "
                 "</Summary>. Give timestamps in seconds. Never predict future frames. "
                 "Report visible labels and colors. A button label does not indicate a completed action."
-                f"<|im_end|>\n<|im_start|>user\n{visual}\nObserve this task without acting: {instruction}"
+                f"\nObserve this task without acting: {instruction}"
+                f"<|im_end|>\n<|im_start|>user\n{visual}"
             )
         return text + "<|im_end|>\n<|im_start|>assistant\n"
 
@@ -207,6 +195,7 @@ class Engine:
         return answer.item()
 
     def encode_frames(self, frames, rows, cols):
+        self.vision_calls += 1
         tower = self.model.vision_tower
         data = patches(frames, rows, cols).astype(tower.patch_embed.proj.weight.dtype)
         feats, _ = tower(data, mx.array([[len(frames) // 2, rows * 2, cols * 2]]))
@@ -268,18 +257,63 @@ class Engine:
         answer = self.tok.decode(generated, skip_special_tokens=False).strip()
         return answer.removeprefix("</Response>").strip()
 
+    def decode_turn(self, token, stop):
+        generated = []
+        tail = []
+        while token not in self.ends and not stop.is_set():
+            if len(generated) % 8 == 0:
+                require_headroom(reserve=0)
+            generated.append(token)
+            if token in self.quiet or len(generated) >= 64:
+                tail.append(token)
+                break
+            token = self.forward([token], [[self.pos]] * 3)
+            self.pos += 1
+        if self.streaming:
+            tail += self.tok.encode("<|im_end|>\n", add_special_tokens=False).ids
+            self.forward(tail, [list(range(self.pos, self.pos + len(tail)))] * 3)
+            self.pos += len(tail)
+        return generated
+
     def update(self, chunk, command, stop):
+        if (
+            not self.streaming
+            or not self.refresh_pages
+            or self.last_frame is None
+            or self.last_frame.pixels.tobytes() == chunk.frames[-1].pixels.tobytes()
+        ):
+            return self._update_candidate(chunk, command, stop)
+        # Compare on an isolated candidate. The committed page stays intact until
+        # comparison and (when confirmed) both kinds of state refresh finish.
+        candidate = copy(self)
+        candidate.cache = self.lm.make_cache()
+        restore_states(candidate.cache, (layer.state for layer in self.cache))
+        candidate.kv = [c for c in candidate.cache if hasattr(c, "keys")]
+        candidate.recurrent = [c for c in candidate.cache if not hasattr(c, "keys")]
+        candidate.turns = deque(self.turns)
+        try:
+            result = candidate._update_candidate(chunk, command, stop)
+        except BaseException:
+            self.last_comparison = candidate.last_comparison
+            raise
+        self.__dict__.update(candidate.__dict__)
+        return result
+
+    def _update_candidate(self, chunk, command, stop):
         require_headroom(reserve=0)
+        self.last_comparison = None
         tic = time.monotonic_ns()
         if not self.streaming:
             self.reset()
         actual = chunk.frames if self.streaming else chunk.frames[-1:]
         evicted = self.evict(chunk.start_ms)
-        before = self.kv[0].offset
+        previous = self.last_frame
+        carried = bool(self.turns)
         frames, labels = pair_frames(actual)
         rows, cols = resize_grid(*frames[0].pixels.size, self.max_pixels)
         block = "<|vision_start|>" + self.pad * (rows * cols) + "<|vision_end|>"
         ids = self.turn_ids(block, labels, chunk, command)
+        before = self.kv[0].offset
         coords, self.pos = positions(
             ids, self.pad_id, rows, cols, len(labels), self.pos
         )
@@ -301,38 +335,47 @@ class Engine:
             feats = self.encode_frames(frames, rows, cols)
         token = self.forward(ids, coords, feats)
         first = (time.monotonic_ns() - tic) / 1e6
-        generated = []
-        tail = []
-        while token not in self.ends and not stop.is_set():
-            if len(generated) % 8 == 0:
-                require_headroom(reserve=0)
-            generated.append(token)
-            if token in self.quiet or len(generated) >= 64:
-                tail.append(token)
-                break
-            token = self.forward([token], [[self.pos]] * 3)
-            self.pos += 1
-        # Compare against the previous page before discarding it, or the model
-        # will miss the transition. Commit the new page and its actual reply
-        # once, using the existing visual embeddings (no second vision pass).
-        refreshed = self.streaming and self.refresh_pages and self.page_changed(actual)
-        carried = before > 0
-        if self.streaming:
-            end = self.tok.encode("<|im_end|>\n", add_special_tokens=False).ids
-            if refreshed:
-                restore_states(self.cache, self.system_state)
-                self.turns.clear()
-                self.page_index += 1
-                before = 0
-                ids = self.turn_ids(block, labels, chunk, command)
-                coords, self.pos = positions(
-                    ids, self.pad_id, rows, cols, len(labels), len(self.system_ids)
+        generated = self.decode_turn(token, stop)
+        candidate_length = self.kv[0].offset
+        self.turns.append((chunk.end_ms, candidate_length - before))
+        comparison = None
+        refreshed = False
+        if (
+            self.streaming
+            and self.refresh_pages
+            and previous is not None
+            and previous.pixels.tobytes() != actual[-1].pixels.tobytes()
+        ):
+            # The comparison reads previous and incoming frames in the candidate
+            # stream. Its branch never writes generated comparison text to the page.
+            if not carried:
+                raise RuntimeError(
+                    "Previous visual context expired before model comparison"
                 )
-                self.forward(ids, coords, feats)
-                tail = generated
-            tail = tail + end
-            self.forward(tail, [list(range(self.pos, self.pos + len(tail)))] * 3)
-            self.pos += len(tail)
+            question = comparison_question(
+                previous.pts_ms, actual[-1].pts_ms, command.change_question
+            )
+            comparison = self.stream_question(question, limit=48)
+            self.last_comparison = {
+                "question": question,
+                "answer": comparison,
+                "scope": "pre_refresh_candidate",
+            }
+            refreshed = confirmed_change(comparison)
+        if refreshed:
+            restore_states(self.cache, self.system_state)
+            self.turns.clear()
+            self.page_index += 1
+            self.pos = len(self.system_ids)
+            before = self.kv[0].offset
+            coords, self.pos = positions(
+                ids, self.pad_id, rows, cols, len(labels), self.pos
+            )
+            # Reuse this incoming chunk's embeddings. Decode a new committed-page
+            # observation; never inject the previous comparison or candidate reply.
+            token = self.forward(ids, coords, feats)
+            generated = self.decode_turn(token, stop)
+            self.turns.append((chunk.end_ms, self.kv[0].offset - before))
         mx.eval([layer.state for layer in self.cache])
         require_headroom(reserve=0)
         length = self.kv[0].offset
@@ -340,8 +383,8 @@ class Engine:
             c[0] is None or c[1] is None for c in self.recurrent
         ):
             raise RuntimeError("Missing recurrent state or inconsistent KV")
-        self.turns.append((chunk.end_ms, length - before))
-        if sum(n for _, n in self.turns) != length:
+        anchor = len(self.system_ids) if self.streaming else 0
+        if anchor + sum(n for _, n in self.turns) != length:
             raise RuntimeError("KV length differs from recorded turns")
         if self.streaming:
             self.last_frame = actual[-1]
@@ -363,6 +406,10 @@ class Engine:
                 "generated_tokens": len(generated),
                 "cache_hits": int(carried),
                 "page_refresh": refreshed,
+                "comparison_performed": comparison is not None,
+                "comparison_confirmed_change": refreshed,
+                "cache_policy": "text_anchor_model_compare_commit_v2",
+                "anchor_tokens": len(self.system_ids),
                 "page_index": self.page_index,
                 "evictions": evicted,
                 "kv_tokens": length,

@@ -20,28 +20,28 @@ uv run --extra macos --extra mlx python fixtures/quote/replay.py retarget --visi
 
 ## 从空环境开始
 
+先按首页下载并校验真实模型；以下命令缺少权重时明确失败。
+
 ```bash
 uv sync --python 3.12 --locked
 uv run pytest -q
-uv run helljumper bench replay --fixture quote --fps 10 --chunk-ms 200 --backend mock
+uv run --extra mlx helljumper bench replay --fixture quote --fps 1 --chunk-ms 1000 --backend minicpm-o-4_5-mlx-4bit
 uv run --extra macos helljumper doctor
-uv run --extra macos helljumper watch --backend mock --fps 10 --chunk-ms 200 --seconds 5
+uv run --extra macos helljumper watch --backend minicpm-o-4_5-mlx-4bit --fps 1 --chunk-ms 1000 --seconds 5
 ```
 
-省略 `--seconds` 会持续运行，按 Ctrl+C 取消。Watch 默认采集主屏，可用 `--window ID` 限定窗口。没有屏幕录制权限时，运行 `uv run helljumper watch --backend mock --fixture quote` 或 `uv run helljumper watch --backend mock --video path/to/file.mp4`。`doctor` 显示当前权限。
+省略 `--seconds` 会持续运行，按 Ctrl+C 取消。Watch 默认采集主屏，可用 `--window ID` 限定窗口。没有屏幕录制权限时，运行 `uv run helljumper watch --backend minicpm-o-4_5-mlx-4bit --fixture quote` 或 `uv run helljumper watch --backend minicpm-o-4_5-mlx-4bit --video path/to/file.mp4`。`doctor` 显示当前权限。
 
-每行标准输出是一个 JSON 对象。Watch 隐藏 Silence 和 Standby，bench 保留每次更新和过载缺口。最后一行是汇总。Mock 报告初始画面和明显像素变化。默认按 PTS 定时回放，`--fast` 逐片等待推理完成，用于离线复现。
+每行标准输出是一个 JSON 对象。Watch 隐藏 Silence 和 Standby，bench 保留每次更新和过载缺口。最后一行是汇总。事件只来自真实模型输出。默认按 PTS 定时回放，`--fast` 逐片等待推理完成，用于离线复现。
 
 ## 可复现输入
 
 ```bash
 uv run python fixtures/quote/render.py runs/quote.mp4 --seed 0
 uv run helljumper bench replay --video runs/quote.mp4 --fast > runs/quote.events.jsonl
-uv run python benchmarks/score.py runs
-uv run sh benchmarks/replay.sh
 ```
 
-第一条命令在视频旁写独立的真值文件。第三条命令对齐 Mock 的变化片段。第四条命令用 30 个固定种子重做视频与评分，原始文件在它输出的临时目录。种子 0 进入正常流程，种子 1 出现重试提示。macOS 使用系统中文字体，缺少该字体的 CI 使用英文后备画面。
+第一条命令在视频旁写独立的真值文件，第二条运行真实模型回放。种子 0 进入正常流程，种子 1 出现重试提示。macOS 使用系统中文字体，缺少该字体时使用英文画面。生成输入和工程检查不能证明模型成功。
 
 ## AppKit 控件辅助演示
 

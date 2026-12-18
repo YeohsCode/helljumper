@@ -1,4 +1,4 @@
-name: Synthetic stream
+name: Engineering checks (no model acceptance)
 on: [push, pull_request]
 permissions:
   contents: read
@@ -10,4 +10,4 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked --python 3.12
       - run: uv run --locked pytest -q
-      - run: uv run --locked helljumper bench replay --fixture quote --fps 10 --chunk-ms 200 --backend mock --fast
+      - run: uv run --locked ruff check .

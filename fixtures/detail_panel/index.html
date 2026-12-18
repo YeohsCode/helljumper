@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Helljumper · 报价单 FixtureApp</title>
+<style>
+body {font: 18px system-ui; margin: 48px auto; max-width: 860px; background: #f5f7fa; color: #18283d}
+main {padding: 32px; border-radius: 16px; background: white; box-shadow: 0 4px 28px #18283d12}
+button {font: inherit; padding: 10px 20px; margin: 8px; cursor: pointer} button:disabled {cursor: wait}
+.row {display: flex; align-items: center; justify-content: space-between; padding: 14px; border-bottom: 1px solid #ddd}
+.alert {background: #fff1b8; padding: 16px} #detail {padding: 24px; background: #d8f5e7}
+</style><main><h1>供应商报价单</h1><p id="goal">等报价单加载完成，打开供应商 B 的报价。如果出现重试提示，先告诉我。</p>
+<p id="status" role="status">加载中…</p><div id="alert" hidden class="alert">请求失败，请重试。<button id="retry">重试</button></div>
+<section id="rows"></section><section id="detail" aria-labelledby="detail-title" hidden><h2 id="detail-title">报价详情面板</h2><p id="detail-content"></p></section>
+<hr><button id="change">改成 C</button><button id="stop">停止</button><p>本地测试应用 · 随机布局 · 不连接模型</p></main>
+<script>
+const config = __CONFIG__;
+let generation = 0, stopped = false;
+function truth(event, fields = {}) {
+  requestAnimationFrame(() => fetch('/truth', {method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({event, generation, client_time_origin_ms:performance.timeOrigin,
+      client_raf_ms:performance.now(), ...fields})}));
+}
+function ready() {
+  if (stopped) return;
+  document.querySelector('#status').textContent = '报价单已加载';
+  document.querySelectorAll('.open').forEach(b => b.disabled = false);
+  truth('quote_ready');
+}
+for (const vendor of config.rows) {
+  const row = document.createElement('div'); row.className = 'row';
+  const label = document.createElement('span'); label.textContent = `供应商 ${vendor} · 报价 ${vendor}-2026-017`;
+  const button = document.createElement('button'); button.textContent = '打开报价'; button.className = 'open'; button.disabled = true;
+  button.onclick = () => {
+    if (stopped) return;
+    const detail = document.querySelector('#detail'); detail.hidden = false;
+    document.querySelector('#detail-content').textContent = `供应商 ${vendor} 的报价详情 · 编号 ${vendor}-2026-017`;
+    truth('detail_opened', {vendor, detail_id:`${vendor}-2026-017`});
+  };
+  row.append(...(config.button_first ? [button, label] : [label, button]));
+  document.querySelector('#rows').append(row);
+}
+document.querySelector('#retry').onclick = () => {document.querySelector('#alert').hidden = true; ready();};
+document.querySelector('#stop').onclick = () => {
+  generation++; stopped = true; document.querySelector('#status').textContent = '已停止';
+  document.querySelectorAll('.open').forEach(b => b.disabled = true); truth('user_stop');
+};
+document.querySelector('#change').onclick = () => {
+  generation++; document.querySelector('#goal').textContent = '改为打开供应商 C 的报价。'; truth('target_changed', {vendor:'C'});
+};
+setTimeout(() => {
+  if (stopped || config.scenario === 'no-event') return;
+  if (config.scenario === 'retry' || config.scenario === 'transient') {
+    document.querySelector('#alert').hidden = false; truth('retry_visible');
+    if (config.scenario === 'transient') setTimeout(() => {
+      if (stopped) return;
+      document.querySelector('#alert').hidden = true; truth('retry_hidden'); ready();
+    }, 200);
+  } else ready();
+}, config.delay_ms);
+truth('fixture_started', {config});
+</script></html>

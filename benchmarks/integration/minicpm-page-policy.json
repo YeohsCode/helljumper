@@ -1,0 +1,151 @@
+{
+  "backend": "minicpm-o-4_5-mlx-4bit",
+  "checkpoint": {
+    "repo": "andrevp/MiniCPM-o-4_5-MLX-4bit",
+    "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db",
+    "license": "apache-2.0",
+    "bits": 4,
+    "files": {
+      ".gitattributes": [
+        1570,
+        "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      ],
+      "README.md": [
+        13721,
+        "487e20b7f0ff9f775da4e6e6e44851991ad70b62"
+      ],
+      "added_tokens.json": [
+        2706,
+        "e55036c1289fa049c28e238e7c7b051ade0eb4da"
+      ],
+      "chat_minicpmo.py": [
+        18199,
+        "2615f2048d8abb550b4abb96ce3772ea7e53ee6f"
+      ],
+      "chat_template.jinja": [
+        4233,
+        "dc210b44a22b6082192e8534e0e97889d595c686"
+      ],
+      "config.json": [
+        7888,
+        "2d07c8938d2d9ea8ad456f6b7a494383906043c6"
+      ],
+      "configuration_minicpmo.py": [
+        10135,
+        "5bd97d9b4d6aadb1adb9757a107484e8ee6b9ea2"
+      ],
+      "generation_config.json": [
+        178,
+        "6e2cfc9f6f67a9cb1ede9375dc2abf42df55f84b"
+      ],
+      "model-00001-of-00002.safetensors": [
+        5092993723,
+        "5e0d2dbc6eacf34177bcf3badf36ead8719f48e1b4c8adb2a2754be5a73218e6"
+      ],
+      "model-00002-of-00002.safetensors": [
+        1879282445,
+        "c8c46c59dfa198a485ddab40a62df3c2051caef72a220f3f875e0ff51c3e5edd"
+      ],
+      "model.safetensors.index.json": [
+        185841,
+        "fe1cd3070dccd6d73f9b054d508453fc801a30be"
+      ],
+      "modeling_minicpmo.py": [
+        213337,
+        "9d7feec829d14d1077b90479b87a5a5403e83b70"
+      ],
+      "modeling_navit_siglip.py": [
+        42559,
+        "58b991de066008f5dbf873e80e23e15fd5ddde2d"
+      ],
+      "preprocessor_config.json": [
+        842,
+        "c56a32b8f1ad1afb2fb17dce37e4e64e99ef7e6e"
+      ],
+      "processing_minicpmo.py": [
+        67304,
+        "ef477d23fb264ab5e32f07f7000c5a3575630171"
+      ],
+      "processor_config.json": [
+        2481,
+        "68b7f65fb1f5407e65e523da0a0c8c71cc6a8c5f"
+      ],
+      "special_tokens_map.json": [
+        1921,
+        "faf8dba88f6538e5de7fd63a6053a1c39b543905"
+      ],
+      "streaming.py": [
+        18856,
+        "3ed8659e73a45fefe841e968201b692f80c60b03"
+      ],
+      "tokenization_minicpmo_fast.py": [
+        3249,
+        "5aa9932fdb825beaa25c1dddd59da426d4acfd63"
+      ],
+      "tokenizer.json": [
+        11437708,
+        "66664f87759d9e829e7ef0ded96976727374dcd7ca6f3ae9bfe89bbda541e5af"
+      ],
+      "tokenizer_config.json": [
+        587,
+        "ea05bb59542649599e237c89b4a48bbda9bc21f9"
+      ],
+      "utils.py": [
+        95702,
+        "d68e1a82d022f885d7d2c88da9939aa14eea4e61"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    }
+  },
+  "upstream_base": "b4d5efb462200757cdd94c6c5e99e76230bcf907",
+  "source_sha256": {
+    "src/helljumper/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/cli.py": "abfb1bfbd497a6c73d100bd81e0c4dbe3006491d4ee41aeac75613606074e0f1",
+    "src/helljumper/contracts.py": "9b42de38efa23bb4723ccb64f623f4fdf95f7ece576621b9fe4d81a605b68081",
+    "src/helljumper/diagnostics.py": "c8583399c461f0e2936e9ce0a329edb1a0a775975bd6db0bc049bca8536674df",
+    "src/helljumper/executor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/executor/guard.py": "c746c136fef85399539f5344d7bbda716f55b66fdda5bc27802043165e08b9ff",
+    "src/helljumper/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/harness/assist.py": "085424cf3d97cdbdea2be611d4da55a17469a0a727f8eb991d1dc35d65d6054a",
+    "src/helljumper/harness/codex_stdio.py": "45192168582ee4dc3ce782e903cd441cf324382fe0f8cc63f702c1bd5fce7949",
+    "src/helljumper/harness/control.py": "dba24497cc4b86d43c936fba18df3ecdfdb4059f9332ba0ddb8671d622821e7c",
+    "src/helljumper/harness/decision.py": "ad2c9203b58de0ad1fbd2f631f61251b3e33796c409f89961f5454fa7e0cb8cc",
+    "src/helljumper/harness/grounding.py": "3095188dc2184228af36136a41a3e9e1748ab4c04a4b730d17668bb53c2a9ae9",
+    "src/helljumper/harness/quote.py": "4579c7141b5d9cfbfb6c79639fc4de19fe3f12c67040c0bfff26e3f167e01167",
+    "src/helljumper/harness/vision.py": "d53dafedf7f7bf3eb457e5f4fa74c11444682c096e5726ce470ddda651ddf904",
+    "src/helljumper/harness/voice.py": "2f655c415bc7d10ab1f7a3f95bbc61b33ecb7802eec5d96716e1bcc69a88165f",
+    "src/helljumper/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/models/efficientstream_mlx.py": "cb1ad9b2d5fc04f6190263b7fbf54455fd8f219c97f01ec7d929476450899371",
+    "src/helljumper/models/fetch.py": "1007eb1a6ccf791db57df0b3ccc6fae17ba6322b7421b3d506d5d20d60edd6b4",
+    "src/helljumper/models/minicpm_mlx.py": "7054ce1079ad476d3816cd7ef11064e57d1a23b39ef658262cfa38321f2eb950",
+    "src/helljumper/models/page_policy.py": "3b179131410cf0402613f5317381a4d219555cd6c6716a52f97db4b1386ea274",
+    "src/helljumper/models/scene.py": "db0c30d961a2cef29350db9e8341b9603c7bae4e4f6ae251f3188b778621e6b1",
+    "src/helljumper/models/temporal.py": "b0af90840ccd0cfc1e4577b7638fe5308c9cd53106ddae52f1838402a34fb7cd",
+    "src/helljumper/models/weights.py": "ddab469be0500f4f7fcbd363c73b7835a4570dc4ae45a98b08bc0fa42c7df40a",
+    "src/helljumper/platforms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/platforms/macos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/platforms/macos/capture.py": "d5c2b5d5fcd6a5f4e779795167c01771e21af80b5425c8951d2c71ca2eb35613",
+    "src/helljumper/platforms/macos/desktop.py": "5d97fd741d4b24e279f114f180ff411aa8c68872a4277335ec52fd01a031067d",
+    "src/helljumper/platforms/macos/memory.py": "408fffd5609e723fbc602745e4edde333692efafda7674cf006a0e556d682133",
+    "src/helljumper/platforms/macos/recognition.py": "64535bfdd5a3cbd97bd2a85f7f8544736dda876718f2da1b3f3cb6a21da18dd5",
+    "src/helljumper/streaming/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/helljumper/streaming/backend.py": "e98c114d27893b93e173fbe6157c8aef0490093ceeeb6a4db070cf0f95efd4bf",
+    "src/helljumper/streaming/scheduler.py": "4ba461eefe1b03646d1e2a2e0ce997e7d400b1d6655a9d333912d15be909d6bb",
+    "src/helljumper/streaming/sources.py": "3a880fd3b28cf620dd35d896d782228aa025d28196eaceef62356b5ee4e65654"
+  },
+  "runtime": {
+    "mlx": "0.32.5",
+    "mlx-vlm": "0.8.5",
+    "numpy": "2.5.5"
+  },
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "scope": "real-model controlled diagnostic; no OSWorld or general semantic acceptance",
+  "accepted": false,
+  "updates": [],
+  "questions": [],
+  "status": "unavailable_or_failed",
+  "error": "ValueError: minicpm-o-4_5-mlx-4bit: missing or invalid .local/models/minicpm-o-4_5-mlx-4bit/.gitattributes. Run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit"
+}

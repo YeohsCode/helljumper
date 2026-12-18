@@ -1,0 +1,40 @@
+{
+  "system": "Darwin",
+  "os_version": "26.2",
+  "arch": "arm64",
+  "python": "3.12.11",
+  "av": "16.1.0",
+  "permissions": {
+    "screen_recording": true,
+    "accessibility": true,
+    "microphone": "not_requested"
+  },
+  "modules": {
+    "av": true,
+    "Quartz": true,
+    "Vision": true,
+    "CoreMedia": true,
+    "ScreenCaptureKit": true,
+    "ApplicationServices": true,
+    "Foundation": true,
+    "mlx": true,
+    "mlx_vlm": true
+  },
+  "weights": {
+    "efficientstream-mlx": {
+      "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+      "status": "verified"
+    },
+    "qwen-frame": {
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "status": "verified"
+    },
+    "minicpm-o-4_5-mlx-4bit": {
+      "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db",
+      "status": "missing_or_invalid"
+    }
+  },
+  "model": "Mac16,7",
+  "chip": "Apple M4 Pro",
+  "memory_bytes": 25769803776
+}

@@ -1,4 +1,6 @@
 .venv/
+artifacts/
+weights/
 .local/
 __pycache__/
 *.egg-info/

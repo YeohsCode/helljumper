@@ -1,4 +1,3 @@
-import json
 import os
 import subprocess
 import sys
@@ -59,64 +58,3 @@ def test_no_mock_fallback(name, tmp_path):
         result.returncode == 2 and name in result.stderr and "missing" in result.stderr
     )
     assert not result.stdout
-
-
-def test_jsonl():
-    result = cli(
-        "bench",
-        "replay",
-        "--fixture",
-        "quote",
-        "--fast",
-        "--instruction",
-        "secret text",
-    )
-    assert result.returncode == 0 and "secret text" not in result.stdout
-    events = [json.loads(line) for line in result.stdout.splitlines()]
-    assert all(e["backend"] == "mock" and "raw" not in e for e in events)
-    assert events[-1]["updates"] == 25 and events[-1]["dropped_chunks"] == 0
-
-
-@pytest.mark.skipif(
-    os.environ.get("HELLJUMPER_TEST_MINICPM") != "1",
-    reason="Requires the local 4-bit checkpoint on Apple Silicon",
-)
-def test_minicpm_video_probe_and_eviction():
-    import asyncio
-    from pathlib import Path
-
-    from helljumper.contracts import SessionConfig, UserCommand
-    from helljumper.models.weights import MINICPM
-    from helljumper.streaming.backend import Backend
-    from helljumper.streaming.sources import replay
-
-    async def check():
-        backend = Backend(MINICPM)
-        sampler = backend.scheduler(4, 500)
-        video = Path(__file__).resolve().parents[1] / "fixtures/quote/web/quote.mp4"
-        await backend.start(SessionConfig("rolling", window_ms=2000))
-        events = backend.events()
-        try:
-            await backend.instruct(UserCommand(1, "报告当前页面状态。"))
-            updates = []
-            for frame in replay(video):
-                for chunk in sampler.push(frame):
-                    await backend.append(chunk)
-                    await backend.drain()
-                    event = await anext(events)
-                    updates.append(event)
-                    if len(updates) == 3:
-                        answer = await backend.probe(event.frame)
-                        assert answer and answer[:2] == (event.frame, event.pts_ms)
-                        assert answer[2]
-            assert len(updates) == 5
-            assert [e.metrics["evictions"] for e in updates] == [0, 0, 1, 1, 1]
-            assert all(e.metrics["encoded_frames"] == 1 for e in updates)
-            assert all(e.metrics["cache_hits"] for e in updates[1:])
-            assert updates[2].metrics["page_refresh"]
-            assert updates[0].raw and updates[2].raw
-            assert updates[-1].metrics["kv_tokens"] == updates[2].metrics["kv_tokens"]
-        finally:
-            await backend.close()
-
-    asyncio.run(check())

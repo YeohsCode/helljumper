@@ -131,8 +131,8 @@ def parser():
         if sub is not compare:
             sub.add_argument(
                 "--backend",
-                choices=["mock", *BACKENDS],
-                default=DEFAULT_OBSERVER if sub is watch else "mock",
+                choices=BACKENDS,
+                default=DEFAULT_OBSERVER,
             )
         else:
             sub.add_argument("--baseline", choices=BACKENDS, required=True)
@@ -252,7 +252,7 @@ async def run(args, name):
         "process_peak_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         * (1 if sys.platform == "darwin" else 1024),
         "revision": MANIFEST.get(name, {}).get("revision"),
-        "language_linear_bits": backend.bits if name != "mock" else None,
+        "language_linear_bits": backend.bits,
         "actions": 0,
     }
 

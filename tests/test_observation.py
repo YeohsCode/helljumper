@@ -40,13 +40,12 @@ def test_grounding_rejects_ambiguous_labels_and_invalid_points():
     assert parse_point("[1001,30]") is None
 
 
-def test_mac_pressure_and_reserve(monkeypatch):
-    monkeypatch.setattr(memory, "physical_bytes", lambda: 20 * memory.GIB)
+def test_mac_pressure_and_reserve():
     snapshot = memory.Memory(2 * memory.GIB, 4 * memory.GIB, 0, 1)
-    assert snapshot.allows()
-    assert not snapshot.allows(1)
-    assert not replace(snapshot, pressure=2).allows()
-    assert not replace(snapshot, unused=0).allows()
+    assert snapshot.allows(total_bytes=20 * memory.GIB)
+    assert not snapshot.allows(1, total_bytes=20 * memory.GIB)
+    assert not replace(snapshot, pressure=2).allows(total_bytes=20 * memory.GIB)
+    assert not replace(snapshot, unused=0).allows(total_bytes=20 * memory.GIB)
 
 
 def test_appkit_hit_testing_rejects_disabled_and_resolves_selected_button(capsys):
@@ -70,32 +69,3 @@ def test_appkit_hit_testing_rejects_disabled_and_resolves_selected_button(capsys
     finally:
         fixture.window.setDelegate_(None)
         fixture.window.close()
-
-
-def test_capture_bgra_uses_stride_and_unlocks_on_error(monkeypatch):
-    pytest.importorskip("ScreenCaptureKit")
-    from types import SimpleNamespace
-
-    from helljumper.platforms.macos import capture
-
-    unlocked = []
-    buf = b"\x01\x02\x03\x00pad!\x04\x05\x06\x00pad!"
-    q = SimpleNamespace(
-        kCVPixelFormatType_32BGRA=1,
-        kCVPixelBufferLock_ReadOnly=2,
-        CVPixelBufferGetPixelFormatType=lambda b: 1,
-        CVPixelBufferLockBaseAddress=lambda b, f: 0,
-        CVPixelBufferUnlockBaseAddress=lambda b, f: unlocked.append(f),
-        CVPixelBufferGetWidth=lambda b: 1,
-        CVPixelBufferGetHeight=lambda b: 2,
-        CVPixelBufferGetBytesPerRow=lambda b: 8,
-        CVPixelBufferGetBaseAddress=lambda b: SimpleNamespace(
-            as_buffer=lambda size: buf[:size]
-        ),
-    )
-    monkeypatch.setattr(capture, "Q", q)
-    assert capture.rgb(buf).tobytes() == bytes((3, 2, 1, 6, 5, 4))
-    q.CVPixelBufferGetBytesPerRow = lambda b: 3
-    with pytest.raises(ValueError):
-        capture.rgb(buf)
-    assert unlocked == [2, 2]

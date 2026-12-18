@@ -29,10 +29,11 @@ class Memory:
         # Credit only the conservative lower bound on inactive file cache.
         return self.unused + self.inactive_file_floor - SAFETY_MARGIN
 
-    def allows(self, reserve=0):
+    def allows(self, reserve=0, *, total_bytes=None):
+        if total_bytes is None:
+            total_bytes = physical_bytes()
         return (
-            self.pressure == 1
-            and self.headroom >= (physical_bytes() + 19) // 20 + reserve
+            self.pressure == 1 and self.headroom >= (total_bytes + 19) // 20 + reserve
         )
 
 

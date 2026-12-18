@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+**未验收。** OSWorld 已发布运行均未成功；本次整合的缓存修正尚未完成真实模型复验。工程测试不代表模型能力。见[审计与迁移记录](docs/audit-2026-12-18.md)。
+
 Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra**。
 
 [本地观察模型](docs/minicpm-plan.md)下载量为 6.99 GB。默认每秒编码一帧，连续保留最近 8 秒的视觉上下文。报价单视频回放中，模型识别到了“加载中”变为“已加载”。
@@ -12,13 +14,14 @@ Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观�
 
 ## 本地回放
 
-准备 Python 3.12 和 [uv](https://docs.astral.sh/uv/)。以下命令用模拟后端回放内置场景，逐行输出 JSON 事件，无需模型权重、账号或录屏权限。
+准备 Python 3.12 和 [uv](https://docs.astral.sh/uv/)。以下命令使用真实本地模型回放内置场景。须先下载并校验权重；缺失时明确失败。离线回放不需要录屏权限。
 
 ```bash
 git clone https://github.com/YeohsCode/helljumper.git
 cd helljumper
-uv sync --locked --python 3.12
-uv run helljumper bench replay --fixture quote --backend mock --fps 10 --chunk-ms 200 --fast
+uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv sync --locked --python 3.12 --extra macos --extra mlx
+uv run --extra mlx helljumper bench replay --fixture quote --backend minicpm-o-4_5-mlx-4bit --fps 1 --chunk-ms 1000 --fast
 ```
 
 ## 观察 Mac 窗口

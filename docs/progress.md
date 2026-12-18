@@ -1,5 +1,7 @@
 # Helljumper 进度 · 2026-12-18
 
+> 本文下方为远端 b4d5efb 的历史进度。迁移后新增缓存策略 `text_anchor_model_compare_commit_v2`，尚未通过真实模型复验。当前本机 EfficientStream 加载被实际内存压力检查拦截，MiniCPM checkpoint 缺失。工程检查不代表模型、动作或 OSWorld 验收。详见 [审计记录](audit-2026-12-18.md)。
+
 ## 当前状态
 
 默认组合为 MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra。Mac 助手、OSWorld 混合模式和报价单演示已切换。EfficientStream‑0.8B 保留为历史对照。5 秒报价单回放中，MiniCPM 编码了全部 5 个采样帧，读出“加载中”变为“已加载”。

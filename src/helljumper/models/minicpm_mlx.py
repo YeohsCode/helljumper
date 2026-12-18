@@ -3,6 +3,7 @@
 import json
 import math
 from collections import deque
+from copy import copy
 
 import mlx.core as mx
 import numpy as np
@@ -14,7 +15,7 @@ from tokenizers import Tokenizer
 
 from helljumper.platforms.macos.memory import GIB, require_headroom
 
-from .scene import changed, preview
+from .page_policy import comparison_question, confirmed_change
 
 OBSERVE = (
     "只读最后一帧，优先报告与用户任务相关的当前状态、控件或选中值。不要重复旧状态。"
@@ -77,12 +78,16 @@ class MiniCPMStream:
         self.patch = self.model.config.patch_size
         self.max_pixels = min(max_pixels, self.model.config.vision_config.image_size**2)
         self.window_ms = window_ms
+        self.vision_calls = 0
         self.reset()
         require_headroom(reserve=0)
 
     def reset(self):
         self.cache = [KVCache() for _ in self.lm.layers]
-        self.last_frame = self.scene = None
+        self.last_frame = None
+        self.anchor_state = None
+        self.page_index = 0
+        self.last_comparison = None
         self.frames = deque()
         self.prefix_len = self.position = 0
 
@@ -107,7 +112,7 @@ class MiniCPMStream:
             logits_to_keep=1,
         ).logits[0, -1]
 
-    def append_frame(self, frame, size, command):
+    def append_frame(self, frame, size, command, features=None):
         if not self.prefix_len:
             system = (
                 command.stream_system
@@ -119,15 +124,20 @@ class MiniCPMStream:
             )
             self.forward(prefix, self.cache, 0)
             self.prefix_len = self.position = len(prefix)
+            self.anchor_state = [
+                tuple(mx.array(v) for v in c.state) for c in self.cache
+            ]
         w, h = size
-        pixels = np.asarray(
-            frame.pixels.convert("RGB").resize(size, Image.Resampling.BICUBIC),
-            dtype=np.float32,
-        )
-        grid = [h // self.patch, w // self.patch]
-        features = self.model.get_vision_embedding(
-            [[mx.array(pixels / 127.5 - 1)]], [[grid]]
-        )[0][0]
+        if features is None:
+            self.vision_calls += 1
+            pixels = np.asarray(
+                frame.pixels.convert("RGB").resize(size, Image.Resampling.BICUBIC),
+                dtype=np.float32,
+            )
+            grid = [h // self.patch, w // self.patch]
+            features = self.model.get_vision_embedding(
+                [[mx.array(pixels / 127.5 - 1)]], [[grid]]
+            )[0][0]
         if features.shape[0] != self.model.config.query_num:
             raise RuntimeError("MiniCPM vision token count mismatch")
         ids = self.ids(f"[{frame.pts_ms} ms]<image>")
@@ -138,6 +148,7 @@ class MiniCPMStream:
         self.position += len(ids)
         self.frames.append((frame.pts_ms, len(ids)))
         self.last_frame = frame
+        return features
 
     def evict(self, now):
         count = removed = 0
@@ -178,22 +189,63 @@ class MiniCPMStream:
         return self.tokenizer.decode(generated, skip_special_tokens=True).strip()
 
     def update(self, chunk, command, stop):
+        if (
+            self.last_frame is None
+            or self.last_frame.pixels.tobytes() == chunk.frames[-1].pixels.tobytes()
+        ):
+            return self._update_candidate(chunk, command, stop)
+        candidate = copy(self)
+        candidate.cache = [KVCache() for _ in self.cache]
+        for target, source in zip(candidate.cache, self.cache, strict=True):
+            target.state = tuple(mx.array(v) for v in source.state)
+        candidate.frames = deque(self.frames)
+        try:
+            result = candidate._update_candidate(chunk, command, stop)
+        except BaseException:
+            self.last_comparison = candidate.last_comparison
+            raise
+        self.__dict__.update(candidate.__dict__)
+        return result
+
+    def _update_candidate(self, chunk, command, stop):
         require_headroom(reserve=0)
-        evicted = self.evict(chunk.start_ms)
+        self.last_comparison = None
+        previous = self.last_frame
         carried = bool(self.frames)
         size = image_size(chunk.frames[-1].pixels.size, self.max_pixels, self.patch)
-        for frame in chunk.frames:
-            self.append_frame(frame, size, command)
+        features = [self.append_frame(frame, size, command) for frame in chunk.frames]
+        comparison = None
+        refresh = False
+        if (
+            previous is not None
+            and previous.pixels.tobytes() != self.last_frame.pixels.tobytes()
+        ):
+            question = comparison_question(
+                previous.pts_ms, self.last_frame.pts_ms, command.change_question
+            )
+            comparison = self.stream_question(question, 48, stop)
+            self.last_comparison = {
+                "question": question,
+                "answer": comparison,
+                "scope": "pre_refresh_candidate",
+            }
+            refresh = confirmed_change(comparison)
+        if refresh:
+            for layer, state in zip(self.cache, self.anchor_state, strict=True):
+                layer.state = tuple(mx.array(v) for v in state)
+            self.frames.clear()
+            self.position = self.prefix_len
+            self.page_index += 1
+            for frame, visual in zip(chunk.frames, features, strict=True):
+                self.append_frame(frame, size, command, visual)
+        evicted = self.evict(chunk.start_ms)
         mx.eval([layer.state for layer in self.cache])
         length = self.prefix_len + sum(n for _, n in self.frames)
         if any(layer.offset != length for layer in self.cache):
             raise RuntimeError("MiniCPM KV length differs from recorded frame spans")
-        scene = preview(self.last_frame)
-        refresh = self.scene is not None and bool(changed(self.scene, scene))
         direct = bool(command.stream_system)
         raw = ""
         if direct or not carried or refresh:
-            self.scene = scene
             raw = self.stream_question(
                 command.text if direct else OBSERVE, 64 if direct else 32, stop
             )
@@ -215,6 +267,10 @@ class MiniCPMStream:
                 "kv_tokens": length,
                 "evictions": evicted,
                 "page_refresh": refresh,
+                "comparison_performed": comparison is not None,
+                "comparison_confirmed_change": refresh,
+                "cache_policy": "text_anchor_model_compare_commit_v2",
+                "page_index": self.page_index,
                 "metal_peak_bytes": mx.get_peak_memory(),
                 "trigger": "direct"
                 if direct

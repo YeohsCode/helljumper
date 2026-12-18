@@ -14,8 +14,8 @@ def render(path, seed):
     path.parent.mkdir(exist_ok=True, parents=True)
     with av.open(str(path), "w") as out:
         video = out.add_stream("mpeg4", rate=30)
-        video.cctx.width, video.cctx.height = 640, 360
-        video.cctx.bit_rate = 4_000_000
+        video.codec_context.width, video.codec_context.height = 640, 360
+        video.codec_context.bit_rate = 4_000_000
         for frame in synthetic(seed):
             out.mux(video.encode(av.VideoFrame.from_image(frame.pixels)))
         out.mux(video.encode())

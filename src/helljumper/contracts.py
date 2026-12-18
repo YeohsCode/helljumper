@@ -41,6 +41,7 @@ class UserCommand:
     text: str
     # Local harness configuration, never supplied by the observed screen.
     stream_system: str | None = field(default=None, repr=False)
+    change_question: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
