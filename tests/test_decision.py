@@ -13,8 +13,8 @@ def test_model_override_and_silent_stream(tmp_path):
     path.write_text('[decision]\nmodel = "custom-vision"\nmax_calls = 5\n')
     config = Config.read(path, model=None)
     assert config.model == "custom-vision"
-    assert config.observer == "minicpm-o-4_5-mlx-4bit"
-    assert Backend(config.observer).bits == 4
+    assert config.observer == "efficientstream-mlx"
+    assert Backend(config.observer).bits == 16
     assert (
         Config.read(path, observer="efficientstream-mlx").observer
         == "efficientstream-mlx"
@@ -68,3 +68,16 @@ def test_click_can_survive_distant_content_loading_only_with_stable_context():
     assert not consistent(before, local, click)
     after.paste("black", (0, 0, 800, 150))
     assert not consistent(before, after, click)
+
+
+def test_observation_currentness_checks_the_actual_source_frame():
+    from helljumper.harness.control import observation_current
+
+    first = Image.new("RGB", (160, 90), "white")
+    changed = first.copy()
+    changed.paste("black", (40, 30, 100, 70))
+    frames = [(1, first), (2, changed)]
+    assert observation_current(1, frames, first)
+    assert not observation_current(1, frames, changed)
+    assert observation_current(2, frames, changed)
+    assert not observation_current(0, frames, changed)

@@ -3,7 +3,7 @@
 import asyncio
 from collections import deque
 from dataclasses import dataclass
-from time import monotonic
+from time import monotonic, monotonic_ns
 
 from PIL import Image, ImageChops
 
@@ -32,6 +32,11 @@ def visible_change(before, after):
     if mask.histogram()[255] >= 144:
         return True
     return mask.resize((16, 9), Image.Resampling.BOX).getextrema()[1] >= 102
+
+
+def observation_current(number, frames, target):
+    original = next((image for n, image in reversed(frames) if n == number), None)
+    return original is not None and not visible_change(original, wait_preview(target))
 
 
 def consistent(before, after, command):
@@ -102,6 +107,7 @@ class Control:
         self.dropped = 0
         self.scene = None
         self.scene_size = None
+        self.visual_frames = deque(maxlen=128)
 
     def update(self, snapshot):
         if self.config.mode == "hybrid" and self.observer is not None:
@@ -114,11 +120,8 @@ class Control:
                 self.scene, preview
             ):
                 self.scene = preview
-                self.reset_frame = snapshot.number
-                self.observations.clear()
-                self.observed.clear()
-                self.last_update = None
-                self.refresh_ms = None
+                # Pixel motion invalidates currentness, not temporal evidence.
+                # Model-confirmed page refreshes still discard old page text.
                 self.record(
                     {
                         "event": "capture_change",
@@ -127,6 +130,7 @@ class Control:
                     }
                 )
             self.scene_size = snapshot.pixels.size
+            self.visual_frames.append((snapshot.number, preview))
         self.latest = snapshot
         self.changed.set()
 
@@ -150,7 +154,9 @@ class Control:
             not in {"none", "null", "noop", "no_op", "no action"}
             and event.event not in ("Silence", "Standby")
         ):
-            self.observations.append((event.pts_ms, event.raw[:256], "spontaneous"))
+            self.observations.append(
+                (event.frame, event.pts_ms, event.raw[:256], "spontaneous")
+            )
 
     async def wait_for_observer(self, deadline):
         # A change can occur while the previous probe is decoding. A late frame
@@ -172,7 +178,11 @@ class Control:
         deadline = asyncio.get_running_loop().time() + 2.5
         if not await self.wait_for_observer(deadline):
             return
-        if self.observations and self.latest.ms - self.observations[-1][0] <= 4000:
+        if (
+            self.observations
+            and self.latest.ms - self.observations[-1][1] <= 4000
+            and self.observation_current(self.observations[-1][0], self.latest)
+        ):
             return
         start = monotonic()
         try:
@@ -192,7 +202,7 @@ class Control:
         elif not text or text.startswith(("</Silence>", "</Standby>")):
             status = "empty"
         else:
-            self.observations.append((ms, text[:256], "prompted"))
+            self.observations.append((number, ms, text[:256], "prompted"))
         if status == "stale":
             await self.wait_for_observer(deadline)
         self.record(
@@ -226,6 +236,9 @@ class Control:
         except TimeoutError:
             return "heartbeat"
 
+    def observation_current(self, number, frame):
+        return observation_current(number, self.visual_frames, frame.pixels)
+
     async def ask(self, frame, verify=False):
         self.calls += 1
         context = {
@@ -245,15 +258,41 @@ class Control:
                 if self.refresh_ms is not None:
                     stream["last_refresh_ms"] = self.refresh_ms
                 context["stream"] = stream
-                context["observations"] = [
-                    {"ms": ms, "text": s, "source": source}
-                    for ms, s, source in self.observations
-                    if 0 <= frame.ms - ms <= 4000
-                ]
+                current, historical = [], []
+                for number, ms, text, source in self.observations:
+                    if not 0 <= frame.ms - ms <= 4000:
+                        continue
+                    scope = (
+                        "current"
+                        if self.observation_current(number, frame)
+                        else "historical"
+                    )
+                    item = {
+                        "frame": number,
+                        "ms": ms,
+                        "text": text,
+                        "source": source,
+                        "scope": scope,
+                    }
+                    (current if scope == "current" else historical).append(item)
+                context["observations"] = current
+                context["historical_observations"] = historical
+                context["observer_status"] = (
+                    "current"
+                    if current
+                    else "historical_only"
+                    if historical
+                    else "no_text"
+                )
+        supplied = context.get("observations", []) + context.get(
+            "historical_observations", []
+        )
         if self.review:
-            self.review.prepare(self.calls, frame, context.get("observations", ()))
+            self.review.prepare(self.calls, frame, supplied)
+        request_ns = monotonic_ns()
         start = monotonic()
         reply = await self.planner.decide(frame.png, context)
+        reply_ns = monotonic_ns()
         latency = round((monotonic() - start) * 1000)
         current = self.latest or frame
         if self.review:
@@ -267,10 +306,21 @@ class Control:
                 "frame": frame.number,
                 "pts_ms": frame.ms,
                 "call": self.calls,
-                "observations": len(context.get("observations", [])),
+                "observations": len(supplied),
+                "current_observations": len(context.get("observations", [])),
+                "historical_observations": len(
+                    context.get("historical_observations", [])
+                ),
+                "observer_status": context.get("observer_status"),
+                "request_ns": request_ns,
+                "reply_ns": reply_ns,
                 "observation_sources": [
-                    {"source": item["source"], "age_ms": frame.ms - item["ms"]}
-                    for item in context.get("observations", [])
+                    {
+                        "source": item["source"],
+                        "scope": item["scope"],
+                        "age_ms": frame.ms - item["ms"],
+                    }
+                    for item in supplied
                 ],
                 "reply_frame": current.number,
                 "changed_during_call": current.pixels.size != frame.pixels.size

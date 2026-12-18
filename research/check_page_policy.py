@@ -18,9 +18,14 @@ from helljumper.streaming.backend import load
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(name, output):
+def run(name, output, bits=None):
+    if output.exists():
+        raise FileExistsError(
+            "Use a fresh report path; previous evidence must remain intact"
+        )
     report = {
         "backend": name,
+        "requested_language_linear_bits": bits,
         "checkpoint": MANIFEST[name],
         "upstream_base": subprocess.check_output(
             ["git", "rev-parse", "origin/main"], text=True
@@ -38,7 +43,7 @@ def run(name, output):
     }
     engine = None
     try:
-        engine = load(name, window_ms=2000)
+        engine = load(name, window_ms=2000, bits=bits)
         folder = ROOT / "benchmarks/evidence/titled-detail-cases"
         paths = [
             folder / f
@@ -125,5 +130,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=BACKENDS, default="efficientstream-mlx")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--bits", type=int, choices=(4, 8, 16))
     args = parser.parse_args()
-    raise SystemExit(run(args.backend, args.output))
+    raise SystemExit(run(args.backend, args.output, args.bits))

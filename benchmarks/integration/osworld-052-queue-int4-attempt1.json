@@ -1,0 +1,10 @@
+{
+  "scope": "Observed first-attempt failure summary; original JSON was overwritten by the successful retry before archival",
+  "status": "unavailable_or_failed",
+  "original_report_available": false,
+  "accepted": false,
+  "score": null,
+  "events_observed": 0,
+  "probe": null,
+  "error": "RuntimeError: Memory guard: 0.08 GiB unused, 8.88 GiB system-estimated available, pressure level 2, reserve 0.00 GiB. Inference blocked to stay below the 95% ceiling."
+}

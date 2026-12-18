@@ -46,6 +46,9 @@ def test_mac_pressure_and_reserve():
     assert not snapshot.allows(1, total_bytes=20 * memory.GIB)
     assert not replace(snapshot, pressure=2).allows(total_bytes=20 * memory.GIB)
     assert not replace(snapshot, unused=0).allows(total_bytes=20 * memory.GIB)
+    measured = replace(snapshot, unused=0, available=8 * memory.GIB)
+    assert measured.allows(4 * memory.GIB, total_bytes=20 * memory.GIB)
+    assert not replace(measured, pressure=2).allows(total_bytes=20 * memory.GIB)
 
 
 def test_appkit_hit_testing_rejects_disabled_and_resolves_selected_button(capsys):

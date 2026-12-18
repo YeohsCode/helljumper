@@ -14,6 +14,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from helljumper.provenance import execution_manifest
+
 if __package__:
     from .local_site import forward_site, local_site
     from .prepare import (
@@ -206,6 +208,7 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
         while not stop.is_set():
             ack, status = acknowledged, ack_status
             tick = time.monotonic()
+            capture_started_ns = time.monotonic_ns()
             if stream is None:
                 data = await asyncio.to_thread(env.controller.get_screenshot)
             else:
@@ -228,6 +231,10 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
                 tick = time.monotonic()
                 last_frame = tick
                 data = packet["data"]
+            capture_completed_ns = time.monotonic_ns()
+            # PTS denotes received pixels, not the start of a potentially slow
+            # screenshot request. Preserve both bounds for latency analysis.
+            tick = time.monotonic()
             if stop.is_set():
                 break
             if not data:
@@ -248,6 +255,8 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
             frames.append((count, tick, data))
             header = {
                 "kind": "frame",
+                "capture_started_ns": capture_started_ns,
+                "capture_completed_ns": capture_completed_ns,
                 "ack": ack,
                 "status": status,
                 "frame": count,
@@ -293,6 +302,7 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
                     + "\n"
                 )
 
+            proposal_received_ns = time.monotonic_ns()
             proposed = action(msg["proposal"])
             if proposed is None:
                 if msg["proposal"] == "WAIT":
@@ -316,6 +326,7 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
                     reject("target_changed")
                     continue
             issued = time.monotonic()
+            step_started_ns = time.monotonic_ns()
             if issued >= deadline or issued - original[1] > MAX_AGE:
                 reject("expired")
                 continue
@@ -342,6 +353,10 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
                 json.dumps(
                     {
                         "frame": number,
+                        "proposal_received_ns": proposal_received_ns,
+                        "step_started_ns": step_started_ns,
+                        "step_returned_ns": time.monotonic_ns(),
+                        "guest_input_processed_ns": None,
                         "issued_s": issued - start,
                         "returned_s": after - start,
                         "action": logged,
@@ -376,6 +391,7 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
 
 
 async def run(args, pipe):
+    code_provenance = execution_manifest(Path(__file__).resolve().parents[2])
     root = args.root.resolve()
     release, tasks = inputs(root, "streaming")
     if args.task:
@@ -432,7 +448,18 @@ async def run(args, pipe):
     hello = await read(reader)
     system = hello["system"]
     interface = hello.get("interface", "direct")
-    report = {"system": system, "release": RELEASE, "episodes": []}
+    report = {
+        "system": system,
+        "release": RELEASE,
+        "episodes": [],
+        "host_provenance": code_provenance,
+        "agent_provenance": hello.get("provenance"),
+        "task_sha256": tasks,
+        "evaluator_sha256": {
+            str(p.relative_to(root)): digest(p)
+            for p in sorted((root / "desktop_env/evaluators").rglob("*.py"))
+        },
+    }
     budget = {"steps": args.steps, "seconds": args.seconds}
     if hello.get("decision_calls") is not None:
         calls = hello["decision_calls"]

@@ -1,0 +1,151 @@
+{
+  "scope": "real EfficientStream inference on OSWorld-site screenshots; native browser replay, not official Ubuntu end-to-end evaluation",
+  "score": null,
+  "accepted": false,
+  "release": {
+    "release": "osworld-v2.1",
+    "repo": "xlang-ai/OSWorld-V2",
+    "tree": "3d778a3c9a34a079316f70df023b166700445792",
+    "tasks": "0a1aadad95aa79b00b3783e717d865089ab06e26",
+    "assets": "384b3834faba5700a7b589e6cc181490c9808949",
+    "groups": {
+      "test_v2": "193d0363313a144c68f0a0b141a2bceb32375128",
+      "streaming_interaction": "a5bb737cd7f5cc149034be1b0d3350f99bdf2b55",
+      "test_v2_offline_no_internet": "01d6e7f01b102203d7e5fbb2c7bad5b7e0bf7009"
+    },
+    "streaming_offline": [
+      "047",
+      "048",
+      "052",
+      "068",
+      "101"
+    ],
+    "ledger_sha256": "978686683bdf9f946703c1d316cbbd29c0e3ea97396e48d940ee92c597806ecf"
+  },
+  "provenance": {
+    "git_commit": "84e34d99a16f2da396524209096943e6c234c412",
+    "git_worktree_dirty": true,
+    "source_sha256": {
+      "benchmarks/osworld/agent.py": "5fdbdca77554703efb6eb03e1b13343b04b0a66163c10e9c85ef8d707c09bfd3",
+      "benchmarks/osworld/compare.py": "da241add34efed4165d4dfa7694d84f39b6b49318e26cbff0490e00992fcb039",
+      "benchmarks/osworld/decision_pair.py": "9c8e6f6333ce5fbc32e6e970b45797e2300c25edc187e6dd5e4ee05fd056a9d6",
+      "benchmarks/osworld/display.py": "451ad335eb39c0ea232fe31b65ccbf397fd97d130d89f60723ac4f588f09d3ea",
+      "benchmarks/osworld/docker_boot.py": "40b9caf57085f5785a4ba433b45a535648beeeb57244b60a5ea31981f780b6a6",
+      "benchmarks/osworld/docker_image.py": "b2e2d5c9642b9e3fcc635d073696bcd91458132c0e55ecb49f83bdae4d60aecc",
+      "benchmarks/osworld/host.py": "7f00777921c149abbf5f12e24a01b98b339773ba7dcec7c069cf241c116f7a1e",
+      "benchmarks/osworld/local_runtime.py": "75f6945885dc71e0aa0d888ecd5dbcc8b5dcd3dc913a6e03368c79383c8a118a",
+      "benchmarks/osworld/local_site.py": "258efe0bb3116d3eec21f0686a1ed4376c19a24636c9b051605e4015b84f9101",
+      "benchmarks/osworld/macos.py": "ebb8dd82d084e26bc04bfb9800973d5f36e6ac06ed089a5c3dacf0c643e1b332",
+      "benchmarks/osworld/preflight.py": "35d71f59875518a37f93ca3a5bdc6c5207492680c45056fe1813c9baec8535ac",
+      "benchmarks/osworld/prepare.py": "ca6d7ec5c0cdb128d66257ae563f8bea1188ab501588b60517c6667ccd75ff70",
+      "benchmarks/osworld/probe_review.py": "d73a97bfc9420f0098bcb23491f7bc15090b8b51c13b7833dfa443cec9fd835c",
+      "benchmarks/osworld/replay_observer.py": "8c72efa01ad0ff41830360e848f25b480efefe75aadc9fae1a4b87da7ffce122",
+      "benchmarks/osworld/window.py": "f91b99ea6ae587438a533fdcba8871faac2693109975a1ffb8b2498c90574c91",
+      "pyproject.toml": "4aba67984bc73c0f889f69af4ed49ba007cb4ff3409731e812d7d74dcbacbebe",
+      "src/helljumper/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/cli.py": "abfb1bfbd497a6c73d100bd81e0c4dbe3006491d4ee41aeac75613606074e0f1",
+      "src/helljumper/contracts.py": "b3007105b0d42808ed8739086ce0f30ab90906724b30d3ef48608dba029d1212",
+      "src/helljumper/diagnostics.py": "c8583399c461f0e2936e9ce0a329edb1a0a775975bd6db0bc049bca8536674df",
+      "src/helljumper/executor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/executor/guard.py": "c746c136fef85399539f5344d7bbda716f55b66fdda5bc27802043165e08b9ff",
+      "src/helljumper/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/harness/assist.py": "085424cf3d97cdbdea2be611d4da55a17469a0a727f8eb991d1dc35d65d6054a",
+      "src/helljumper/harness/codex_stdio.py": "45192168582ee4dc3ce782e903cd441cf324382fe0f8cc63f702c1bd5fce7949",
+      "src/helljumper/harness/control.py": "37822674591282c0866b080ab3ec508ef3df7771777b1ae6cdf5c9745ea07ac6",
+      "src/helljumper/harness/decision.py": "fd92899688e113a0ef3c99b529904b9829560e5e4b934e4c8799fce99c3f3c22",
+      "src/helljumper/harness/grounding.py": "3095188dc2184228af36136a41a3e9e1748ab4c04a4b730d17668bb53c2a9ae9",
+      "src/helljumper/harness/quote.py": "4579c7141b5d9cfbfb6c79639fc4de19fe3f12c67040c0bfff26e3f167e01167",
+      "src/helljumper/harness/vision.py": "d53dafedf7f7bf3eb457e5f4fa74c11444682c096e5726ce470ddda651ddf904",
+      "src/helljumper/harness/voice.py": "2f655c415bc7d10ab1f7a3f95bbc61b33ecb7802eec5d96716e1bcc69a88165f",
+      "src/helljumper/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/models/efficientstream_mlx.py": "aa456400998dd1475359584b10a42b1264248522a4f61b23fbd30f26b7824144",
+      "src/helljumper/models/fetch.py": "1007eb1a6ccf791db57df0b3ccc6fae17ba6322b7421b3d506d5d20d60edd6b4",
+      "src/helljumper/models/minicpm_mlx.py": "7054ce1079ad476d3816cd7ef11064e57d1a23b39ef658262cfa38321f2eb950",
+      "src/helljumper/models/page_policy.py": "3b179131410cf0402613f5317381a4d219555cd6c6716a52f97db4b1386ea274",
+      "src/helljumper/models/scene.py": "db0c30d961a2cef29350db9e8341b9603c7bae4e4f6ae251f3188b778621e6b1",
+      "src/helljumper/models/temporal.py": "b0af90840ccd0cfc1e4577b7638fe5308c9cd53106ddae52f1838402a34fb7cd",
+      "src/helljumper/models/weights.py": "2b60ace8d7bf0cc2e64a1209f10e32c7f61d876df758d089d27246036f50e1cf",
+      "src/helljumper/platforms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/capture.py": "d5c2b5d5fcd6a5f4e779795167c01771e21af80b5425c8951d2c71ca2eb35613",
+      "src/helljumper/platforms/macos/desktop.py": "5d97fd741d4b24e279f114f180ff411aa8c68872a4277335ec52fd01a031067d",
+      "src/helljumper/platforms/macos/memory.py": "ad7a973f9aef36876797f7a59595e9427ab0e3e0d2145a6e7906b7ef6d9b52fc",
+      "src/helljumper/platforms/macos/recognition.py": "64535bfdd5a3cbd97bd2a85f7f8544736dda876718f2da1b3f3cb6a21da18dd5",
+      "src/helljumper/provenance.py": "762894637c78739aaeddf9e0b39a916824cb5285f42a09a8028597644e68a0c9",
+      "src/helljumper/streaming/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/streaming/backend.py": "f496d5369fbee10c0d5acba067b9c38710ef91827cd1b5cf4ece43ce54456212",
+      "src/helljumper/streaming/scheduler.py": "4ba461eefe1b03646d1e2a2e0ce997e7d400b1d6655a9d333912d15be909d6bb",
+      "src/helljumper/streaming/sources.py": "3a880fd3b28cf620dd35d896d782228aa025d28196eaceef62356b5ee4e65654",
+      "uv.lock": "6a0d1b7c437c91f64351c3498bd7ca7ed563393e5e6212f4a96b3474e9734df5"
+    },
+    "packages": {
+      "av": "16.1.0",
+      "pillow": "13.0.0",
+      "mlx": "0.32.5",
+      "mlx-vlm": "0.8.5",
+      "numpy": "2.5.5"
+    },
+    "checkpoint": {
+      "repo": "ahmedheakl/EfficientStream-0.8B",
+      "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+      "license": "mit",
+      "files": {
+        "chat_template.jinja": [
+          5292,
+          "124386803f142761528f710e77ae483f5f8c4fc4"
+        ],
+        "chat_template.json": [
+          5502,
+          "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+        ],
+        "config.json": [
+          2711,
+          "06f5209713b8a2957ae8d941ad72c0452d1936d2"
+        ],
+        "generation_config.json": [
+          163,
+          "789a96b6215367bf18147230ea1a12c00cbe5e81"
+        ],
+        "model.safetensors": [
+          1706030528,
+          "bbadf74723512d665787ff301bb4e62017095293182b7ebcd47665c94f8ee202"
+        ],
+        "processor_config.json": [
+          1220,
+          "43c4343ec493f200e452f87a7c6649ecdfcce1ac"
+        ],
+        "tokenizer.json": [
+          19990261,
+          "fd07a7df7b4ae190e8792e6a0affcd9610a77d594f871f506267e392c82a32d5"
+        ],
+        "tokenizer_config.json": [
+          1164,
+          "875b7b0a3aabbd4e5e2888802dfbd5624a4a2060"
+        ]
+      }
+    }
+  },
+  "language_linear_bits": 4,
+  "capture": {
+    "scope": "actual browser screenshot replay of pinned OSWorld task site; not official Ubuntu execution",
+    "task": "052",
+    "task_sha256": "88c139f58cbfa48c0d0a927e6e4f6c2cf474b97183fa38934e23bd3de8e0dda4",
+    "site_commit": "9b664c60c040d4d5f709367a616bf21b2f0765ff",
+    "driver": "Codex built-in browser visible UI; not Helljumper executor",
+    "official_setup_executed": false,
+    "frames": [
+      {
+        "path": "00-home.png",
+        "sha256": "9e0f5977326d0db419385539e87c738ae1508f4e6050131aaf2f0b51e0a1f43f"
+      },
+      {
+        "path": "01-paris-dropdown.png",
+        "sha256": "ec60416c4986d89a3a5ab428f26459dc01ccdd8d57d0aeef9248fc69bcfcee75"
+      }
+    ]
+  },
+  "updates": [],
+  "questions": [],
+  "status": "unavailable_or_failed",
+  "error": "RuntimeError: Memory guard: 0.10 GiB unused, 7.92 GiB system-estimated available, pressure level 2, reserve 0.00 GiB. Inference blocked to stay below the 95% ceiling."
+}

@@ -1,5 +1,7 @@
 # Helljumper 进度 · 2026-12-18
 
+> 最新：优先 EfficientStream，新增 pair-compare v3、历史观察分类、运行溯源和延迟边界记录。052 原站点截图已执行 INT4 缓存诊断，官方 Ubuntu 任务仍未重跑；详情面板仍有供应商误读。见 [EfficientStream 修复与实际结果](efficientstream-repair-2026-12-18.md)。下方为早先记录。
+
 > 本文下方为远端 b4d5efb 的历史进度。迁移后新增缓存策略 `text_anchor_model_compare_commit_v2`，尚未通过真实模型复验。当前本机 EfficientStream 加载被实际内存压力检查拦截，MiniCPM checkpoint 缺失。工程检查不代表模型、动作或 OSWorld 验收。详见 [审计记录](audit-2026-12-18.md)。
 
 ## 当前状态

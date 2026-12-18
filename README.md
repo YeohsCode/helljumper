@@ -2,11 +2,11 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Not accepted.** Published OSWorld runs have no successful task. The integrated cache changes still require real-model revalidation. Engineering checks do not establish model capability. See the [audit and migration record](docs/audit-2026-12-18.md).
+**Not accepted.** Published OSWorld runs have no successful task. EfficientStream INT4 cache diagnostics have executed; the official OSWorld rerun is blocked by missing guest storage/runtime. Engineering checks do not establish model capability. See the [audit and migration record](docs/audit-2026-12-18.md).
 
-Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra**.
+Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **EfficientStream‑0.8B + GPT‑6.1 Terra**.
 
-The [local observer](docs/minicpm-plan.md) downloads 6.99 GB, samples one frame per second and keeps eight seconds of visual context. In the quote replay it reported the change from loading to ready.
+The [local observer](docs/efficientstream-repair-2026-12-18.md) uses the pinned original BF16 EfficientStream checkpoint. MiniCPM remains optional. Current verification and OSWorld environment blockers are recorded in the [EfficientStream repair report](docs/efficientstream-repair-2026-12-18.md).
 
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 
@@ -19,9 +19,9 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/). Replay uses the real local
 ```bash
 git clone https://github.com/YeohsCode/helljumper.git
 cd helljumper
-uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv run python -m helljumper.models.fetch efficientstream-mlx
 uv sync --locked --python 3.12 --extra macos --extra mlx
-uv run --extra mlx helljumper bench replay --fixture quote --backend minicpm-o-4_5-mlx-4bit --fps 1 --chunk-ms 1000 --fast
+uv run --extra mlx helljumper bench replay --fixture quote --backend efficientstream-mlx --fps 4 --chunk-ms 500 --fast
 ```
 
 ## Watch a Mac window
@@ -29,10 +29,10 @@ uv run --extra mlx helljumper bench replay --fixture quote --backend minicpm-o-4
 Grant Screen Recording permission to the terminal that launches Helljumper. Download the local observer once, list the windows, then replace `123` with a window ID. The following commands keep the captured pixels on this Mac.
 
 ```bash
-uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv run python -m helljumper.models.fetch efficientstream-mlx
 uv run --extra macos helljumper doctor
 uv run --extra macos helljumper windows
-uv run --extra macos --extra mlx helljumper watch --window 123 --backend minicpm-o-4_5-mlx-4bit --seconds 10
+uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --seconds 10
 ```
 
 ## Ask for an action
@@ -49,7 +49,7 @@ Edit [helljumper.toml](helljumper.toml) or override it with `--mode`, `--decisio
 
 | Mode | Continuous observer | Decision input |
 |---|---|---|
-| `hybrid` (default) | Local MiniCPM-o 4.5 MLX 4bit | Latest screenshot, recent observations and action results |
+| `hybrid` (default) | Local EfficientStream‑0.8B | Latest screenshot, recent observations and action results |
 | `planner` | Off | Latest screenshot and action results |
 | `direct` (OSWorld) | Local backend | Local model proposes actions directly |
 

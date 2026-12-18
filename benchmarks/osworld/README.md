@@ -1,6 +1,6 @@
 # OSWorld 2.1 · macOS 上的 Docker 评测
 
-当前默认 [hybrid 模式](../../docs/decision.md) 用本地 MiniCPM-o 4.5 MLX 4bit 每秒观察一帧、GPT‑6.1 Terra 决策，将来宾画面发送到所选服务。下文复现原始本地对照时显式指定 `--mode direct`。用 `--mode planner` 可单独运行决策模型。
+当前优先使用 EfficientStream-0.8B。新的[修复与验证记录](../../docs/efficientstream-repair-2026-12-18.md)包含 052 原站点截图上的真实 INT4 推理和官方环境预检；截图回放没有官方任务分数。下文 MiniCPM 和其他正式任务数字均为远端历史记录。用 `--mode planner` 可单独运行决策模型。
 
 OSWorld 2.1 [完整题单](all.json)有 108 题，其中 82 题列入[无需外网分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/test_v2_offline_no_internet.json)。Helljumper 首轮从 108 题中选取[流式交互分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/streaming_interaction.json)。[官方定义](https://osworld-v2.xlang.ai/)强调观察和执行之间仍在变化的画面。[Skydive 发布说明](https://openai.com/index/meet-skydive/)公布了 OSWorld 2.1 的耗时与完成情况，没有列出逐题清单或运行环境。六题单独报告，完整评测按 108 题统计。当前 host.py 支持运行六题或用 `--task` 指定其中一题，prepare.py 支持两种题单。
 

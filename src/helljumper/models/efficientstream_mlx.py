@@ -101,6 +101,8 @@ class Engine:
         self.last_frame = None
         self.previous_visual = None
         self.last_comparison = None
+        self.previous_encoded = None
+        self.last_answer = None
         self.system_state = None
         self.system_ids = []
         self.page_index = 0
@@ -201,7 +203,7 @@ class Engine:
         feats, _ = tower(data, mx.array([[len(frames) // 2, rows * 2, cols * 2]]))
         return feats
 
-    def stream_question(self, question, limit=96):
+    def stream_question(self, question, limit=96, stop=None):
         """Branch from the live stream. No screenshot or new visual encoding."""
         if not self.streaming or not self.turns:
             raise ValueError("An active video stream is required")
@@ -215,7 +217,7 @@ class Engine:
         )
         ids = self.tok.encode(prompt, add_special_tokens=False).ids
         coords, pos = positions(ids, self.pad_id, 0, 0, 0, self.pos)
-        return self._answer(cache, ids, coords, pos, None, limit)
+        return self._answer(cache, ids, coords, pos, None, limit, stop=stop)
 
     def final_question(self, question, limit=96, *, current_frame=None):
         """Use the live stream by default, or inspect an explicitly supplied still."""
@@ -242,18 +244,24 @@ class Engine:
         cache = self.lm.make_cache()
         return self._answer(cache, ids, coords, pos, features, limit)
 
-    def _answer(self, cache, ids, coords, pos, features, limit):
+    def _answer(self, cache, ids, coords, pos, features, limit, stop=None):
         tags = ("</Silence>", "</Standby>", "</Observe>", "</Summary>", "<think>")
         blocked = [t for tag in tags if (t := self.tok.token_to_id(tag)) is not None]
         token = self.forward(ids, coords, features, cache=cache, blocked=blocked)
         generated = []
         while token not in self.ends and len(generated) < limit:
+            if stop is not None and stop.is_set():
+                raise InterruptedError("Inference cancelled")
             if len(generated) % 8 == 0:
                 require_headroom(reserve=0)
             generated.append(token)
             token = self.forward([token], [[pos]] * 3, cache=cache)
             pos += 1
         require_headroom(reserve=0)
+        self.last_answer = {
+            "token_ids": generated,
+            "finish_reason": "eos" if token in self.ends else "length",
+        }
         answer = self.tok.decode(generated, skip_special_tokens=False).strip()
         return answer.removeprefix("</Response>").strip()
 
@@ -269,6 +277,8 @@ class Engine:
                 break
             token = self.forward([token], [[self.pos]] * 3)
             self.pos += 1
+        if stop.is_set():
+            raise InterruptedError("Inference cancelled")
         if self.streaming:
             tail += self.tok.encode("<|im_end|>\n", add_special_tokens=False).ids
             self.forward(tail, [list(range(self.pos, self.pos + len(tail)))] * 3)
@@ -299,6 +309,34 @@ class Engine:
         self.__dict__.update(candidate.__dict__)
         return result
 
+    def compare_encoded(self, encoded, question, stop):
+        """Compare exactly two encoded chunks, without old captions or vision calls."""
+        branch = copy(self)
+        branch.cache = self.lm.make_cache()
+        restore_states(branch.cache, self.system_state)
+        branch.pos = len(self.system_ids)
+        branch.turns = deque()
+        end = self.tok.encode("<|im_end|>\n", add_special_tokens=False).ids
+        for ids, features, rows, cols, blocks in (self.previous_encoded, encoded):
+            if stop.is_set():
+                raise InterruptedError("Inference cancelled")
+            coords, branch.pos = positions(
+                ids, self.pad_id, rows, cols, blocks, branch.pos
+            )
+            branch.forward(ids, coords, features)
+            branch.forward(end, [list(range(branch.pos, branch.pos + len(end)))] * 3)
+            branch.pos += len(end)
+            branch.turns.append((0, len(ids) + len(end)))
+        text = branch.stream_question(question, limit=48, stop=stop)
+        self.last_comparison = {
+            "question": question,
+            "answer": text,
+            "scope": "text_anchor_previous_and_incoming_features",
+            "additional_vision_calls": branch.vision_calls - self.vision_calls,
+            **branch.last_answer,
+        }
+        return confirmed_change(text)
+
     def _update_candidate(self, chunk, command, stop):
         require_headroom(reserve=0)
         self.last_comparison = None
@@ -306,19 +344,15 @@ class Engine:
         if not self.streaming:
             self.reset()
         actual = chunk.frames if self.streaming else chunk.frames[-1:]
-        evicted = self.evict(chunk.start_ms)
         previous = self.last_frame
         carried = bool(self.turns)
         frames, labels = pair_frames(actual)
         rows, cols = resize_grid(*frames[0].pixels.size, self.max_pixels)
         block = "<|vision_start|>" + self.pad * (rows * cols) + "<|vision_end|>"
         ids = self.turn_ids(block, labels, chunk, command)
-        before = self.kv[0].offset
-        coords, self.pos = positions(
-            ids, self.pad_id, rows, cols, len(labels), self.pos
-        )
         # Only the vision tower is independent of absolute time. Every input
         # still advances the LM with fresh temporal labels and rotary positions.
+        encode_ns = time.monotonic_ns()
         reused = False
         if self.streaming and self.reuse_visual:
             key = tuple(
@@ -333,12 +367,12 @@ class Engine:
                 self.previous_visual = (key, feats)
         else:
             feats = self.encode_frames(frames, rows, cols)
-        token = self.forward(ids, coords, feats)
-        first = (time.monotonic_ns() - tic) / 1e6
-        generated = self.decode_turn(token, stop)
-        candidate_length = self.kv[0].offset
-        self.turns.append((chunk.end_ms, candidate_length - before))
-        comparison = None
+        # MLX is lazy: finish vision work before timing comparison so pending
+        # image encoding is not falsely attributed to the comparison decoder.
+        mx.eval(feats)
+        encode_ms = (time.monotonic_ns() - encode_ns) / 1e6
+        encoded = (ids, feats, rows, cols, len(labels))
+        comparison_ns = time.monotonic_ns()
         refreshed = False
         if (
             self.streaming
@@ -346,36 +380,27 @@ class Engine:
             and previous is not None
             and previous.pixels.tobytes() != actual[-1].pixels.tobytes()
         ):
-            # The comparison reads previous and incoming frames in the candidate
-            # stream. Its branch never writes generated comparison text to the page.
-            if not carried:
-                raise RuntimeError(
-                    "Previous visual context expired before model comparison"
-                )
             question = comparison_question(
                 previous.pts_ms, actual[-1].pts_ms, command.change_question
             )
-            comparison = self.stream_question(question, limit=48)
-            self.last_comparison = {
-                "question": question,
-                "answer": comparison,
-                "scope": "pre_refresh_candidate",
-            }
-            refreshed = confirmed_change(comparison)
+            refreshed = self.compare_encoded(encoded, question, stop)
+        comparison_ms = (time.monotonic_ns() - comparison_ns) / 1e6
+        commit_ns = time.monotonic_ns()
         if refreshed:
             restore_states(self.cache, self.system_state)
             self.turns.clear()
             self.page_index += 1
             self.pos = len(self.system_ids)
-            before = self.kv[0].offset
-            coords, self.pos = positions(
-                ids, self.pad_id, rows, cols, len(labels), self.pos
-            )
-            # Reuse this incoming chunk's embeddings. Decode a new committed-page
-            # observation; never inject the previous comparison or candidate reply.
-            token = self.forward(ids, coords, feats)
-            generated = self.decode_turn(token, stop)
-            self.turns.append((chunk.end_ms, self.kv[0].offset - before))
+        evicted = self.evict(chunk.start_ms)
+        before = self.kv[0].offset
+        coords, self.pos = positions(
+            ids, self.pad_id, rows, cols, len(labels), self.pos
+        )
+        token = self.forward(ids, coords, feats)
+        first = (time.monotonic_ns() - tic) / 1e6
+        generated = self.decode_turn(token, stop)
+        self.turns.append((chunk.end_ms, self.kv[0].offset - before))
+        self.previous_encoded = encoded
         mx.eval([layer.state for layer in self.cache])
         require_headroom(reserve=0)
         length = self.kv[0].offset
@@ -403,12 +428,19 @@ class Engine:
                 "encoded_size": [cols * 32, rows * 32],
                 "pair_seconds": labels,
                 "first_token_ms": round(first, 3),
+                "encode_ms": round(encode_ms, 3),
                 "generated_tokens": len(generated),
+                "generated_token_scope": "committed_observation",
                 "cache_hits": int(carried),
                 "page_refresh": refreshed,
-                "comparison_performed": comparison is not None,
+                "comparison_performed": self.last_comparison is not None,
+                "comparison_ms": round(comparison_ms, 3),
+                "comparison_tokens": len(self.last_comparison["token_ids"])
+                if self.last_comparison
+                else 0,
+                "commit_ms": round((time.monotonic_ns() - commit_ns) / 1e6, 3),
                 "comparison_confirmed_change": refreshed,
-                "cache_policy": "text_anchor_model_compare_commit_v2",
+                "cache_policy": "text_anchor_pair_compare_commit_v3",
                 "anchor_tokens": len(self.system_ids),
                 "page_index": self.page_index,
                 "evictions": evicted,

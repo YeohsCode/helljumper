@@ -2,11 +2,11 @@
 
 [English](README.md) · **简体中文**
 
-**未验收。** OSWorld 已发布运行均未成功；本次整合的缓存修正尚未完成真实模型复验。工程测试不代表模型能力。见[审计与迁移记录](docs/audit-2026-12-18.md)。
+**未验收。** OSWorld 已发布运行均未成功；EfficientStream INT4 缓存诊断已执行；官方 OSWorld 重跑仍缺来宾磁盘与运行环境。工程测试不代表模型能力。见[审计与迁移记录](docs/audit-2026-12-18.md)。
 
-Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra**。
+Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **EfficientStream‑0.8B + GPT‑6.1 Terra**。
 
-[本地观察模型](docs/minicpm-plan.md)下载量为 6.99 GB。默认每秒编码一帧，连续保留最近 8 秒的视觉上下文。报价单视频回放中，模型识别到了“加载中”变为“已加载”。
+[本地观察模型](docs/efficientstream-repair-2026-12-18.md)当前优先使用固定版本的原始 BF16 EfficientStream checkpoint，MiniCPM 保留为可选项。本次真实验证结果和 OSWorld 环境缺口见 [EfficientStream 修复记录](docs/efficientstream-repair-2026-12-18.md)。
 
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 
@@ -19,9 +19,9 @@ Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观�
 ```bash
 git clone https://github.com/YeohsCode/helljumper.git
 cd helljumper
-uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv run python -m helljumper.models.fetch efficientstream-mlx
 uv sync --locked --python 3.12 --extra macos --extra mlx
-uv run --extra mlx helljumper bench replay --fixture quote --backend minicpm-o-4_5-mlx-4bit --fps 1 --chunk-ms 1000 --fast
+uv run --extra mlx helljumper bench replay --fixture quote --backend efficientstream-mlx --fps 4 --chunk-ms 500 --fast
 ```
 
 ## 观察 Mac 窗口
@@ -29,10 +29,10 @@ uv run --extra mlx helljumper bench replay --fixture quote --backend minicpm-o-4
 给启动 Helljumper 的终端授予屏幕录制权限。首次运行先下载本地观察模型，再列出窗口，把示例中的 `123` 换成目标窗口 ID。以下命令仅在本机处理画面。
 
 ```bash
-uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv run python -m helljumper.models.fetch efficientstream-mlx
 uv run --extra macos helljumper doctor
 uv run --extra macos helljumper windows
-uv run --extra macos --extra mlx helljumper watch --window 123 --backend minicpm-o-4_5-mlx-4bit --seconds 10
+uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --seconds 10
 ```
 
 ## 让助手提出操作建议
@@ -49,7 +49,7 @@ uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "�
 
 | 模式 | 连续观察 | 决策输入 |
 |---|---|---|
-| `hybrid`（默认） | 本地 MiniCPM-o 4.5 MLX 4bit | 最新截图、近期观察和操作回执 |
+| `hybrid`（默认） | 本地 EfficientStream‑0.8B | 最新截图、近期观察和操作回执 |
 | `planner` | 关闭 | 最新截图和操作回执 |
 | `direct`（OSWorld） | 本地后端 | 本地模型直接提出动作 |
 

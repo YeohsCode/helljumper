@@ -10,7 +10,9 @@ from helljumper.models.weights import BACKENDS, MINICPM, verify
 from .scheduler import ChunkScheduler
 
 PROBE_QUESTION = (
-    "请直接读出页面正文里最显眼的标题、输入框或下拉菜单中的文字，保留英文原文。"
+    "Quote the current input-field values and any open menu or modal text. "
+    "Preserve visible text exactly. Use page headings only if no such controls are visible. "
+    "Do not infer values from the task goal, button names or previous frames."
 )
 
 
@@ -96,7 +98,7 @@ class Backend:
             raise
         self.task = asyncio.create_task(self._run())
 
-    def _event(self, chunk, cmd, kind, metrics, raw=None):
+    def _event(self, chunk, cmd, kind, metrics, raw=None, comparison=None):
         last = chunk.frames[-1]
         self.outbox.put_nowait(
             VisualEvent(
@@ -111,6 +113,7 @@ class Backend:
                 chunk.end_ms,
                 metrics,
                 raw,
+                comparison=comparison,
             )
         )
 
@@ -196,7 +199,7 @@ class Backend:
             complete=chunk.complete,
             reset=chunk.reset,
         )
-        return kind, raw, metrics, start
+        return kind, raw, metrics, start, getattr(self.engine, "last_comparison", None)
 
     async def _run(self):
         while True:
@@ -207,7 +210,7 @@ class Backend:
                 chunk, cmd, stop, submit = item
                 if stop.is_set() or self.fault:
                     continue
-                kind, raw, metrics, start = await self.loop.run_in_executor(
+                kind, raw, metrics, start, comparison = await self.loop.run_in_executor(
                     self.worker, self._update, chunk, cmd, stop
                 )
                 if not stop.is_set():
@@ -216,9 +219,14 @@ class Backend:
                         sealed_ns=submit,
                         event_ns=time.monotonic_ns(),
                     )
-                    self._event(chunk, cmd, kind, metrics, raw)
+                    self._event(chunk, cmd, kind, metrics, raw, comparison)
+            except InterruptedError as error:
+                if not stop.is_set():
+                    self.fault = error
+                    self.outbox.put_nowait(None)
             except Exception as error:  # noqa: BLE001 - propagate worker errors on drain
                 self.fault = error
+                self.outbox.put_nowait(None)
             finally:
                 self.inbox.task_done()
 
@@ -226,9 +234,13 @@ class Backend:
         while (event := await self.outbox.get()) is not None:
             if event.generation == self.command.generation and not self.stop.is_set():
                 yield event
+        if self.fault:
+            raise self.fault
 
     async def probe(self, minimum_frame):
         """Read the latest committed stream state on the same worker as update()."""
+        if self.fault:
+            raise self.fault
         if self.name not in ("efficientstream-mlx", MINICPM) or self.closed:
             return None
         stop = self.stop
@@ -244,7 +256,7 @@ class Backend:
             frame = self.engine.last_frame
             if frame is None or frame.frame < minimum_frame:
                 return None
-            text = self.engine.stream_question(PROBE_QUESTION, limit=28)
+            text = self.engine.stream_question(PROBE_QUESTION, limit=28, stop=stop)
             return frame.frame, frame.pts_ms, text
 
         answer = await self.loop.run_in_executor(self.worker, branch)

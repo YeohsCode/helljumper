@@ -1,0 +1,225 @@
+{
+  "scope": "actual environment preflight; no inference or task evaluation",
+  "release": {
+    "release": "osworld-v2.1",
+    "repo": "xlang-ai/OSWorld-V2",
+    "tree": "3d778a3c9a34a079316f70df023b166700445792",
+    "tasks": "0a1aadad95aa79b00b3783e717d865089ab06e26",
+    "assets": "384b3834faba5700a7b589e6cc181490c9808949",
+    "groups": {
+      "test_v2": "193d0363313a144c68f0a0b141a2bceb32375128",
+      "streaming_interaction": "a5bb737cd7f5cc149034be1b0d3350f99bdf2b55",
+      "test_v2_offline_no_internet": "01d6e7f01b102203d7e5fbb2c7bad5b7e0bf7009"
+    },
+    "streaming_offline": [
+      "047",
+      "048",
+      "052",
+      "068",
+      "101"
+    ],
+    "ledger_sha256": "978686683bdf9f946703c1d316cbbd29c0e3ea97396e48d940ee92c597806ecf"
+  },
+  "task": "052",
+  "score": null,
+  "accepted": false,
+  "provenance": {
+    "git_commit": "84e34d99a16f2da396524209096943e6c234c412",
+    "source_sha256": {
+      "benchmarks/osworld/agent.py": "00f739daadb689fdb07756edf2034c3bad09e421cb14e674cc7beaa9ae31b822",
+      "benchmarks/osworld/compare.py": "da241add34efed4165d4dfa7694d84f39b6b49318e26cbff0490e00992fcb039",
+      "benchmarks/osworld/decision_pair.py": "ab184bfc13f419c0ec0ccf6a32155b0bdab2e1bfdb769e5e3f15dbbf3d2407bd",
+      "benchmarks/osworld/display.py": "535cb7c697d5ca6c416739e6a1203ecd778761b9dbf6b41e06aaa8a2954351d9",
+      "benchmarks/osworld/docker_boot.py": "40b9caf57085f5785a4ba433b45a535648beeeb57244b60a5ea31981f780b6a6",
+      "benchmarks/osworld/docker_image.py": "b2e2d5c9642b9e3fcc635d073696bcd91458132c0e55ecb49f83bdae4d60aecc",
+      "benchmarks/osworld/host.py": "7f00777921c149abbf5f12e24a01b98b339773ba7dcec7c069cf241c116f7a1e",
+      "benchmarks/osworld/local_runtime.py": "75f6945885dc71e0aa0d888ecd5dbcc8b5dcd3dc913a6e03368c79383c8a118a",
+      "benchmarks/osworld/local_site.py": "258efe0bb3116d3eec21f0686a1ed4376c19a24636c9b051605e4015b84f9101",
+      "benchmarks/osworld/macos.py": "ebb8dd82d084e26bc04bfb9800973d5f36e6ac06ed089a5c3dacf0c643e1b332",
+      "benchmarks/osworld/preflight.py": "5de75e1e4c729107404a746d9c116d66c1ed07bea567278f28c1af7b14867f1e",
+      "benchmarks/osworld/prepare.py": "ca6d7ec5c0cdb128d66257ae563f8bea1188ab501588b60517c6667ccd75ff70",
+      "benchmarks/osworld/probe_review.py": "d73a97bfc9420f0098bcb23491f7bc15090b8b51c13b7833dfa443cec9fd835c",
+      "benchmarks/osworld/window.py": "f91b99ea6ae587438a533fdcba8871faac2693109975a1ffb8b2498c90574c91",
+      "pyproject.toml": "4aba67984bc73c0f889f69af4ed49ba007cb4ff3409731e812d7d74dcbacbebe",
+      "src/helljumper/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/cli.py": "abfb1bfbd497a6c73d100bd81e0c4dbe3006491d4ee41aeac75613606074e0f1",
+      "src/helljumper/contracts.py": "b3007105b0d42808ed8739086ce0f30ab90906724b30d3ef48608dba029d1212",
+      "src/helljumper/diagnostics.py": "c8583399c461f0e2936e9ce0a329edb1a0a775975bd6db0bc049bca8536674df",
+      "src/helljumper/executor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/executor/guard.py": "c746c136fef85399539f5344d7bbda716f55b66fdda5bc27802043165e08b9ff",
+      "src/helljumper/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/harness/assist.py": "085424cf3d97cdbdea2be611d4da55a17469a0a727f8eb991d1dc35d65d6054a",
+      "src/helljumper/harness/codex_stdio.py": "45192168582ee4dc3ce782e903cd441cf324382fe0f8cc63f702c1bd5fce7949",
+      "src/helljumper/harness/control.py": "37822674591282c0866b080ab3ec508ef3df7771777b1ae6cdf5c9745ea07ac6",
+      "src/helljumper/harness/decision.py": "fd92899688e113a0ef3c99b529904b9829560e5e4b934e4c8799fce99c3f3c22",
+      "src/helljumper/harness/grounding.py": "3095188dc2184228af36136a41a3e9e1748ab4c04a4b730d17668bb53c2a9ae9",
+      "src/helljumper/harness/quote.py": "4579c7141b5d9cfbfb6c79639fc4de19fe3f12c67040c0bfff26e3f167e01167",
+      "src/helljumper/harness/vision.py": "d53dafedf7f7bf3eb457e5f4fa74c11444682c096e5726ce470ddda651ddf904",
+      "src/helljumper/harness/voice.py": "2f655c415bc7d10ab1f7a3f95bbc61b33ecb7802eec5d96716e1bcc69a88165f",
+      "src/helljumper/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/models/efficientstream_mlx.py": "071b6f3b11b6d54eec7df68106796194bd1d5140588fb68b7ea62f6bd5c55194",
+      "src/helljumper/models/fetch.py": "1007eb1a6ccf791db57df0b3ccc6fae17ba6322b7421b3d506d5d20d60edd6b4",
+      "src/helljumper/models/minicpm_mlx.py": "7054ce1079ad476d3816cd7ef11064e57d1a23b39ef658262cfa38321f2eb950",
+      "src/helljumper/models/page_policy.py": "3b179131410cf0402613f5317381a4d219555cd6c6716a52f97db4b1386ea274",
+      "src/helljumper/models/scene.py": "db0c30d961a2cef29350db9e8341b9603c7bae4e4f6ae251f3188b778621e6b1",
+      "src/helljumper/models/temporal.py": "b0af90840ccd0cfc1e4577b7638fe5308c9cd53106ddae52f1838402a34fb7cd",
+      "src/helljumper/models/weights.py": "2b60ace8d7bf0cc2e64a1209f10e32c7f61d876df758d089d27246036f50e1cf",
+      "src/helljumper/platforms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/capture.py": "d5c2b5d5fcd6a5f4e779795167c01771e21af80b5425c8951d2c71ca2eb35613",
+      "src/helljumper/platforms/macos/desktop.py": "5d97fd741d4b24e279f114f180ff411aa8c68872a4277335ec52fd01a031067d",
+      "src/helljumper/platforms/macos/memory.py": "ad7a973f9aef36876797f7a59595e9427ab0e3e0d2145a6e7906b7ef6d9b52fc",
+      "src/helljumper/platforms/macos/recognition.py": "64535bfdd5a3cbd97bd2a85f7f8544736dda876718f2da1b3f3cb6a21da18dd5",
+      "src/helljumper/provenance.py": "186c7e11a661a5608500ad1e3673278b0deda7e42549fd0cfea704dc8e8e4997",
+      "src/helljumper/streaming/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/streaming/backend.py": "2a5fdc533405686d943e61a9689f9dfa257a60160177ee961b904084abf3fd3c",
+      "src/helljumper/streaming/scheduler.py": "4ba461eefe1b03646d1e2a2e0ce997e7d400b1d6655a9d333912d15be909d6bb",
+      "src/helljumper/streaming/sources.py": "3a880fd3b28cf620dd35d896d782228aa025d28196eaceef62356b5ee4e65654",
+      "uv.lock": "6a0d1b7c437c91f64351c3498bd7ca7ed563393e5e6212f4a96b3474e9734df5"
+    },
+    "packages": {
+      "av": "16.1.0",
+      "pillow": "13.0.0",
+      "mlx": "0.32.5",
+      "mlx-vlm": "0.8.5",
+      "numpy": "2.5.5"
+    },
+    "checkpoint": {
+      "repo": "ahmedheakl/EfficientStream-0.8B",
+      "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+      "license": "mit",
+      "files": {
+        "chat_template.jinja": [
+          5292,
+          "124386803f142761528f710e77ae483f5f8c4fc4"
+        ],
+        "chat_template.json": [
+          5502,
+          "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+        ],
+        "config.json": [
+          2711,
+          "06f5209713b8a2957ae8d941ad72c0452d1936d2"
+        ],
+        "generation_config.json": [
+          163,
+          "789a96b6215367bf18147230ea1a12c00cbe5e81"
+        ],
+        "model.safetensors": [
+          1706030528,
+          "bbadf74723512d665787ff301bb4e62017095293182b7ebcd47665c94f8ee202"
+        ],
+        "processor_config.json": [
+          1220,
+          "43c4343ec493f200e452f87a7c6649ecdfcce1ac"
+        ],
+        "tokenizer.json": [
+          19990261,
+          "fd07a7df7b4ae190e8792e6a0affcd9610a77d594f871f506267e392c82a32d5"
+        ],
+        "tokenizer_config.json": [
+          1164,
+          "875b7b0a3aabbd4e5e2888802dfbd5624a4a2060"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "task": {
+      "status": "verified",
+      "detail": {
+        "052": "88c139f58cbfa48c0d0a927e6e4f6c2cf474b97183fa38934e23bd3de8e0dda4"
+      }
+    },
+    "assets": {
+      "status": "verified",
+      "detail": "verified for selected task"
+    },
+    "evaluator_source": {
+      "status": "verified",
+      "detail": {
+        "revision": "3d778a3c9a34a079316f70df023b166700445792",
+        "files": {
+          "desktop_env/evaluators/__init__.py": "6ba62edf024dfda0ea273ef24c2f9e8359d3f6f94fb42fb56727c125b531bb2e",
+          "desktop_env/evaluators/backends/__init__.py": "946c99d39c739d42f98319edb1412dd09e1fddf8b3941e585bf2963657b12399",
+          "desktop_env/evaluators/backends/anthropic_backend.py": "f8c6f7264b6d2c40a1cb5d07d55e32aa36739e3d66b8c4145644e857944ab1ea",
+          "desktop_env/evaluators/backends/base.py": "70c9cfd62d9feec371792ddb7c2121619f20ad4de6b1bac477f9d2c2b74808c8",
+          "desktop_env/evaluators/backends/bedrock_backend.py": "d151bd9fee773be07bb21a6ca30faf885d4c9405396ee7945d617823abdfbd27",
+          "desktop_env/evaluators/backends/gemini_backend.py": "39c4e4c9ba895a895f6605c241de5c3e958fa850030869f6eef8df13eca64f36",
+          "desktop_env/evaluators/backends/openai_backend.py": "201dfb1482823097aaf4c6866a79bb6318bbfffc37344a329375e06ed3e568db",
+          "desktop_env/evaluators/errors.py": "d1a1e9c51e914963bba1581eefec4b8f4db93d196a25dea60d53c93c9f8cea1d",
+          "desktop_env/evaluators/getters/__init__.py": "525f685760e2170814599b0788aa667c1048b0f30f4ca794b7f2d1b0457bee7f",
+          "desktop_env/evaluators/getters/calc.py": "705cd46ac4b2cb942ee641fbf3c621491746a7dadd1cc46a5266d2a5590819f6",
+          "desktop_env/evaluators/getters/chrome.py": "2c7a89553c2873453eafb40c530c86bd9c42a9ca06f707f9ad94f8ed661f211a",
+          "desktop_env/evaluators/getters/file.py": "4d827d235170ee05a629a483aa972fbc341e994258977816706e36f6c37843ce",
+          "desktop_env/evaluators/getters/general.py": "a1a81508be91c38d736d3d6bdf81b8c8569e2cb3afd85a32bbeca3cf8a0c953f",
+          "desktop_env/evaluators/getters/gimp.py": "cbcde5e3cc040d9682180a5dfcb0193116f1743afae60a502ab1a05f54e1f340",
+          "desktop_env/evaluators/getters/impress.py": "46a5421cb48e9214cded91248b555bb15eca49431db8a9ae2554e9e0bed27d55",
+          "desktop_env/evaluators/getters/info.py": "ad92d49a23d10b7b80ff5d75c2f6958cc70519b5706de2aecfba5aa5f3a8a667",
+          "desktop_env/evaluators/getters/misc.py": "a0e59d2639f7666d389d7dabde8a6ba6d084b1cf0ace209739f18ccb709afa22",
+          "desktop_env/evaluators/getters/replay.py": "3e27fd2ff92b7c4ad91d4e63a6b80644b2602000a9779e96b64dd2a230e9916a",
+          "desktop_env/evaluators/getters/state.py": "e63c30ef5ebb5f0a94b8200624cc32ce9a01ebab8033258633899109c1b8e4d7",
+          "desktop_env/evaluators/getters/vlc.py": "12afad8fbc0828badc09a7212fa6433dbb23c768655afab077e5c71ba2e04cc4",
+          "desktop_env/evaluators/getters/vscode.py": "d3e344c3bf23fefbbe13d991745cac9c54f73733555a8aae2736a992d549c857",
+          "desktop_env/evaluators/metrics/__init__.py": "2fb3954fb8092b83ed8b507ed8989053f5cd2b910b1d7373a462c2adc5047000",
+          "desktop_env/evaluators/metrics/basic_os.py": "a4b679601f94bcd2a8cb6ac3b21f9351eb2aac788b420e0e3aa210a462f0f6bf",
+          "desktop_env/evaluators/metrics/blender.py": "e0af1b789403c04fd40b6e3a6c134fc7394d311dc6e4aba65e630edf7ce76a70",
+          "desktop_env/evaluators/metrics/chrome.py": "3fc264fa7979d6ff4f458b06f2203ed8414a4402c7fae8fb0d71548c99f4879b",
+          "desktop_env/evaluators/metrics/directory_structure.py": "8f0f5963c6d44b15ba2941439d404e226ec38d801022162d6d8975f8c937ec98",
+          "desktop_env/evaluators/metrics/docs.py": "fceb54cd81b0ace54e15993189959c6c99a7005393c7811f654f00b58728b7bb",
+          "desktop_env/evaluators/metrics/general.py": "6c4f6cdca780913ee802c2b98041469cf9ddd03e11a4c3c96a52465f38356fcc",
+          "desktop_env/evaluators/metrics/gimp.py": "015664cd5519cfca752b1e850d106feb09cfdd3df8bafb3a8e762c984dd42296",
+          "desktop_env/evaluators/metrics/ics.py": "39946283dd6b1c12f03df96b6e7fa68ded154c51524872b703a380facc8d8a25",
+          "desktop_env/evaluators/metrics/lab.py": "f8c09cabf3bfec52599f2e316d93224b4b2764806b864543b0f81b98508840a9",
+          "desktop_env/evaluators/metrics/libreoffice.py": "d26f31efaa8c8e76094ed0002fc3cf35faf4c88c55c03a277fe757f9c3be5e96",
+          "desktop_env/evaluators/metrics/llm_metrics.py": "1a8534a4c3e9a0f4255cf49ee1533e69d139a72883c9d5f127908809a0626fea",
+          "desktop_env/evaluators/metrics/obsidian.py": "9b26abe8e2af6dd33a15df583eb18489e04b6fde832d9546cd2e939f0ba6fe83",
+          "desktop_env/evaluators/metrics/others.py": "060d8f3a3617c0cc0db486735464a8517ad05016936325ef39b4f982389ce0cb",
+          "desktop_env/evaluators/metrics/pdf.py": "920f0c6e5d62ca48af98c07d34c62b4c79b94780052123e6d3a87c9decf51910",
+          "desktop_env/evaluators/metrics/slack.py": "1c075454ec164917c55a29e384c38f1cf924532758971fec329fbddfe4173441",
+          "desktop_env/evaluators/metrics/slides.py": "c2e7c195e4a4da24db4087ba8ccd7989a777e7dbc10ca6d0acbcbb65f2dc867f",
+          "desktop_env/evaluators/metrics/survey.py": "ee19b3c1c113e08d3960bf2abe1750ffebbf2bba46f4332dd73fe3c47fe20e87",
+          "desktop_env/evaluators/metrics/table.py": "d8525085d112aa55ff1f420907c97b847f99bfd4c2a2291086f1c6469fe6406a",
+          "desktop_env/evaluators/metrics/thunderbird.py": "ba2a0da1d45ae9388399a2e9ed3869b4bbd312e3a2e5808bb30ba1a8a84bf496",
+          "desktop_env/evaluators/metrics/utils.py": "b6466dc6c2e4d433de5906b47e0070885bd50fb401d2002a7a3fe55b7315c001",
+          "desktop_env/evaluators/metrics/vlc.py": "a110963e7e33cd7a76ea0a087e6f2bb7c4ca1bdf0b1b0b166f10a87c6ec72a08",
+          "desktop_env/evaluators/metrics/vscode.py": "3774cceb784e92925b6e1c9aef5ca3a9dc8cdf0666c8c9cb1104d2d5d097a3b0",
+          "desktop_env/evaluators/model_client.py": "b821e525f174deaf0c473002cc1ee6337510b379e47469c91345a9004ccfd63b"
+        }
+      }
+    },
+    "checkpoint": {
+      "status": "verified",
+      "detail": "/Users/Work/Lab/Helljumper/weights/EfficientStream-0.8B"
+    },
+    "memory_measurement": {
+      "status": "verified",
+      "detail": {
+        "unused": 85901312,
+        "file_backed": 3737976832,
+        "inactive_file_floor": 0,
+        "pressure": 1,
+        "available": 11596411699
+      }
+    },
+    "guest_disk": {
+      "status": "unavailable",
+      "error": "Missing official guest disk: /Users/Work/Lab/Helljumper/artifacts/osworld-upstream/docker_vm_data/osworld-v2-ubuntu-x86.qcow2"
+    },
+    "docker_daemon": {
+      "status": "unavailable",
+      "error": "Command '['docker', 'info', '--format', '{{.OSType}} {{.Architecture}}']' returned non-zero exit status 1."
+    }
+  },
+  "blockers": [
+    "guest_disk",
+    "docker_daemon"
+  ],
+  "disk_space": {
+    "free_bytes": 17402990592,
+    "official_archive_bytes": 14891811084,
+    "archive_downloaded": false,
+    "note": "Extraction, runtime container and guest write layer require additional space; archive size alone is insufficient."
+  },
+  "status": "unavailable"
+}

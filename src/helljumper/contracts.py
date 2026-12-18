@@ -59,9 +59,13 @@ class VisualEvent:
     raw: str | None = field(default=None, repr=False)
     target: str | None = None
     bbox_norm: tuple[float, float, float, float] | None = None
+    comparison: dict | None = field(default=None, repr=False)
 
-    def record(self):
-        return {k: v for k, v in vars(self).items() if k != "raw" and v is not None}
+    def record(self, include_text=False):
+        hidden = set() if include_text else {"raw", "comparison"}
+        return {
+            k: v for k, v in vars(self).items() if k not in hidden and v is not None
+        }
 
 
 class StreamingBackend(Protocol):

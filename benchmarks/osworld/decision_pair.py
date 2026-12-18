@@ -17,6 +17,11 @@ def observer_stats(events, calls, episode):
     reports = Counter(
         obs["source"] for call in calls for obs in call.get("observation_sources", [])
     )
+    scopes = Counter(
+        obs.get("scope", "current")
+        for call in calls
+        for obs in call.get("observation_sources", [])
+    )
     sizes = Counter(
         "x".join(map(str, row["metrics"]["encoded_size"]))
         for row in updates
@@ -34,6 +39,7 @@ def observer_stats(events, calls, episode):
             3,
         ),
         "reports_sent": reports,
+        "reports_sent_by_scope": scopes,
         "calls_with_spontaneous_reports": sum(
             any(
                 obs["source"] == "spontaneous"
@@ -76,6 +82,8 @@ def summarize(folder, task, mode):
     token_fields = ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"]
     usage = [c["usage"] for c in calls if c.get("usage")]
     details = {
+        "provenance": config.get("provenance"),
+        "observer_bits": config.get("observer_bits"),
         "episode": episode,
         "latency_ms": latencies,
         "median_latency_ms": median(latencies) if latencies else None,
@@ -145,7 +153,11 @@ def summarize(folder, task, mode):
         }
     return (
         scored,
-        {k: v for k, v in config.items() if k not in ("mode", "event", "observer")},
+        {
+            k: v
+            for k, v in config.items()
+            if k not in ("mode", "event", "observer", "observer_bits", "provenance")
+        },
         details,
     )
 

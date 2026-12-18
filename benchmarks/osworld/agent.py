@@ -12,7 +12,8 @@ from PIL import Image
 from helljumper.contracts import Frame, SessionConfig, UserCommand, VideoChunk
 from helljumper.harness.control import Control, Snapshot
 from helljumper.harness.decision import Config, Planner
-from helljumper.models.weights import BACKENDS, MINICPM
+from helljumper.models.weights import BACKENDS, MANIFEST, MINICPM
+from helljumper.provenance import execution_manifest
 from helljumper.streaming.backend import Backend
 
 PAIR_WAIT_S = 0.5
@@ -79,7 +80,16 @@ class Review:
         (self.folder / f"{stem}.json").write_text(json.dumps(row, ensure_ascii=False))
 
 
-async def episode(reader, writer, backend, begin, log, planner=None, review=None):
+async def episode(
+    reader,
+    writer,
+    backend,
+    begin,
+    log,
+    planner=None,
+    review=None,
+    record_model_text=False,
+):
     generation = begin["generation"]
 
     def record(row):
@@ -115,10 +125,12 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
         async for event in backend.events():
             if control:
                 control.observe(event)
-                record(event.record())
+                record(event.record(include_text=record_model_text))
                 continue
             if event.event == "gap":
-                log.write(json.dumps(event.record()) + "\n")
+                log.write(
+                    json.dumps(event.record(include_text=record_model_text)) + "\n"
+                )
                 continue
             proposal = (event.raw or "").removeprefix("</Response>").strip()
             if not proposal or event.event in ("Silence", "Standby"):
@@ -130,7 +142,7 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
             }
             writer.write(json.dumps(reply).encode() + b"\n")
             await writer.drain()
-            log.write(json.dumps(event.record()) + "\n")
+            log.write(json.dumps(event.record(include_text=record_model_text)) + "\n")
         raise RuntimeError("Unexpected end of model stream")
 
     async def consume():
@@ -179,6 +191,16 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
             if message["kind"] != "frame" or not 0 < size <= 16 * 1024**2:
                 raise ValueError("Invalid frame header")
             payload = await reader.readexactly(size)
+            if "capture_completed_ns" in message:
+                record(
+                    {
+                        "event": "capture",
+                        "frame": message["frame"],
+                        "pts_ms": message["ms"],
+                        "capture_started_ns": message["capture_started_ns"],
+                        "capture_completed_ns": message["capture_completed_ns"],
+                    }
+                )
             with Image.open(io.BytesIO(payload)) as img:
                 if img.size != (1920, 1080):
                     raise ValueError("Unexpected desktop resolution")
@@ -241,7 +263,16 @@ async def receive(reader):
     return json.loads(line)
 
 
-async def run(host, log_path, model, max_pixels, config, review_dir=None):
+async def run(
+    host,
+    log_path,
+    model,
+    max_pixels,
+    config,
+    review_dir=None,
+    record_model_text=False,
+    bits=None,
+):
     if not host:
         raise ValueError("Pass the OSWorld host command after --")
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -254,7 +285,9 @@ async def run(host, log_path, model, max_pixels, config, review_dir=None):
         *host, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE
     )
     backend = (
-        Backend(model, max_pixels=max_pixels, bridge_ms=1500 if planner else 0)
+        Backend(
+            model, bits=bits, max_pixels=max_pixels, bridge_ms=1500 if planner else 0
+        )
         if config.mode != "planner"
         else None
     )
@@ -266,32 +299,42 @@ async def run(host, log_path, model, max_pixels, config, review_dir=None):
             if backend:
                 await backend.start(SessionConfig(log_path.stem, capacity=2))
                 started = True
+            provenance = execution_manifest(
+                Path(__file__).resolve().parents[2],
+                MANIFEST[model] if backend else None,
+            )
             label = f"Helljumper-{model}-{max_pixels}" if backend else "Helljumper"
+            if backend:
+                label += f"-bits{backend.bits}"
             if planner:
                 label += f"-{config.mode}-{config.provider}-{config.model}"
-                log.write(
-                    json.dumps(
-                        {
-                            "event": "configuration",
-                            "mode": config.mode,
-                            "observer": model if backend else None,
-                            "provider": config.provider,
-                            "model": config.model,
-                            "codex_transport": config.codex_transport
-                            if config.provider == "codex"
-                            else None,
-                            "max_calls": config.max_calls,
-                            "timeout_s": config.timeout_s,
-                            "interval_s": config.interval_s,
-                            "wait_heartbeat_s": config.wait_heartbeat_s,
-                        }
-                    )
-                    + "\n"
+            log.write(
+                json.dumps(
+                    {
+                        "event": "configuration",
+                        "provenance": provenance,
+                        "record_model_text": record_model_text,
+                        "mode": config.mode,
+                        "observer": model if backend else None,
+                        "observer_bits": backend.bits if backend else None,
+                        "provider": config.provider if planner else "local-mlx",
+                        "model": config.model if planner else model,
+                        "codex_transport": config.codex_transport
+                        if config.provider == "codex"
+                        else None,
+                        "max_calls": config.max_calls if planner else None,
+                        "timeout_s": config.timeout_s,
+                        "interval_s": config.interval_s,
+                        "wait_heartbeat_s": config.wait_heartbeat_s,
+                    }
                 )
+                + "\n"
+            )
             proc.stdin.write(
                 json.dumps(
                     {
                         "system": label,
+                        "provenance": provenance,
                         "interface": "direct",
                         "decision_calls": config.max_calls if planner else None,
                     }
@@ -311,7 +354,14 @@ async def run(host, log_path, model, max_pixels, config, review_dir=None):
                     else None
                 )
                 await episode(
-                    proc.stdout, proc.stdin, backend, msg, log, planner, review
+                    proc.stdout,
+                    proc.stdin,
+                    backend,
+                    msg,
+                    log,
+                    planner,
+                    review,
+                    record_model_text,
                 )
                 proc.stdin.write(b'{"stopped":true}\n')
                 await proc.stdin.drain()
@@ -338,6 +388,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument(
+        "--record-model-text",
+        action="store_true",
+        help="Keep real model outputs and comparison token IDs in this local log",
+    )
+    parser.add_argument(
         "--review-dir",
         type=Path,
         help="Opt in to local copies of decision screenshots, observer text and evidence",
@@ -361,6 +416,12 @@ if __name__ == "__main__":
     parser.add_argument("--decision-model")
     parser.add_argument("--decision-provider", choices=["codex", "openai"])
     parser.add_argument("--max-calls", type=int)
+    parser.add_argument(
+        "--bits",
+        type=int,
+        choices=(4, 8, 16),
+        help="Explicit observer language linear precision",
+    )
     parser.add_argument("host", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     config = Config.read(
@@ -379,5 +440,7 @@ if __name__ == "__main__":
             args.max_pixels or (230400 if config.observer == MINICPM else 921600),
             config,
             args.review_dir,
+            args.record_model_text,
+            args.bits,
         )
     )

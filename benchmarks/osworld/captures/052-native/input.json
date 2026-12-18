@@ -1,0 +1,18 @@
+{
+  "scope": "actual browser screenshot replay of pinned OSWorld task site; not official Ubuntu execution",
+  "task": "052",
+  "task_sha256": "88c139f58cbfa48c0d0a927e6e4f6c2cf474b97183fa38934e23bd3de8e0dda4",
+  "site_commit": "9b664c60c040d4d5f709367a616bf21b2f0765ff",
+  "driver": "Codex built-in browser visible UI; not Helljumper executor",
+  "official_setup_executed": false,
+  "frames": [
+    {
+      "path": "00-home.png",
+      "sha256": "9e0f5977326d0db419385539e87c738ae1508f4e6050131aaf2f0b51e0a1f43f"
+    },
+    {
+      "path": "01-paris-dropdown.png",
+      "sha256": "ec60416c4986d89a3a5ab428f26459dc01ccdd8d57d0aeef9248fc69bcfcee75"
+    }
+  ]
+}
