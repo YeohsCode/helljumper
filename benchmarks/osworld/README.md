@@ -1,10 +1,10 @@
 # OSWorld 2.1 · macOS 上的 Docker 评测
 
-当前默认 [hybrid 模式](../../docs/decision.md) 用本地 0.8B 观察、GPT‑6.1 Terra 决策，将来宾画面发送到所选服务。下文复现原始本地对照时显式指定 `--mode direct`。用 `--mode planner` 可单独运行决策模型。
+当前默认 [hybrid 模式](../../docs/decision.md) 用本地 MiniCPM-o 4.5 MLX 4bit 每秒观察一帧、GPT‑6.1 Terra 决策，将来宾画面发送到所选服务。下文复现原始本地对照时显式指定 `--mode direct`。用 `--mode planner` 可单独运行决策模型。
 
 OSWorld 2.1 [完整题单](all.json)有 108 题，其中 82 题列入[无需外网分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/test_v2_offline_no_internet.json)。Helljumper 首轮从 108 题中选取[流式交互分组](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/streaming_interaction.json)。[官方定义](https://osworld-v2.xlang.ai/)强调观察和执行之间仍在变化的画面。[Skydive 发布说明](https://openai.com/index/meet-skydive/)公布了 OSWorld 2.1 的耗时与完成情况，没有列出逐题清单或运行环境。六题单独报告，完整评测按 108 题统计。当前 host.py 支持运行六题或用 `--task` 指定其中一题，prepare.py 支持两种题单。
 
-[052 混合模式实跑](052-hybrid.json)记录了 6 次 GPT‑6.1 Terra 调用和 2 次实际点击，得分 0。[决策与拦截明细](../../docs/decision.md#osworld-052-实跑)列出本轮的限制和流式观察结果。
+[052 旧版 EfficientStream 混合模式实跑](052-hybrid.json)记录了 6 次 GPT‑6.1 Terra 调用和 2 次实际点击，得分 0。[决策与拦截明细](../../docs/decision.md#osworld-052-实跑)列出本轮的限制和流式观察结果。
 
 ## 当前方案
 
@@ -59,7 +59,7 @@ export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
 
 ## 复现同预算决策对照
 
-两轮从相同的初始系统盘启动，分别用 `--mode planner` 和 `--mode hybrid`。两轮均设置 `--max-calls 6`，使用同一份配置文件。复现首次配对时设 `wait_heartbeat_s = 0`。指定相同的任务、环境名、网站、采集方式和主机预算，每轮独立启动来宾并完成评分。
+复现下文的旧版混合组时，加 `--model efficientstream-mlx`。两轮从相同的初始系统盘启动，分别用 `--mode planner` 和 `--mode hybrid`。两轮均设置 `--max-calls 6`，使用同一份配置文件。复现首次配对时设 `wait_heartbeat_s = 0`。指定相同的任务、环境名、网站、采集方式和主机预算，每轮独立启动来宾并完成评分。
 
 将两组的 agent 日志分别保存为 `runs/pair/planner/agent.jsonl`、`runs/pair/hybrid/agent.jsonl`。各自传给 host 的 `--out` 指向同目录下的 `score`。以下命令汇总结果，排除原始图片、任务文字、输入内容和坐标。
 
@@ -142,6 +142,6 @@ PYTHONPATH=.:src .local/all/bin/python -m benchmarks.osworld.agent \
 
 1. **逐题确认等价条件。** 按[官方任务接口](https://github.com/xlang-ai/OSWorld-V2/blob/osworld-v2.1/evaluation_examples/task_class/README_v2.1.md)核对原始指令、应用、素材、初始化、评分对象和超时条件。先选能在 Mac 上还原初态且能核验相同产物的一题。依赖 Linux 专用应用、窗口管理器或系统服务且无等价接口时，逐题记录阻塞原因。
 2. **重建初态。** 使用专用 macOS 标准用户和每题独立的工作目录。浏览器任务使用空白用户配置和固定版本站点，文件任务从校验过的素材副本启动。每次运行前核对输入文件和应用状态，运行后清理该次副本。
-3. **保持连续观察。** 用 ScreenCaptureKit 捕获指定应用窗口，记录窗口身份、缩放、原始时间戳和丢帧。对照组共用屏幕大小、采样节奏、指令、动作权限和预算。EfficientStream 保留跨片缓存，Qwen 每片只读最后一帧。切换任务清空状态。视觉组只向模型提供画面和指令。
+3. **保持连续观察。** 用 ScreenCaptureKit 捕获指定应用窗口，记录窗口身份、缩放、原始时间戳和丢帧。对照组共用屏幕大小、采样节奏、指令、动作权限和预算。MiniCPM 和 EfficientStream 保留跨片缓存，Qwen 每片只读最后一帧。切换任务清空状态。视觉组只向模型提供画面和指令。
 4. **执行与评分隔离。** 原生输入层把预测坐标转换为窗口内点，操作前确认窗口和焦点。评分进程读取任务产物或服务端状态，复用可移植的原评分函数。需要替换 Linux 状态读取时，先用已知成功和失败产物核对评分一致性。模型输出 DONE 只触发评分。
 5. **报告结果。** 记录原始得分、完成率、任务总耗时和误操作。能独立标记变化时刻与正确动作的题再统计变化到动作的 P50/P95。超时计失败，缺少移植或环境异常单列。每次列出已运行题号和覆盖分母。

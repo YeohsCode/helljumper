@@ -2,9 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **EfficientStream‑0.8B + GPT‑6.1 Terra**.
+Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra**.
 
-**Next observer** · [MiniCPM-o 4.5 MLX 4bit evaluation plan](docs/minicpm-plan.md). The pinned download is 6.99 GB. On OSWorld 052 the 0.8B observer produced no spontaneous reports in 136 updates. We will compare both observers against Terra alone before changing the default.
+The [local observer](docs/minicpm-plan.md) downloads 6.99 GB, samples one frame per second and keeps eight seconds of visual context. In the quote replay it reported the change from loading to ready.
 
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 
@@ -26,10 +26,10 @@ uv run helljumper bench replay --fixture quote --backend mock --fps 10 --chunk-m
 Grant Screen Recording permission to the terminal that launches Helljumper. Download the local observer once, list the windows, then replace `123` with a window ID. The following commands keep the captured pixels on this Mac.
 
 ```bash
-uv run python -m helljumper.models.fetch efficientstream-mlx
+uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
 uv run --extra macos helljumper doctor
 uv run --extra macos helljumper windows
-uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --fps 4 --chunk-ms 500 --seconds 10
+uv run --extra macos --extra mlx helljumper watch --window 123 --backend minicpm-o-4_5-mlx-4bit --seconds 10
 ```
 
 ## Ask for an action
@@ -46,7 +46,7 @@ Edit [helljumper.toml](helljumper.toml) or override it with `--mode`, `--decisio
 
 | Mode | Continuous observer | Decision input |
 |---|---|---|
-| `hybrid` (default) | Local EfficientStream‑0.8B | Latest screenshot, recent observations and action results |
+| `hybrid` (default) | Local MiniCPM-o 4.5 MLX 4bit | Latest screenshot, recent observations and action results |
 | `planner` | Off | Latest screenshot and action results |
 | `direct` (OSWorld) | Local backend | Local model proposes actions directly |
 
@@ -56,7 +56,7 @@ The default Codex transport reuses a single local process and opens an isolated 
 
 ## What works today
 
-### OSWorld 2.1 task 052
+### OSWorld 2.1 task 052 with the previous EfficientStream observer
 
 [With screen-change wake-up](benchmarks/osworld/052-terra-wake.json), both agents saw a blank page on the first request. Each waited once and executed three clicks. Both scored **0** after using all six calls. The two runs produced the same action sequence. The local observer described the site in all six replies but did not report the selected value or menu state.
 

@@ -6,7 +6,7 @@
 
 准备好环境和权重后，可在 Finder 双击 [报价单演示.command](../报价单演示.command)。它使用本地解释器和已有权重，默认执行“等报价单加载完成，打开供应商 B 的报价。如果出现重试提示，先告诉我”。用 `--instruction` 指定打开供应商 B 或 C 的报价。
 
-本地 EfficientStream-0.8B 权重已就绪时，在仓库根目录运行。第一条只画框，第二条在测试应用内执行，第三条回放加载期间改成 C。交互时可按 ⌘K 改成 C，⌘. 停止。
+本地 MiniCPM-o 4.5 MLX 4bit 权重已就绪时，在仓库根目录运行。第一条只画框，第二条在测试应用内执行，第三条回放加载期间改成 C。交互时可按 ⌘K 改成 C，⌘. 停止。
 
 ```bash
 uv run --extra macos --extra mlx python fixtures/quote/demo.py --vision --guide
@@ -28,7 +28,7 @@ uv run --extra macos helljumper doctor
 uv run --extra macos helljumper watch --backend mock --fps 10 --chunk-ms 200 --seconds 5
 ```
 
-省略 `--seconds` 会持续运行，按 Ctrl+C 取消。Watch 默认采集主屏，可用 `--window ID` 限定窗口。没有屏幕录制权限时，运行 `uv run helljumper watch --fixture quote` 或 `uv run helljumper watch --video path/to/file.mp4`。`doctor` 显示当前权限。
+省略 `--seconds` 会持续运行，按 Ctrl+C 取消。Watch 默认采集主屏，可用 `--window ID` 限定窗口。没有屏幕录制权限时，运行 `uv run helljumper watch --backend mock --fixture quote` 或 `uv run helljumper watch --backend mock --video path/to/file.mp4`。`doctor` 显示当前权限。
 
 每行标准输出是一个 JSON 对象。Watch 隐藏 Silence 和 Standby，bench 保留每次更新和过载缺口。最后一行是汇总。Mock 报告初始画面和明显像素变化。默认按 PTS 定时回放，`--fast` 逐片等待推理完成，用于离线复现。
 
@@ -54,9 +54,9 @@ uv run --extra macos python fixtures/quote/demo.py --seed 1
 
 逐条运行。第一条启动独立测试窗口，标准输出给出窗口 ID、呈现调用时间与行位真值。可另开终端用 Watch 观察该 ID。其余命令都是辅助组，通过本应用的 AppKit 控件查找目标并标注或触发按钮，下一次观察再核验详情编号。加载时可点“改成 C”或“停止”，快捷键为 ⌘K 和 ⌘.。检测到重试会暂停。真值走 stdout，辅助事件走 stderr。
 
-### 用本地 0.8B 触发测试应用动作
+### 用本地 MiniCPM-o 触发测试应用动作
 
-已有本地 EfficientStream 权重时运行下列命令。第一条启动交互演示，可在加载期间按 ⌘K 或 ⌘.。第二条回放改口，参数可换成 `open`、`stop`、`retry`。第三条复算历史记录。
+已有本地 MiniCPM-o 权重时运行下列命令。第一条启动交互演示，可在加载期间按 ⌘K 或 ⌘.。第二条回放改口，参数可换成 `open`、`stop`、`retry`。第三条复算历史记录。
 
 ```bash
 uv run --extra macos --extra mlx python fixtures/quote/demo.py --model --seed 0
@@ -66,7 +66,14 @@ uv run python benchmarks/score_actions.py
 
 模型报告加载完成后，AppKit 查找对应的按钮并核验详情编号。stdout 输出评分数据，stderr 记录模型输出和应用事件。
 
-## 本地模型实验
+## 默认模型回放
+
+```bash
+uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
+uv run --extra mlx helljumper bench replay --video fixtures/quote/web/quote.mp4 --backend minicpm-o-4_5-mlx-4bit
+```
+
+## 旧版 0.8B 模型对照
 
 在 Apple Silicon 上运行。显式安装命令需要访问 Hugging Face，两套模型约 3.5 GB。默认路径为工作目录的 `.local/models/`，可用 `HELLJUMPER_MODELS` 指向独立目录。下载时按文件或 64 MiB 分块续传，最后验证哈希。
 

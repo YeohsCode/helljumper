@@ -16,6 +16,12 @@ def test_model_override_and_silent_stream(tmp_path):
     path.write_text('[decision]\nmodel = "custom-vision"\nmax_calls = 5\n')
     config = Config.read(path, model=None)
     assert config.model == "custom-vision"
+    assert config.observer == "minicpm-o-4_5-mlx-4bit"
+    assert Backend(config.observer).bits == 4
+    assert (
+        Config.read(path, observer="efficientstream-mlx").observer
+        == "efficientstream-mlx"
+    )
     config = Config.read(path, model="gpt-6.1-terra")
     assert config.model == "gpt-6.1-terra" and config.max_calls == 5
     decide = AsyncMock(return_value=Decision("WAIT", "", ""))

@@ -11,6 +11,8 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..models.weights import BACKENDS, DEFAULT_OBSERVER
+
 VERBS = (
     "CLICK",
     "DOUBLE_CLICK",
@@ -58,6 +60,7 @@ class Config:
     mode: str = "hybrid"
     provider: str = "codex"
     model: str = "gpt-6.1-terra"
+    observer: str = DEFAULT_OBSERVER
     codex_bin: str = ""
     codex_transport: str = "stdio"
     timeout_s: float = 60
@@ -83,6 +86,8 @@ class Config:
             )
         ):
             raise ValueError("Invalid decision configuration types")
+        if self.observer not in BACKENDS:
+            raise ValueError("Unknown local observer")
         if self.mode not in ("hybrid", "planner", "direct") or self.provider not in (
             "codex",
             "openai",

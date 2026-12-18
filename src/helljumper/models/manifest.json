@@ -85,7 +85,7 @@
     "repo": "andrevp/MiniCPM-o-4_5-MLX-4bit",
     "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db",
     "license": "apache-2.0",
-    "fetch_only": true,
+    "bits": 4,
     "files": {
       ".gitattributes": [
         1570,

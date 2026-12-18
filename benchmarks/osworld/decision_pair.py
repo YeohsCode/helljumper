@@ -84,7 +84,10 @@ def summarize(folder, task, mode):
                 "page_refresh",
             )
         }
+        skipped = sum(r["unsampled_frames"] for r in events if r["event"] == "sampling")
         details["observer"] = {
+            "model": config.get("observer"),
+            "unsampled_frames": skipped,
             **counts,
             "events": Counter(r["event"] for r in events if "metrics" in r),
             "probes": Counter(r["status"] for r in events if r["event"] == "probe"),
@@ -96,11 +99,12 @@ def summarize(folder, task, mode):
             "unaccounted_at_stop": episode["frames"]
             - counts["encoded_frames"]
             - counts["reused_frames"]
-            - counts["dropped"],
+            - counts["dropped"]
+            - skipped,
         }
     return (
         scored,
-        {k: v for k, v in config.items() if k not in ("mode", "event")},
+        {k: v for k, v in config.items() if k not in ("mode", "event", "observer")},
         details,
     )
 

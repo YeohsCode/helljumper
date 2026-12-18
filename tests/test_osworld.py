@@ -23,8 +23,11 @@ def test_boot_rejects_cursor_only_frame():
     assert docker_boot.check_frame(png((100, 100, 500, 500))).size == host.SIZE
 
 
-def test_slow_stream_keeps_unpaired_frame(monkeypatch):
+@pytest.mark.parametrize("model", ["efficientstream-mlx", "minicpm-o-4_5-mlx-4bit"])
+def test_slow_stream_keeps_unpaired_frame(monkeypatch, model):
     from unittest.mock import AsyncMock
+
+    from helljumper.streaming.backend import Backend
 
     async def run():
         chunks = asyncio.Queue()
@@ -41,6 +44,8 @@ def test_slow_stream_keeps_unpaired_frame(monkeypatch):
             yield
 
         backend = SimpleNamespace(
+            name=model,
+            scheduler=Backend(model).scheduler,
             append=chunks.put,
             events=events,
             instruct=AsyncMock(),
@@ -48,19 +53,27 @@ def test_slow_stream_keeps_unpaired_frame(monkeypatch):
             drain=AsyncMock(),
         )
         begin = {"generation": 1, "instruction": "Observe"}
-        task = asyncio.create_task(
-            agent.episode(reader, writer, backend, begin, io.StringIO())
-        )
+        log = io.StringIO()
+        task = asyncio.create_task(agent.episode(reader, writer, backend, begin, log))
         push(1, 0)
         single = await asyncio.wait_for(chunks.get(), 1)
-        assert not single.complete and [f.frame for f in single.frames] == [1]
+        mini = model == "minicpm-o-4_5-mlx-4bit"
+        assert single.complete == mini and [f.frame for f in single.frames] == [1]
         push(2, 2000)
         push(3, 2250)
         pair = await asyncio.wait_for(chunks.get(), 1)
-        assert pair.complete and [f.frame for f in pair.frames] == [2, 3]
+        assert pair.complete and [f.frame for f in pair.frames] == (
+            [2] if mini else [2, 3]
+        )
+        if mini:
+            push(4, 3000)
+            sample = await asyncio.wait_for(chunks.get(), 1)
+            assert [f.frame for f in sample.frames] == [4] and not sample.reset
         assert pair.reset == "missing_samples"
         reader.feed_data(b'{"kind":"stop"}\n')
         await asyncio.wait_for(task, 1)
+        if mini:
+            assert json.loads(log.getvalue())["unsampled_frames"] == 1
 
     monkeypatch.setattr(agent, "PAIR_WAIT_S", 0.01)
     asyncio.run(run())

@@ -12,6 +12,7 @@ from PIL import Image
 from helljumper.contracts import Frame, SessionConfig, UserCommand, VideoChunk
 from helljumper.harness.control import Control, Snapshot
 from helljumper.harness.decision import Config, Planner
+from helljumper.models.weights import BACKENDS, MINICPM
 from helljumper.streaming.backend import Backend
 
 PAIR_WAIT_S = 0.5
@@ -133,6 +134,10 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
         raise RuntimeError("Unexpected end of model stream")
 
     async def consume():
+        sampler = (
+            backend.scheduler(4, 500) if backend and backend.name == MINICPM else None
+        )
+        skipped = 0
         previous = None
         pair = []
         frame_reset = None
@@ -161,6 +166,14 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
             else:
                 message = await receive(reader)
             if message["kind"] == "stop":
+                if sampler:
+                    record(
+                        {
+                            "event": "sampling",
+                            "fps": sampler.fps,
+                            "unsampled_frames": skipped,
+                        }
+                    )
                 return
             size = message["bytes"]
             if message["kind"] != "frame" or not 0 < size <= 16 * 1024**2:
@@ -184,6 +197,13 @@ async def episode(reader, writer, backend, begin, log, planner=None, review=None
                     )
                 )
             if not backend:
+                continue
+            if sampler:
+                chunks = sampler.push(frame)
+                if not chunks:
+                    skipped += 1
+                for chunk in chunks:
+                    await backend.append(chunk)
                 continue
             if previous is not None and frame.pts_ms - previous > 1500:
                 if pair:
@@ -254,6 +274,7 @@ async def run(host, log_path, model, max_pixels, config, review_dir=None):
                         {
                             "event": "configuration",
                             "mode": config.mode,
+                            "observer": model if backend else None,
                             "provider": config.provider,
                             "model": config.model,
                             "codex_transport": config.codex_transport
@@ -323,14 +344,12 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--model",
-        choices=["efficientstream-mlx", "qwen-frame"],
-        default="efficientstream-mlx",
+        choices=BACKENDS,
     )
     parser.add_argument(
         "--max-pixels",
         type=int,
         choices=[230400, 518400, 921600, 2073600],
-        default=921600,
     )
     default_config = Path(__file__).resolve().parents[2] / "helljumper.toml"
     parser.add_argument(
@@ -348,6 +367,7 @@ if __name__ == "__main__":
         args.config,
         mode=args.mode,
         model=args.decision_model,
+        observer=args.model,
         provider=args.decision_provider,
         max_calls=args.max_calls,
     )
@@ -355,8 +375,8 @@ if __name__ == "__main__":
         run(
             args.host[1:] if args.host[:1] == ["--"] else args.host,
             args.log,
-            args.model,
-            args.max_pixels,
+            config.observer,
+            args.max_pixels or (230400 if config.observer == MINICPM else 921600),
             config,
             args.review_dir,
         )

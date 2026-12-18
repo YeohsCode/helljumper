@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文**
 
-Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **EfficientStream‑0.8B + GPT‑6.1 Terra**。
+Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra**。
 
-**下一轮观察模型** · [MiniCPM-o 4.5 MLX 4bit 评估计划](docs/minicpm-plan.md)。固定版本下载量为 6.99 GB。052 中 0.8B 的 136 次流式更新全部静默，下一轮将对照两个观察模型与 Terra 单独决策的表现，再决定默认配置。
+[本地观察模型](docs/minicpm-plan.md)下载量为 6.99 GB。默认每秒编码一帧，连续保留最近 8 秒的视觉上下文。报价单视频回放中，模型识别到了“加载中”变为“已加载”。
 
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 
@@ -26,10 +26,10 @@ uv run helljumper bench replay --fixture quote --backend mock --fps 10 --chunk-m
 给启动 Helljumper 的终端授予屏幕录制权限。首次运行先下载本地观察模型，再列出窗口，把示例中的 `123` 换成目标窗口 ID。以下命令仅在本机处理画面。
 
 ```bash
-uv run python -m helljumper.models.fetch efficientstream-mlx
+uv run python -m helljumper.models.fetch minicpm-o-4_5-mlx-4bit
 uv run --extra macos helljumper doctor
 uv run --extra macos helljumper windows
-uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --fps 4 --chunk-ms 500 --seconds 10
+uv run --extra macos --extra mlx helljumper watch --window 123 --backend minicpm-o-4_5-mlx-4bit --seconds 10
 ```
 
 ## 让助手提出操作建议
@@ -46,7 +46,7 @@ uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "�
 
 | 模式 | 连续观察 | 决策输入 |
 |---|---|---|
-| `hybrid`（默认） | 本地 EfficientStream‑0.8B | 最新截图、近期观察和操作回执 |
+| `hybrid`（默认） | 本地 MiniCPM-o 4.5 MLX 4bit | 最新截图、近期观察和操作回执 |
 | `planner` | 关闭 | 最新截图和操作回执 |
 | `direct`（OSWorld） | 本地后端 | 本地模型直接提出动作 |
 
@@ -56,7 +56,7 @@ uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "�
 
 ## 实测进展
 
-### OSWorld 2.1 第 052 题
+### OSWorld 2.1 第 052 题（切换前的 EfficientStream 对照）
 
 [画面变化唤醒实测](benchmarks/osworld/052-terra-wake.json)中，两个助手首次看到的都是白屏，之后各主动等待 1 次、实际点击 3 次。两组提出的动作序列一致，均耗尽 6 次调用，得分 **0**。本地模型的 6 条回答都只描述了站点，没有报告选中值或菜单状态。
 

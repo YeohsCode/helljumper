@@ -4,9 +4,12 @@ from helljumper.contracts import Frame, VideoChunk
 class ChunkScheduler:
     """First sample per slot. Discontinuities close the old epoch without padding it."""
 
-    def __init__(self, fps: int, chunk_ms: int):
+    def __init__(self, fps: int, chunk_ms: int, *, immediate=False):
         if not (1 <= fps <= 240 and 1 <= chunk_ms <= 60000):
             raise ValueError("fps must be 1..240, chunk-ms 1..60000")
+        if immediate and fps * chunk_ms != 1000:
+            raise ValueError("Immediate chunks require one sample per slot")
+        self.immediate = immediate
         self.fps = fps
         self.chunk_ms = chunk_ms
         self.frames = []
@@ -60,7 +63,16 @@ class ChunkScheduler:
             self.start = (
                 self.origin + (t - self.origin) // self.chunk_ms * self.chunk_ms
             )
-            self.frames.append(frame)
+            if self.immediate:
+                # One sample completes this slot. Do not wait for another callback.
+                result.append(
+                    VideoChunk(
+                        t, t + max(1, frame.duration_ms), (frame,), True, self.reset
+                    )
+                )
+                self.reset = None
+            else:
+                self.frames.append(frame)
         return result
 
     def finish(self) -> list[VideoChunk]:

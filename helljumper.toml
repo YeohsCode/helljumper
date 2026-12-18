@@ -1,5 +1,6 @@
 [decision]
 mode = "hybrid"
+observer = "minicpm-o-4_5-mlx-4bit"
 provider = "codex"
 codex_transport = "stdio"
 model = "gpt-6.1-terra"

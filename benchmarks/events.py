@@ -178,7 +178,7 @@ async def run(args):
     report = {
         "backend": args.backend,
         "revision": MANIFEST[args.backend]["revision"],
-        "bits": args.bits,
+        "bits": backend.bits,
         "system": SYSTEM,
         "fps": 10,
         "chunk_ms": args.chunk_ms,
@@ -212,7 +212,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--chunk-ms", type=int, choices=(200, 500, 1000), default=200)
-    parser.add_argument("--bits", choices=(4, 8, 16), default=16, type=int)
+    parser.add_argument("--bits", choices=(4, 8, 16), type=int)
     parser.add_argument(
         "--backend", choices=tuple(MANIFEST), default="efficientstream-mlx"
     )

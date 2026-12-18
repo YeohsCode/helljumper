@@ -6,23 +6,40 @@ from dataclasses import replace
 
 from helljumper.contracts import UserCommand, VisualEvent
 from helljumper.models.mock import Mock
+from helljumper.models.weights import BACKENDS, MINICPM, verify
+
+from .scheduler import ChunkScheduler
 
 PROBE_QUESTION = (
     "请直接读出页面正文里最显眼的标题、输入框或下拉菜单中的文字，保留英文原文。"
 )
 
 
-def load(name, window_ms, bits=16, max_pixels=230400, reuse_visual=False):
+def precision(name, bits):
+    if name == MINICPM:
+        if bits not in (4, None):
+            raise ValueError("MiniCPM-o checkpoint is already quantized at 4 bits")
+        return 4
+    return 16 if bits is None else bits
+
+
+def load(name, window_ms, bits=None, max_pixels=230400, reuse_visual=False):
+    bits = precision(name, bits)
     if name == "mock":
         if bits != 16:
             raise ValueError("Mock has no weight precision")
         return Mock()
-    from helljumper.models.weights import BACKENDS, verify
     from helljumper.platforms.macos.memory import require_headroom
 
     if name not in BACKENDS:
         raise ValueError(f"No streaming adapter for {name}")
     path = verify(name)
+    if name == MINICPM:
+        if reuse_visual:
+            raise ValueError("MiniCPM-o encodes every sampled frame")
+        from helljumper.models.minicpm_mlx import MiniCPMStream
+
+        return MiniCPMStream(path, window_ms, max_pixels)
     require_headroom()
     from helljumper.models.efficientstream_mlx import Engine
 
@@ -40,19 +57,24 @@ class Backend:
     """All lifecycle and submit calls run on one event loop. Only the worker touches MLX."""
 
     def __init__(
-        self, name, *, bits=16, max_pixels=230400, reuse_visual=False, bridge_ms=0
+        self, name, *, bits=None, max_pixels=230400, reuse_visual=False, bridge_ms=0
     ):
         self.bridge_ms = bridge_ms
         self.previous_chunk = None
         self.max_pixels = max_pixels
         self.reuse_visual = reuse_visual
-        self.bits = bits
+        self.bits = precision(name, bits)
         self.name = name
         self.command = UserCommand(0, "")
         self.stop = threading.Event()
         self.closed = False
         self.fault = None
         self.reset = "session_start"
+
+    def scheduler(self, fps, chunk_ms):
+        if self.name == MINICPM:
+            return ChunkScheduler(1, 1000, immediate=True)
+        return ChunkScheduler(fps, chunk_ms)
 
     async def start(self, config):
         if config.capacity < 1:
@@ -210,7 +232,7 @@ class Backend:
 
     async def probe(self, minimum_frame):
         """Read the latest committed stream state on the same worker as update()."""
-        if self.name != "efficientstream-mlx" or self.closed:
+        if self.name not in ("efficientstream-mlx", MINICPM) or self.closed:
             return None
         stop = self.stop
         generation = self.command.generation

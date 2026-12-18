@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .contracts import SessionConfig, UserCommand
 from .diagnostics import diagnostic
-from .models.weights import BACKENDS, MANIFEST, verify
+from .models.weights import BACKENDS, DEFAULT_OBSERVER, MANIFEST, MINICPM, verify
 from .streaming.backend import Backend
 from .streaming.scheduler import ChunkScheduler
 from .streaming.sources import replay, synthetic, timed
@@ -42,6 +42,7 @@ def parser():
         default=Path("helljumper.toml") if Path("helljumper.toml").is_file() else None,
     )
     assist.add_argument("--decision-model")
+    assist.add_argument("--observer", choices=BACKENDS)
     assist.add_argument("--decision-provider", choices=["codex", "openai"])
     assist.add_argument("--mode", choices=["planner", "hybrid"])
     assist.add_argument("--max-calls", type=int)
@@ -112,7 +113,7 @@ def parser():
                 action="store_true",
                 help="Offline sequential playback without clock pacing",
             )
-        sub.add_argument("--bits", type=int, choices=(16, 8, 4), default=16)
+        sub.add_argument("--bits", type=int, choices=(16, 8, 4))
         sub.add_argument("--reuse-visual", action="store_true")
         sub.add_argument(
             "--max-pixels",
@@ -120,15 +121,19 @@ def parser():
             choices=(230400, 518400, 921600, 2073600),
             default=230400,
         )
-        sub.add_argument("--fps", type=int, default=10)
-        sub.add_argument("--chunk-ms", type=int, default=200)
+        sub.add_argument("--fps", type=int)
+        sub.add_argument("--chunk-ms", type=int)
         sub.add_argument("--seed", type=int, default=0)
         sub.add_argument(
             "--instruction",
             default="等报价单加载完成，打开供应商 B 的报价。如果出现重试提示，先告诉我",
         )
         if sub is not compare:
-            sub.add_argument("--backend", choices=["mock", *BACKENDS], default="mock")
+            sub.add_argument(
+                "--backend",
+                choices=["mock", *BACKENDS],
+                default=DEFAULT_OBSERVER if sub is watch else "mock",
+            )
         else:
             sub.add_argument("--baseline", choices=BACKENDS, required=True)
             sub.add_argument("--candidate", choices=BACKENDS, required=True)
@@ -140,7 +145,14 @@ def percentile(values, p):
 
 
 async def run(args, name):
-    schedule = ChunkScheduler(args.fps, args.chunk_ms)
+    # Comparison runs keep a common cadence even with two different backends.
+    mini = name == MINICPM or MINICPM in (
+        getattr(args, "baseline", None),
+        getattr(args, "candidate", None),
+    )
+    fps = args.fps if args.fps is not None else (1 if mini else 10)
+    chunk_ms = args.chunk_ms if args.chunk_ms is not None else (1000 if mini else 200)
+    schedule = ChunkScheduler(fps, chunk_ms, immediate=mini and fps * chunk_ms == 1000)
     live = not (args.fixture or args.video)
     fast = getattr(args, "fast", False)
     limit = getattr(args, "seconds", None)
@@ -151,7 +163,7 @@ async def run(args, name):
             raise ValueError("Live capture requires macOS. Use watch --fixture quote.")
         from .platforms.macos.capture import capture
 
-        source = capture(args.fps, args.window)
+        source = capture(fps, args.window)
     else:
         source = timed(
             synthetic(args.seed) if args.fixture else replay(args.video), fast
@@ -220,8 +232,8 @@ async def run(args, name):
         "backend": name,
         "source": "live" if live else args.fixture or "video",
         "mode": "offline" if fast else "paced",
-        "fps": args.fps,
-        "chunk_ms": args.chunk_ms,
+        "fps": fps,
+        "chunk_ms": chunk_ms,
         "seed": args.seed if args.fixture else None,
         "input_frames": frames,
         "sampled_frames": sampled,
@@ -240,7 +252,7 @@ async def run(args, name):
         "process_peak_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         * (1 if sys.platform == "darwin" else 1024),
         "revision": MANIFEST.get(name, {}).get("revision"),
-        "language_linear_bits": args.bits if name != "mock" else None,
+        "language_linear_bits": backend.bits if name != "mock" else None,
         "actions": 0,
     }
 

@@ -10,7 +10,13 @@ ScreenCaptureKit 回调仅向容量 3 的队列提交 CVPixelBuffer 引用与时
 
 ## 模型与上游
 
-权重清单在 [manifest.json](../src/helljumper/models/manifest.json)。每项包含固定 revision、模型卡声明的许可证、字节数和校验值。64 位十六进制是文件 SHA-256，40 位是 Git blob ID。权重不入库。EfficientStream-0.8B 标为 MIT，Qwen3.5-0.8B 标为 Apache-2.0。[MiniCPM-o 4.5 MLX 4bit](minicpm-plan.md) 为 Apache-2.0 社区量化版，清单中用 `fetch_only` 标记下载阶段。
+权重清单在 [manifest.json](../src/helljumper/models/manifest.json)。每项包含固定 revision、模型卡声明的许可证、字节数和校验值。64 位十六进制是文件 SHA-256，40 位是 Git blob ID。权重不入库。EfficientStream-0.8B 标为 MIT，Qwen3.5-0.8B 标为 Apache-2.0。[MiniCPM-o 4.5 MLX 4bit](minicpm-plan.md) 为 Apache-2.0 社区量化版，现为默认观察模型。
+
+### MiniCPM-o 视频观察
+
+[MLX 适配器](../src/helljumper/models/minicpm_mlx.py)从本地 safetensors 加载语言、视觉和重采样权重。每个采样帧分别编码为 64 个视觉 token，连同时间戳写入同一份 KV 缓存。默认窗口为 8 秒，到期按完整帧移除，保留系统指令和任务。采样帧不做哈希复用。首帧和画面变化触发文字报告，报告和追问在临时缓存中解码，避免把旧回复写回视频历史。语音输入仍由可选的 whisper.cpp 处理。
+
+### EfficientStream 对照
 
 [上游提交](https://github.com/ahmedheakl/EfficientStream/tree/29736383d1c05a292bd195869e10ec7159b28810) 的读取器、循环、模型、提示词、KV 和依赖文件按 SHA-256 固定。对已检出的快照执行以下两条命令可重做读取器对照。
 
@@ -32,7 +38,7 @@ uv run python research/reader.py /path/to/EfficientStream runs/quote.mp4
 
 单机重复检查逐步比对解码哈希、帧号、token 数、位置与缓存长度，并从每层的循环状态和注意力 KV 抽样。
 
-### 页面切换
+### EfficientStream 页面切换
 
 [流式引擎](../src/helljumper/models/efficientstream_mlx.py)在首帧进入模型前保存系统提示对应的缓存。每片都继续编码新画面。引擎用 160×90 的缩略图检测页面变化，任一 RGB 通道相差至少 32 计作像素变化。变化达到全图 1% 或任一 10×10 区块的 40 个像素时，视为候选切换。多帧片段还要求片首与片尾相近，单帧片段要求与上一帧相近。小范围动画、持续滚动或低对比度变化可能不会触发刷新。
 

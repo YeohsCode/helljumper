@@ -17,10 +17,9 @@ from visual import VisualTask
 
 from helljumper.contracts import SessionConfig, UserCommand
 from helljumper.harness.vision import SYSTEM
-from helljumper.models.weights import MANIFEST
+from helljumper.models.weights import BACKENDS, DEFAULT_OBSERVER, MANIFEST
 from helljumper.platforms.macos.capture import capture
 from helljumper.streaming.backend import Backend
-from helljumper.streaming.scheduler import ChunkScheduler
 from helljumper.streaming.sources import quote_layout
 
 
@@ -39,7 +38,7 @@ async def predict(fixture, backend, case):
     window = fixture.window
     task = VisualTask(window)
     guard = task.task.guard
-    scheduler = ChunkScheduler(10, 200)
+    scheduler = backend.scheduler(10, 200)
     recent = deque(maxlen=60)
     updates = []
     events = []
@@ -76,7 +75,7 @@ async def predict(fixture, backend, case):
                         {"result": "cancelled", "at_ms": round(1000 * elapsed)}
                     )
                     await backend.cancel(generation)
-                    scheduler = ChunkScheduler(10, 200)
+                    scheduler = backend.scheduler(10, 200)
                     recent.clear()
                     if case == "retarget":
                         await instruct()
@@ -143,6 +142,7 @@ async def run(args):
     app.finishLaunching()
     args.directory.mkdir(exist_ok=True, parents=True)
     name = args.backend
+    backend = Backend(name, bits=args.bits)
     root = Path(__file__).resolve().parents[2]
     files = [
         *root.joinpath("src/helljumper").rglob("*.py"),
@@ -154,7 +154,7 @@ async def run(args):
         "revision": MANIFEST[name]["revision"],
         "code": code,
         "source": "ScreenCaptureKit",
-        "bits": args.bits,
+        "bits": backend.bits,
         "protocol": "stream-v1",
     }
     stamp = args.directory / "protocol.txt"
@@ -165,7 +165,6 @@ async def run(args):
         raise ValueError("Use a new output directory")
     else:
         stamp.write_text(json.dumps(config))
-    backend = Backend(name, bits=args.bits)
     await backend.start(SessionConfig("quote", capacity=3))
     try:
         for case, seed in cases(args.count):
@@ -208,8 +207,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     parser.add_argument("--count", type=int, default=30)
-    parser.add_argument("--bits", type=int, choices=(4, 8, 16), default=16)
-    parser.add_argument(
-        "--backend", choices=tuple(MANIFEST), default="efficientstream-mlx"
-    )
+    parser.add_argument("--bits", type=int, choices=(4, 8, 16))
+    parser.add_argument("--backend", choices=BACKENDS, default=DEFAULT_OBSERVER)
     asyncio.run(run(parser.parse_args()))

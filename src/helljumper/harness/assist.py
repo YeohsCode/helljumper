@@ -7,8 +7,8 @@ from contextlib import aclosing
 from dataclasses import replace
 
 from ..contracts import SessionConfig, UserCommand
+from ..models.weights import MINICPM
 from ..streaming.backend import Backend
-from ..streaming.scheduler import ChunkScheduler
 from .control import Control, Snapshot
 from .decision import Config, Planner
 
@@ -67,6 +67,7 @@ async def assist(args, emit):
     config = Config.read(
         args.config,
         model=args.decision_model,
+        observer=args.observer,
         provider=args.decision_provider,
         mode=args.mode,
         max_calls=args.max_calls,
@@ -76,7 +77,11 @@ async def assist(args, emit):
     planner = Planner(config)
     window = window_by_id(args.window)
     observer = (
-        Backend("efficientstream-mlx", max_pixels=518400, bridge_ms=1500)
+        Backend(
+            config.observer,
+            max_pixels=230400 if config.observer == MINICPM else 518400,
+            bridge_ms=1500,
+        )
         if config.mode == "hybrid"
         else None
     )
@@ -88,7 +93,7 @@ async def assist(args, emit):
     status = ""
     received = 0.0
     stop = asyncio.Event()
-    scheduler = ChunkScheduler(4, 500)
+    scheduler = None
 
     def record(row):
         nonlocal calls
@@ -189,7 +194,7 @@ async def assist(args, emit):
             stop.set()
             return
         generation += 1
-        scheduler = ChunkScheduler(4, 500)
+        scheduler = observer.scheduler(4, 500) if observer else None
         if observer:
             await observer.instruct(UserCommand(generation, goal))
         active = Control(planner, goal, record, observer)

@@ -1,10 +1,10 @@
 # 视觉决策层
 
-[项目配置](../helljumper.toml)选择 GPT‑6.1 Terra。OSWorld 入口和 Mac 单窗口助手共用[规划器](../src/helljumper/harness/decision.py)及[控制循环](../src/helljumper/harness/control.py)。已有的 watch、回放和报价单基准仍使用原来的本地路径。
+[项目配置](../helljumper.toml)选择 GPT‑6.1 Terra。OSWorld 入口和 Mac 单窗口助手共用[规划器](../src/helljumper/harness/decision.py)及[控制循环](../src/helljumper/harness/control.py)。本地观察器由 `observer` 选择。Mac 助手可用 `--observer efficientstream-mlx` 运行旧模型对照。
 
 | 模式 | 视觉输入 | 决策 | 适用入口 |
 |---|---|---|---|
-| hybrid | 最新完整画面和 EfficientStream‑0.8B 最近四秒的事件 | 配置的视觉模型 | OSWorld、Mac 助手 |
+| hybrid | 最新完整画面和 MiniCPM-o 4.5 最近四秒的事件 | 配置的视觉模型 | OSWorld、Mac 助手 |
 | planner | 最新完整画面 | 同一视觉模型，不加载本地观察模型 | OSWorld、Mac 助手 |
 | direct | 本地帧流 | 直接使用本地模型的输出 | OSWorld 原始对照 |
 
@@ -13,6 +13,7 @@
 ```toml
 [decision]
 mode = "hybrid"
+observer = "minicpm-o-4_5-mlx-4bit"
 provider = "codex"
 codex_transport = "stdio"
 model = "gpt-6.1-terra"
@@ -31,7 +32,7 @@ max_calls = 16
 
 ## 观察器静默时如何处理
 
-流式模型每次原始输出保留在事件统计中。连续四秒没有可用文字，或者切换页面后旧事件已清空时，在下一次规划前询问本地模型当前界面可见的内容。追问使用 [stream_question](../src/helljumper/models/efficientstream_mlx.py) 复制当前视频上下文，在独立缓存中解码至多 28 个 token，不重复编码截图。超过 2.5 秒、早于当前页面或来自已取消指令的结果直接丢弃。
+MiniCPM 每秒编码一帧。首帧和检测到画面变化时，程序让它报告最新状态。原文保留在内存中。连续四秒没有可用文字，或者切换页面后旧事件已清空时，在下一次规划前询问本地模型当前界面可见的内容。追问使用 [stream_question](../src/helljumper/models/minicpm_mlx.py) 复制当前视频上下文，在独立缓存中解码至多 28 个 token，不重复编码截图。超过 2.5 秒、早于当前页面或来自已取消指令的结果直接丢弃。
 
 规划器接收的文字标明来源。`spontaneous` 表示主动报告，`prompted` 表示追问回答。追问的接受计数代表文本通过时间和非空检查，内容准确度需要对照画面评估。完成复核只看最新截图和任务目标。
 
@@ -50,7 +51,7 @@ max_calls = 16
 
 ## OSWorld 052 实跑
 
-[首轮记录](../benchmarks/osworld/052-hybrid.json)使用 Codex 和 GPT‑6.1 Terra，以 `--max-calls 6` 覆盖默认 16 次。Mac 本次使用 `HELLJUMPER_MEMORY_POLICY=pressure`，只在 macOS 报告正常内存压力时允许推理。未设置该变量时还会检查可用内存余量。
+[首轮记录](../benchmarks/osworld/052-hybrid.json)使用 EfficientStream‑0.8B、Codex 和 GPT‑6.1 Terra，以 `--max-calls 6` 覆盖默认 16 次。Mac 本次使用 `HELLJUMPER_MEMORY_POLICY=pressure`，只在 macOS 报告正常内存压力时允许推理。未设置该变量时还会检查可用内存余量。
 
 | 层次 | 实测 |
 |---|---|

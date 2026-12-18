@@ -11,9 +11,8 @@ from PIL import Image
 
 from helljumper.contracts import Frame, SessionConfig, UserCommand
 from helljumper.harness.vision import SYSTEM
-from helljumper.models.weights import MANIFEST
+from helljumper.models.weights import DEFAULT_OBSERVER, MANIFEST
 from helljumper.streaming.backend import Backend
-from helljumper.streaming.scheduler import ChunkScheduler
 
 
 def pixels(view):
@@ -42,7 +41,7 @@ class QuoteStream:
         self.visual = False
         self.recent = OrderedDict()
         self.loop = asyncio.new_event_loop()
-        self.backend = Backend("efficientstream-mlx")
+        self.backend = Backend(DEFAULT_OBSERVER)
         self.run = self.loop.run_until_complete
         self.run(self.backend.start(SessionConfig("fixture", capacity=2)))
         self.consumer = self.loop.create_task(self.consume())
@@ -95,7 +94,7 @@ class QuoteStream:
     def change(self, guard):
         self.latest = None
         self.recent.clear()
-        self.scheduler = ChunkScheduler(10, 200)
+        self.scheduler = self.backend.scheduler(10, 200)
         if guard.stopped.is_set():
             self.run(self.backend.cancel(self.backend.command.generation))
             return
