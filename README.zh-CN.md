@@ -2,11 +2,11 @@
 
 [English](README.md) · **简体中文**
 
-**未验收。** OSWorld 已发布运行均未成功；EfficientStream INT4 缓存诊断已执行；官方 OSWorld 重跑仍缺来宾磁盘与运行环境。工程测试不代表模型能力。见[审计与迁移记录](docs/audit-2026-12-18.md)。
+**仍处于实验阶段，尚未完成桌面任务验收。** 当前优先验证 macOS 的真实可用性和延迟，OSWorld 成绩只作参考。新的状态接口已完成真实 TravelHub 视频缓存与持续规划会话的只读联调；目标定位尚未通过。见[当前实现与实际证据](docs/video-state-macos-2026-12-18.md)。
 
-Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **EfficientStream‑0.8B + GPT‑6.1 Terra**。
+原生 `assist` 默认将指定窗口的连续视频交给 **EfficientStream‑0.8B**，从已提交的流式缓存中回答问题。**GPT‑6.1 Terra** 使用持续任务会话，只接收状态文字和操作回执，不接收截图。缓存追问不额外编码图片；真实键鼠输入的效果必须由后续视频确认。
 
-[本地观察模型](docs/efficientstream-repair-2026-12-18.md)当前优先使用固定版本的原始 BF16 EfficientStream checkpoint，MiniCPM 保留为可选项。本次真实验证结果和 OSWorld 环境缺口见 [EfficientStream 修复记录](docs/efficientstream-repair-2026-12-18.md)。
+权重固定版本并校验。本轮成功诊断显式采用语言线性层 INT4；不指定精度时仍默认 BF16。状态模式没有模型或截图兜底。
 
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 
@@ -35,27 +35,28 @@ uv run --extra macos helljumper windows
 uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --seconds 10
 ```
 
-## 让助手提出操作建议
+## 启动视频状态规划
 
-**发送给决策服务的数据**包括任务文字、指定窗口截图和近期操作。混合模式还会发送观察事件。OSWorld 发送来宾桌面画面。请只选择可以分享给该服务的窗口。
+选择已在副屏打开的 TravelHub 窗口。需要真实屏幕录制、辅助功能权限，以及能调用配置模型的 Codex CLI 登录。默认 `stream` 模式目前要求 Codex stdio。
 
-使用有权限调用所选模型的 Codex CLI 登录。助手默认只给出建议。加上 `--execute` 后，可在指定的前台窗口执行受支持的操作，需要 macOS 辅助功能权限。按 Ctrl+C 停止。
+**决策服务收到的数据**是任务文字、带时间和源帧的模型状态文字、近期输入回执，不包含窗口截图。状态文字仍可能包含可见页面内容。`--record-model-text` 会在本机保留真实输出。
 
 ```bash
-uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "打开供应商 C 的报价单"
+uv run --extra macos --extra mlx helljumper assist --window 123 --background \
+  --bits 4 --max-pixels 230400 --start-only \
+  --instruction "找到目的地框，输入 Paris，确认输入，等待并选中 Paris 建议项。"
 ```
 
-修改 [helljumper.toml](helljumper.toml)，或用 `--mode`、`--decision-model`、`--decision-provider` 和 `--max-calls` 覆盖配置。可选的 `openai` 服务从环境变量读取 `OPENAI_API_KEY`。请勿把密钥写入配置文件。
+`--start-only` 接通真实视频并取得首个计划后，在发送输入前停止。不使用它时默认只提出操作，加 `--execute` 才允许真实输入。Ctrl+C 停止。后台输入限制在所选窗口及应用内，不查找 AX 控件。
 
 | 模式 | 连续观察 | 决策输入 |
 |---|---|---|
-| `hybrid`（默认） | 本地 EfficientStream‑0.8B | 最新截图、近期观察和操作回执 |
-| `planner` | 关闭 | 最新截图和操作回执 |
-| `direct`（OSWorld） | 本地后端 | 本地模型直接提出动作 |
+| `stream`（原生 assist 默认） | EfficientStream 滚动缓存 | 状态文字、持续会话、最多四个条件步骤 |
+| `hybrid`（旧诊断） | 本地观察器 | 最新截图与观察文字，每步独立会话 |
+| `planner`（诊断） | 关闭 | 最新截图 |
+| `direct`（OSWorld 诊断） | 本地后端 | 本地模型直接提出动作 |
 
-混合模式下，决策期间本地模型继续处理视频。决策模型每次请求接收一张截图。目标发生变化时，助手会拦截动作。模型提出完成任务后，助手会再用新画面独立复核。可选的语音输入通过本地 whisper.cpp 转写，支持说话打断。
-
-默认复用一个 Codex 进程，每次决策单独创建临时会话。观察器近期没有文字输出时，助手从当前视频缓存追问一次。日志分别统计主动报告和追问回答。
+坐标、目标变化和可见后置条件共同约束执行。缓存不可用或模型坐标格式错误会停止批次。**首次只读联调成功，但定位查询被拒绝，实际任务尚未通过。** [结果与复现](docs/video-state-macos-2026-12-18.md)。
 
 ## OSWorld 2.1 · 第 052 题
 

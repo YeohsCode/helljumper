@@ -2,11 +2,11 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Not accepted.** Published OSWorld runs have no successful task. EfficientStream INT4 cache diagnostics have executed; the official OSWorld rerun is blocked by missing guest storage/runtime. Engineering checks do not establish model capability. See the [audit and migration record](docs/audit-2026-12-18.md).
+**Experimental; no completed desktop-task acceptance.** Current work targets real macOS usability and latency; OSWorld scores are comparison references. The new state-only path has passed a real read-only TravelHub video/cache and persistent-planner integration check. Target grounding has not passed. See the [current implementation and evidence](docs/video-state-macos-2026-12-18.md).
 
-Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **EfficientStream‑0.8B + GPT‑6.1 Terra**.
+Helljumper is an experimental desktop agent for Apple Silicon Macs. Its native `assist` path continuously sends one selected window to **EfficientStream‑0.8B** and queries the committed visual cache. **GPT‑6.1 Terra** maintains a task conversation and receives state text and action receipts, without screenshots. Cache reads do not encode additional images. Real input effects must be confirmed by subsequent video.
 
-The [local observer](docs/efficientstream-repair-2026-12-18.md) uses the pinned original BF16 EfficientStream checkpoint. MiniCPM remains optional. Current verification and OSWorld environment blockers are recorded in the [EfficientStream repair report](docs/efficientstream-repair-2026-12-18.md).
+The checkpoint is pinned and verified. Successful current diagnostics explicitly use language linear INT4; BF16 remains the default when no precision is specified. No model or screenshot fallback is used in state-only mode.
 
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 
@@ -35,27 +35,28 @@ uv run --extra macos helljumper windows
 uv run --extra macos --extra mlx helljumper watch --window 123 --backend efficientstream-mlx --seconds 10
 ```
 
-## Ask for an action
+## Start native video-state planning
 
-**Data sent to the planner** includes the task, screenshots of the selected window, recent actions and, in hybrid mode, observer events. OSWorld sends the guest desktop. Choose a window you are comfortable sharing with the configured service.
+Select a TravelHub window on a non-primary display. Screen Recording and Accessibility permissions are required. Sign in with a Codex CLI that can access the configured model. The default `stream` mode currently requires Codex stdio.
 
-Sign in with a Codex CLI that has access to the selected model. The assistant suggests actions by default. Add `--execute` to enable supported operations in the selected foreground window. These require macOS Accessibility permission. Press Ctrl+C to stop.
+**Planner data:** task instructions, timestamped model-generated state text, and recent input receipts. The planner receives no screen images in this mode. State text can contain visible screen text. `--record-model-text` retains real outputs locally.
 
 ```bash
-uv run --extra macos --extra mlx helljumper assist --window 123 --instruction "Open the quote from supplier C"
+uv run --extra macos --extra mlx helljumper assist --window 123 --background \
+  --bits 4 --max-pixels 230400 --start-only \
+  --instruction "Find the destination field, enter Paris, and select its suggestion."
 ```
 
-Edit [helljumper.toml](helljumper.toml) or override it with `--mode`, `--decision-model`, `--decision-provider` and `--max-calls`. The optional `openai` provider reads `OPENAI_API_KEY` from the environment. Keep credentials out of the config file.
+`--start-only` starts live video and obtains the first real plan, then stops before posting input. Without it, the default is proposal-only; `--execute` enables guarded real input. Press Ctrl+C to stop. Background operation remains confined to the selected window/application; it does not look up AX controls.
 
 | Mode | Continuous observer | Decision input |
 |---|---|---|
-| `hybrid` (default) | Local EfficientStream‑0.8B | Latest screenshot, recent observations and action results |
-| `planner` | Off | Latest screenshot and action results |
-| `direct` (OSWorld) | Local backend | Local model proposes actions directly |
+| `stream` (native assist default) | EfficientStream rolling visual cache | State text; persistent task conversation; up to four conditional steps |
+| `hybrid` (legacy diagnostic) | Local observer | Latest screenshot plus observations; separate decision threads |
+| `planner` (diagnostic) | Off | Latest screenshot |
+| `direct` (OSWorld diagnostic) | Local backend | Local model proposes actions directly |
 
-In hybrid mode, the observer keeps processing frames during planning. The planner receives a screenshot per request. A changed target blocks the action. A completion claim triggers a separate review on a fresh frame. Optional speech input uses local whisper.cpp transcription and can interrupt planning.
-
-The default Codex transport reuses a single local process and opens an isolated thread for each decision. If the observer has no recent text, the agent asks a short question using the live video cache. Logs distinguish these answers from spontaneous events.
+Target location, changed-state rejection and visible postconditions gate execution. A malformed or unavailable cache answer stops the batch. The first read-only integration succeeded; **the coordinate query was rejected and actual task completion remains unverified**. [Results and reproduction](docs/video-state-macos-2026-12-18.md).
 
 ## OSWorld 2.1 · Task 052
 

@@ -1,0 +1,211 @@
+"""Queries and conditions against real, committed streaming model state."""
+
+import asyncio
+import json
+import time
+from collections import deque
+from dataclasses import asdict, dataclass
+
+from ..harness.control import consistent, observation_current, wait_preview
+from ..harness.decision import Decision
+
+
+@dataclass(frozen=True)
+class StateReply:
+    status: str
+    question: str
+    answer: str = ""
+    generation: int = 0
+    frame: int = 0
+    pts_ms: int = 0
+    age_ms: int = 0
+    commit: int = 0
+    page: int = 0
+    additional_vision_calls: int = 0
+    latency_ms: float = 0
+    reason: str = ""
+
+    def record(self):
+        return asdict(self)
+
+
+def condition_answer(text):
+    value = text.strip().upper().rstrip(".!。")
+    return {"YES": True, "NO": False, "UNKNOWN": None}.get(value)
+
+
+def parse_location(text):
+    """Validate model output syntax only; this does not establish correctness."""
+    try:
+        data = json.loads(text)
+    except (ValueError, TypeError):
+        return None
+    if not isinstance(data, dict) or set(data) != {"found", "x", "y", "evidence"}:
+        return None
+    if type(data["found"]) is not bool or not isinstance(data["evidence"], str):
+        return None
+    if not data["found"] or not data["evidence"].strip():
+        return None
+    if any(type(data[k]) is not int or not 0 <= data[k] <= 1000 for k in ("x", "y")):
+        return None
+    return data
+
+
+class VideoState:
+    def __init__(self, backend, record, *, max_age_ms=2500):
+        self.backend, self.record = backend, record
+        self.max_age_ms = max_age_ms
+        self.latest = None
+        self.received = 0
+        self.frames = deque(maxlen=128)
+        self.images = deque(maxlen=32)
+        self.changed = asyncio.Event()
+
+    def update(self, snapshot):
+        self.latest = snapshot
+        self.received = time.monotonic()
+        self.frames.append((snapshot.number, wait_preview(snapshot.pixels)))
+        self.images.append(snapshot)
+        self.changed.set()
+
+    async def query(self, question, *, minimum_frame=None, timeout=3):
+        if not isinstance(question, str) or not 0 < len(question) <= 2000:
+            raise ValueError("Expected a bounded cache question")
+        if self.latest is None:
+            return StateReply("unavailable", question, reason="no_capture")
+        minimum = self.latest.number if minimum_frame is None else minimum_frame
+        try:
+            answer = await self.backend.query(question, minimum, timeout=timeout)
+        except TimeoutError:
+            result = StateReply("unavailable", question, reason="cache_timeout")
+        else:
+            age = self.latest.ms - answer["pts_ms"]
+            current = (
+                0 <= age <= self.max_age_ms
+                and time.monotonic() - self.received <= 1.5
+                and observation_current(
+                    answer["frame"], self.frames, self.latest.pixels
+                )
+            )
+            result = StateReply(
+                "available"
+                if current
+                and answer["finish_reason"] == "eos"
+                and answer["text"].strip()
+                else "unavailable",
+                question,
+                answer["text"],
+                answer["generation"],
+                answer["frame"],
+                answer["pts_ms"],
+                age,
+                answer["commit"],
+                answer["page"],
+                answer["additional_vision_calls"],
+                answer["latency_ms"],
+                ""
+                if current
+                and answer["finish_reason"] == "eos"
+                and answer["text"].strip()
+                else "stale_or_incomplete",
+            )
+        self.record({"event": "state_query", **result.record()})
+        return result
+
+    async def wait(self, condition, *, timeout=8, minimum_frame=None):
+        if (
+            not isinstance(condition, str)
+            or not condition.strip()
+            or len(condition) > 1000
+        ):
+            raise ValueError("Expected a bounded visible condition")
+        if not 0 < timeout <= 30:
+            raise ValueError("Condition wait must be bounded")
+        deadline = time.monotonic() + timeout
+        minimum = minimum_frame
+        while time.monotonic() < deadline:
+            result = await self.query(
+                "Read the current visible interface only. Is this condition visibly true: "
+                + condition
+                + "? Reply exactly YES, NO, or UNKNOWN. Do not infer success from the requested action.",
+                minimum_frame=minimum,
+                timeout=min(3, max(0.01, deadline - time.monotonic())),
+            )
+            if result.status == "available" and condition_answer(result.answer) is True:
+                self.record(
+                    {
+                        "event": "condition",
+                        "status": "model_confirmed",
+                        "condition": condition,
+                        "frame": result.frame,
+                    }
+                )
+                return result
+            minimum = max(result.frame + 1, self.latest.number if self.latest else 0)
+            self.changed.clear()
+            try:
+                await asyncio.wait_for(
+                    self.changed.wait(),
+                    min(0.5, max(0.01, deadline - time.monotonic())),
+                )
+            except TimeoutError:
+                pass
+        self.record(
+            {
+                "event": "condition",
+                "status": "unavailable",
+                "condition": condition,
+                "reason": "timeout_or_unknown",
+            }
+        )
+        return None
+
+    async def locate(self, target):
+        reply = await self.query(
+            "Locate this visible clickable target: "
+            + target
+            + ". Use the current screen only. "
+            "Return one complete JSON object with exactly four keys: found (boolean), x (integer), "
+            "y (integer), evidence (the actual visible label). x and y are the target's center, "
+            "normalized 0..1000 from the top-left of the full captured window. "
+            "If absent or ambiguous set found=false and explain in evidence. "
+            "Include the closing brace. Do not output prose or example coordinates.",
+            timeout=3,
+        )
+        point = parse_location(reply.answer) if reply.status == "available" else None
+        if not point:
+            self.record(
+                {
+                    "event": "locate",
+                    "target": target,
+                    "status": "unavailable",
+                    "frame": reply.frame,
+                }
+            )
+            return None
+        original = next(
+            (s for s in reversed(self.images) if s.number == reply.frame), None
+        )
+        command = Decision("CLICK", f"{point['x']} {point['y']}", point["evidence"])
+        if original is None or not consistent(
+            original.pixels, self.latest.pixels, command
+        ):
+            self.record(
+                {
+                    "event": "locate",
+                    "target": target,
+                    "status": "unavailable",
+                    "reason": "target_changed",
+                }
+            )
+            return None
+        self.record(
+            {
+                "event": "locate",
+                "target": target,
+                "status": "model_located",
+                "frame": reply.frame,
+                **point,
+            }
+        )
+        return command.command, original

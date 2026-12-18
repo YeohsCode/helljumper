@@ -1,4 +1,4 @@
-"""A process per planner and an independent ephemeral thread per decision."""
+"""Isolated planner process with optional task-scoped persistent conversations."""
 
 import asyncio
 import base64
@@ -39,8 +39,12 @@ class CodexStdio:
         self.proc = self.temp = None
         self.seq = 0
         self.usage = {}
+        self.thread_id = self.thread_key = None
+        self.turns = 0
 
     async def close(self):
+        self.thread_id = self.thread_key = None
+        self.turns = 0
         if self.proc:
             if self.proc.returncode is None:
                 self.proc.kill()
@@ -95,41 +99,58 @@ class CodexStdio:
         await self.send({"method": "initialized"})
 
     async def decide(self, png, rules, context, schema):
+        return await self.complete(context, rules, schema, png=png)
+
+    async def complete(self, context, rules, schema, *, png=None, session_key=None):
+        """A state-only task session has no image input and reuses its thread."""
         try:
             if not self.proc:
                 await self.start()
             self.usage = {}
-            thread = await self.request(
-                "thread/start",
-                {
-                    "model": self.model,
-                    "sandbox": "read-only",
-                    "approvalPolicy": "never",
-                    "baseInstructions": rules,
-                    "ephemeral": True,
-                    "cwd": self.temp.name,
-                },
-            )
-            if thread["model"] != self.model:
-                raise RuntimeError("Codex returned a different decision model")
-            tid = thread["thread"]["id"]
+            key = (session_key, rules, json.dumps(schema, sort_keys=True))
+            persistent = session_key is not None
+            if not persistent or self.thread_id is None or self.thread_key != key:
+                if self.thread_id:
+                    await self.request(
+                        "thread/unsubscribe", {"threadId": self.thread_id}
+                    )
+                thread = await self.request(
+                    "thread/start",
+                    {
+                        "model": self.model,
+                        "sandbox": "read-only",
+                        "approvalPolicy": "never",
+                        "baseInstructions": rules,
+                        "ephemeral": True,
+                        "cwd": self.temp.name,
+                    },
+                )
+                if thread["model"] != self.model:
+                    raise RuntimeError("Codex returned a different decision model")
+                self.thread_id, self.thread_key, self.turns = (
+                    thread["thread"]["id"],
+                    key,
+                    0,
+                )
+            tid = self.thread_id
+            content = [
+                {"type": "text", "text": json.dumps(context, ensure_ascii=False)}
+            ]
+            if png is not None:
+                content.append(
+                    {
+                        "type": "image",
+                        "url": "data:image/png;base64,"
+                        + base64.b64encode(png).decode(),
+                    }
+                )
             result = await self.request(
                 "turn/start",
                 {
                     "threadId": tid,
                     "effort": "low",
                     "outputSchema": schema,
-                    "input": [
-                        {
-                            "type": "text",
-                            "text": json.dumps(context, ensure_ascii=False),
-                        },
-                        {
-                            "type": "image",
-                            "url": "data:image/png;base64,"
-                            + base64.b64encode(png).decode(),
-                        },
-                    ],
+                    "input": content,
                 },
             )
             turn_id = result["turn"]["id"]
@@ -150,7 +171,17 @@ class CodexStdio:
                             "Codex returned no completed decision. Check model access."
                         )
                     break
-            await self.request("thread/unsubscribe", {"threadId": tid})
+            self.turns += 1
+            self.last_call = {
+                "thread_id": tid,
+                "turn_id": turn_id,
+                "session_turn": self.turns,
+                "image_inputs": int(png is not None),
+                "persistent": persistent,
+            }
+            if not persistent:
+                await self.request("thread/unsubscribe", {"threadId": tid})
+                self.thread_id = self.thread_key = None
             return answer
         except BaseException:
             await self.close()

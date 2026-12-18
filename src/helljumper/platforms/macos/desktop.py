@@ -82,7 +82,7 @@ def root_for(window):
     return app, matches[0]
 
 
-def ax_regions(window):
+def ax_regions(window, *, include_fields=False):
     app, root = root_for(window)
     x, y, w, h = window.bounds
     queue = deque([root])
@@ -97,7 +97,9 @@ def ax_regions(window):
             continue
         seen.add(node)
         role = attr(node, "AXRole")
-        if role in ("AXSecureTextField", "AXTextField", "AXTextArea"):
+        if role == "AXSecureTextField" or (
+            not include_fields and role in ("AXTextField", "AXTextArea")
+        ):
             continue
         queue.extend(attr(node, "AXChildren") or [])
         if node == root:
@@ -111,7 +113,10 @@ def ax_regions(window):
             if isinstance(value, str) and 0 < len(value) <= 200
         ]
         if not labels:
-            continue
+            if include_fields and role in ("AXTextField", "AXTextArea", "AXComboBox"):
+                labels = [role]
+            else:
+                continue
         rect = bounds(node)
         if not rect:
             continue
@@ -127,9 +132,11 @@ def label_key(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
-def press(window, app, root, node, region):
+def press(window, app, root, node, region, *, background=False):
     """Revalidate foreground, label, geometry and enabled state before one press."""
-    if not attr(app, "AXFrontmost") or attr(app, "AXFocusedWindow") != root:
+    if (not background and not attr(app, "AXFrontmost")) or attr(
+        app, "AXFocusedWindow"
+    ) != root:
         raise ValueError("Window lost focus")
     labels = [attr(node, key) for key in ("AXTitle", "AXDescription")]
     if region.text not in labels or not attr(node, "AXEnabled"):
@@ -228,6 +235,9 @@ async def locate(number, label, source="auto", execute=False, required_role=None
 
 # Only named navigation commands. No arbitrary key sequences from generated text.
 KEYS = {
+    "enter": (36, 0),
+    "select_all": (0, Q.kCGEventFlagMaskCommand),
+    "backspace": (51, 0),
     "find": (3, Q.kCGEventFlagMaskCommand),
     "location": (37, Q.kCGEventFlagMaskCommand),
     "escape": (53, 0),
@@ -239,10 +249,10 @@ KEYS = {
 }
 
 
-def require_focus(window, app, root):
+def require_focus(window, app, root, *, background=False):
     if (
         window_by_id(window.number) != window
-        or not attr(app, "AXFrontmost")
+        or (not background and not attr(app, "AXFrontmost"))
         or attr(app, "AXFocusedWindow") != root
         or not same_rect(bounds(root), window.bounds)
     ):
@@ -250,7 +260,14 @@ def require_focus(window, app, root):
 
 
 async def window_action(
-    number, *, focus=False, document=False, shortcut=None, text=None, scroll=None
+    number,
+    *,
+    focus=False,
+    document=False,
+    shortcut=None,
+    text=None,
+    scroll=None,
+    background=False,
 ):
     window = window_by_id(number)
     app, root = root_for(window)
@@ -267,13 +284,20 @@ async def window_action(
             raise RuntimeError("Application activation failed")
         if AX.AXUIElementPerformAction(root, "AXRaise"):
             raise RuntimeError("Could not raise selected window")
-        for _ in range(12):
+        for _ in range(60):
             await asyncio.sleep(0.05)
             if attr(app, "AXFrontmost") and attr(app, "AXFocusedWindow") == root:
                 break
-        require_focus(window, app, root)
+        # Activation may move a window to the active Space/display. Resolve its
+        # actual geometry again; later dispatch still requires unchanged bounds.
+        current = window_by_id(number)
+        if current.pid != window.pid:
+            raise ValueError("Window owner changed during activation")
+        window = current
+        app, root = root_for(window)
+        require_focus(window, app, root, background=background)
         return dict(report, action="focus", status="verified")
-    require_focus(window, app, root)
+    require_focus(window, app, root, background=background)
     if document:
         # Stop at outer document roots, never focus an arbitrary child frame.
         queue = deque([root])
@@ -288,11 +312,11 @@ async def window_action(
                 queue.extend(attr(node, "AXChildren") or [])
         if queue or len(matches) != 1 or attr(matches[0], "AXWindow") != root:
             raise ValueError("No unique document in the selected window")
-        require_focus(window, app, root)
+        require_focus(window, app, root, background=background)
         if AX.AXUIElementSetAttributeValue(matches[0], "AXFocused", True):
             raise RuntimeError("Cannot focus document")
         await asyncio.sleep(0.15)
-        require_focus(window, app, root)
+        require_focus(window, app, root, background=background)
         if attr(app, "AXFocusedUIElement") != matches[0]:
             raise RuntimeError("Document did not gain focus")
         return dict(report, action="focus_document", status="verified")
@@ -308,12 +332,48 @@ async def window_action(
             or not attr(field, "AXEnabled")
         ):
             raise ValueError("Expected a focused, non-secure text control")
-        require_focus(window, app, root)
+        require_focus(window, app, root, background=background)
         if attr(app, "AXFocusedUIElement") != field:
             raise ValueError("Focused field changed")
-        if AX.AXUIElementSetAttributeValue(field, "AXSelectedText", text):
-            raise RuntimeError("Text insertion unsupported. No clipboard fallback.")
-        return dict(report, action="insert")
+        if not Q.CGPreflightPostEventAccess():
+            raise PermissionError("Posting input events unavailable")
+        before = attr(field, "AXValue")
+        selection = attr(field, "AXSelectedTextRange")
+        if not isinstance(before, str) or selection is None:
+            raise ValueError("Cannot verify the focused text selection")
+        ok, selected = AX.AXValueGetValue(selection, AX.kAXValueCFRangeType, None)
+        if not ok:
+            raise ValueError("Cannot read the focused text selection")
+        encoded = before.encode("utf-16-le")
+        left, right = (
+            int(selected.location) * 2,
+            int(selected.location + selected.length) * 2,
+        )
+        expected = (encoded[:left] + text.encode("utf-16-le") + encoded[right:]).decode(
+            "utf-16-le"
+        )
+        source = Q.CGEventSourceCreate(Q.kCGEventSourceStateHIDSystemState)
+        down, up = [
+            Q.CGEventCreateKeyboardEvent(source, 0, pressed)
+            for pressed in (True, False)
+        ]
+        for event in (down, up):
+            Q.CGEventKeyboardSetUnicodeString(
+                event, len(text.encode("utf-16-le")) // 2, text
+            )
+        require_focus(window, app, root, background=background)
+        if attr(app, "AXFocusedUIElement") != field:
+            raise ValueError("Focused field changed before insertion")
+        Q.CGEventPostToPid(window.pid, down)
+        Q.CGEventPostToPid(window.pid, up)
+        for _ in range(50):
+            await asyncio.sleep(0.01)
+            require_focus(window, app, root, background=background)
+            if attr(field, "AXValue") == expected:
+                return dict(report, source="quartz", action="insert", status="verified")
+        raise RuntimeError(
+            "Keyboard input was posted but the actual field value did not match; no retry"
+        )
     if not Q.CGPreflightPostEventAccess():
         raise PermissionError("Posting input events unavailable")
     source = Q.CGEventSourceCreate(Q.kCGEventSourceStateHIDSystemState)
@@ -334,7 +394,7 @@ async def window_action(
     ]
     Q.CGEventSetFlags(down, flags)
     Q.CGEventSetFlags(up, flags)
-    require_focus(window, app, root)
+    require_focus(window, app, root, background=background)
     try:
         Q.CGEventPostToPid(window.pid, down)
         await asyncio.sleep(0.04)

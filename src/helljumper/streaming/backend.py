@@ -69,6 +69,9 @@ class Backend:
         self.closed = False
         self.fault = None
         self.reset = "session_start"
+        self.commit = 0
+        self.committed = None
+        self.updated = asyncio.Event()
 
     def scheduler(self, fps, chunk_ms):
         if self.name == MINICPM:
@@ -155,6 +158,7 @@ class Backend:
         if generation != self.command.generation:
             return
         self.stop.set()
+        self.updated.set()
         while not self.inbox.empty():
             self.inbox.get_nowait()
             self.inbox.task_done()
@@ -181,6 +185,7 @@ class Backend:
             chunk = replace(chunk, reset=None)
         if chunk.reset:
             self.engine.reset()
+        self.committed = None
         kind, raw, metrics = self.engine.update(chunk, command, stop)
         last = chunk.frames[-1]
         self.previous_chunk = (
@@ -198,6 +203,13 @@ class Backend:
             idle_frames=sum(f.idle for f in chunk.frames),
             complete=chunk.complete,
             reset=chunk.reset,
+        )
+        self.commit += 1
+        self.committed = (
+            command.generation,
+            last,
+            self.commit,
+            getattr(self.engine, "page_index", 0),
         )
         return kind, raw, metrics, start, getattr(self.engine, "last_comparison", None)
 
@@ -219,6 +231,7 @@ class Backend:
                         sealed_ns=submit,
                         event_ns=time.monotonic_ns(),
                     )
+                    self.updated.set()
                     self._event(chunk, cmd, kind, metrics, raw, comparison)
             except InterruptedError as error:
                 if not stop.is_set():
@@ -227,6 +240,7 @@ class Backend:
             except Exception as error:  # noqa: BLE001 - propagate worker errors on drain
                 self.fault = error
                 self.outbox.put_nowait(None)
+                self.updated.set()
             finally:
                 self.inbox.task_done()
 
@@ -261,6 +275,78 @@ class Backend:
 
         answer = await self.loop.run_in_executor(self.worker, branch)
         return None if stop.is_set() else answer
+
+    async def query(self, question, minimum_frame=0, *, timeout=3, limit=96):
+        """Branch from a committed visual cache. Never accept an image argument."""
+        if not isinstance(question, str) or not 0 < len(question) <= 2000:
+            raise ValueError("Invalid cache question")
+        if type(minimum_frame) is not int or minimum_frame < 0:
+            raise ValueError("Invalid minimum source frame")
+        if self.name != "efficientstream-mlx":
+            raise ValueError("The video-state service requires EfficientStream")
+        if not 0 < timeout <= 30 or not 1 <= limit <= 128:
+            raise ValueError("Invalid query budget")
+        generation, parent_stop = self.command.generation, self.stop
+        cancelled = threading.Event()
+
+        class Stop:
+            def is_set(self):
+                return parent_stop.is_set() or cancelled.is_set()
+
+        token = Stop()
+        began = time.monotonic_ns()
+
+        def branch():
+            if token.is_set():
+                raise InterruptedError("Cache question cancelled")
+            committed = self.committed
+            if (
+                not committed
+                or committed[0] != generation
+                or committed[1].frame < minimum_frame
+            ):
+                return None
+            _, frame, commit, page = committed
+            calls = self.engine.vision_calls
+            text = self.engine.stream_question(question, limit=limit, stop=token)
+            extra = self.engine.vision_calls - calls
+            if extra:
+                raise RuntimeError("Cache question unexpectedly encoded images")
+            return {
+                "generation": generation,
+                "frame": frame.frame,
+                "pts_ms": frame.pts_ms,
+                "window": frame.window,
+                "commit": commit,
+                "page": page,
+                "text": text,
+                "finish_reason": self.engine.last_answer["finish_reason"],
+                "additional_vision_calls": extra,
+                "latency_ms": (time.monotonic_ns() - began) / 1e6,
+            }
+
+        try:
+            async with asyncio.timeout(timeout):
+                while True:
+                    if self.fault:
+                        raise self.fault
+                    if self.closed or token.is_set():
+                        raise InterruptedError("Streaming generation ended")
+                    self.updated.clear()
+                    current = self.committed
+                    if (
+                        current
+                        and current[0] == generation
+                        and current[1].frame >= minimum_frame
+                    ):
+                        result = await self.loop.run_in_executor(self.worker, branch)
+                        if result is not None:
+                            if token.is_set():
+                                raise InterruptedError("Cache question cancelled")
+                            return result
+                    await self.updated.wait()
+        finally:
+            cancelled.set()
 
     async def drain(self):
         await self.inbox.join()

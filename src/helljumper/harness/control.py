@@ -389,7 +389,7 @@ class Control:
                 self.history.append(
                     {"action": reply.command, "status": acknowledged.status}
                 )
-                if acknowledged.status == "executed":
+                if acknowledged.status in ("executed", "input_posted"):
                     previous = (reply.command, current.pixels)
                     self.observations.clear()
                     self.last_update = None

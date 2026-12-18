@@ -29,6 +29,22 @@ def parser():
         "assist", help="Send a selected window to a configured visual planner"
     )
     assist.add_argument("--window", type=int, required=True)
+    assist.add_argument(
+        "--focus",
+        action="store_true",
+        help="Activate the selected window once before capture starts",
+    )
+    assist.add_argument(
+        "--background",
+        action="store_true",
+        help="Allow window-scoped AX and PID-directed input while another application is foreground",
+    )
+    assist.add_argument(
+        "--input-transport",
+        choices=("quartz", "ax"),
+        default="quartz",
+        help="Real event posting (default) or explicit accessibility actions",
+    )
     assist.add_argument("--instruction")
     assist.add_argument(
         "--voice-model",
@@ -44,8 +60,43 @@ def parser():
     assist.add_argument("--decision-model")
     assist.add_argument("--observer", choices=BACKENDS)
     assist.add_argument("--decision-provider", choices=["codex", "openai"])
-    assist.add_argument("--mode", choices=["planner", "hybrid"])
+    assist.add_argument(
+        "--mode", choices=["stream", "planner", "hybrid"], default="stream"
+    )
+    assist.add_argument(
+        "--start-only",
+        action="store_true",
+        help="Start live video and obtain the first real state-only plan, then stop before posting input",
+    )
     assist.add_argument("--max-calls", type=int)
+    assist.add_argument(
+        "--bits",
+        type=int,
+        choices=(4, 8, 16),
+        help="Explicit observer language linear precision",
+    )
+    assist.add_argument(
+        "--max-pixels",
+        type=int,
+        choices=(230400, 518400, 921600, 2073600),
+        default=230400,
+    )
+    assist.add_argument(
+        "--seconds",
+        type=float,
+        default=120,
+        help="Maximum wall time for this window session",
+    )
+    assist.add_argument(
+        "--record-model-text",
+        action="store_true",
+        help="Include actual observer text and comparison output in local logs",
+    )
+    assist.add_argument(
+        "--review-dir",
+        type=Path,
+        help="Save local decision screenshots and evidence for this session",
+    )
     assist.add_argument(
         "--execute",
         action="store_true",
