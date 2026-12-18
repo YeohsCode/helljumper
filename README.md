@@ -4,6 +4,8 @@
 
 Helljumper is an experimental desktop agent for Apple Silicon Macs. It watches one window continuously, proposes an action, then checks the screen again before acting. You can run the observer locally or pair it with a visual decision model. The default pairing is **EfficientStream‑0.8B + GPT‑6.1 Terra**.
 
+**Next observer** · [MiniCPM-o 4.5 MLX 4bit evaluation plan](docs/minicpm-plan.md). The pinned download is 6.99 GB. On OSWorld 052 the 0.8B observer produced no spontaneous reports in 136 updates. We will compare both observers against Terra alone before changing the default.
+
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 
 *The synthetic quote fixture. The page changes while the agent is watching. [Video](fixtures/quote/web/quote.mp4) · [HTML source](fixtures/quote/web/index.html)*

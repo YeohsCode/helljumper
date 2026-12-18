@@ -4,6 +4,8 @@
 
 Helljumper 是面向 Apple Silicon Mac 的实验性桌面助手。它持续观察指定窗口，提出下一步操作，并在执行前重新核对画面。可以只在本地观察，也可以启用视觉决策模型。默认组合为 **EfficientStream‑0.8B + GPT‑6.1 Terra**。
 
+**下一轮观察模型** · [MiniCPM-o 4.5 MLX 4bit 评估计划](docs/minicpm-plan.md)。固定版本下载量为 6.99 GB。052 中 0.8B 的 136 次流式更新全部静默，下一轮将对照两个观察模型与 Terra 单独决策的表现，再决定默认配置。
+
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 
 *演示输入为合成报价单，页面会在观察过程中发生变化。[视频](fixtures/quote/web/quote.mp4) · [网页源码](fixtures/quote/web/index.html)*

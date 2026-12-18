@@ -10,7 +10,7 @@ ScreenCaptureKit 回调仅向容量 3 的队列提交 CVPixelBuffer 引用与时
 
 ## 模型与上游
 
-权重清单在 [manifest.json](../src/helljumper/models/manifest.json)。每项包含固定 revision、模型卡声明的许可证、字节数和校验值。64 位十六进制是文件 SHA-256，40 位是 Git blob ID。权重不入库。EfficientStream-0.8B 标为 MIT，Qwen3.5-0.8B 标为 Apache-2.0。
+权重清单在 [manifest.json](../src/helljumper/models/manifest.json)。每项包含固定 revision、模型卡声明的许可证、字节数和校验值。64 位十六进制是文件 SHA-256，40 位是 Git blob ID。权重不入库。EfficientStream-0.8B 标为 MIT，Qwen3.5-0.8B 标为 Apache-2.0。[MiniCPM-o 4.5 MLX 4bit](minicpm-plan.md) 为 Apache-2.0 社区量化版，清单中用 `fetch_only` 标记下载阶段。
 
 [上游提交](https://github.com/ahmedheakl/EfficientStream/tree/29736383d1c05a292bd195869e10ec7159b28810) 的读取器、循环、模型、提示词、KV 和依赖文件按 SHA-256 固定。对已检出的快照执行以下两条命令可重做读取器对照。
 

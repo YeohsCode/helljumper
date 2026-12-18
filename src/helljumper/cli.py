@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .contracts import SessionConfig, UserCommand
 from .diagnostics import diagnostic
-from .models.weights import MANIFEST, verify
+from .models.weights import BACKENDS, MANIFEST, verify
 from .streaming.backend import Backend
 from .streaming.scheduler import ChunkScheduler
 from .streaming.sources import replay, synthetic, timed
@@ -128,10 +128,10 @@ def parser():
             default="等报价单加载完成，打开供应商 B 的报价。如果出现重试提示，先告诉我",
         )
         if sub is not compare:
-            sub.add_argument("--backend", choices=["mock", *MANIFEST], default="mock")
+            sub.add_argument("--backend", choices=["mock", *BACKENDS], default="mock")
         else:
-            sub.add_argument("--baseline", choices=MANIFEST, required=True)
-            sub.add_argument("--candidate", choices=MANIFEST, required=True)
+            sub.add_argument("--baseline", choices=BACKENDS, required=True)
+            sub.add_argument("--candidate", choices=BACKENDS, required=True)
     return p
 
 

@@ -64,7 +64,9 @@ def fetch(name):
             url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{file}"
 
             def part(index, file=file, size=size, url=url):
-                path = root / (f"part{index}" if index else file + ".part")
+                # A completed shard can leave ranges behind if interrupted
+                # between the atomic rename and cleanup. Never mix shards.
+                path = root / (f"{file}.part{index}" if index else file + ".part")
                 return transfer(
                     url, path, index * BLOCK, min(size, (index + 1) * BLOCK)
                 )

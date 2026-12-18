@@ -17,9 +17,11 @@ def load(name, window_ms, bits=16, max_pixels=230400, reuse_visual=False):
         if bits != 16:
             raise ValueError("Mock has no weight precision")
         return Mock()
-    from helljumper.models.weights import verify
+    from helljumper.models.weights import BACKENDS, verify
     from helljumper.platforms.macos.memory import require_headroom
 
+    if name not in BACKENDS:
+        raise ValueError(f"No streaming adapter for {name}")
     path = verify(name)
     require_headroom()
     from helljumper.models.efficientstream_mlx import Engine
