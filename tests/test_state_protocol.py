@@ -5,7 +5,8 @@ import json
 import pytest
 
 from helljumper.harness.plan import parse_plan
-from helljumper.streaming.state import condition_answer, parse_location
+from helljumper.harness.stream_control import completion_allowed
+from helljumper.streaming.state import parse_location
 
 
 def test_grounding_rejects_ambiguous_malformed_and_boolean_coordinates():
@@ -22,11 +23,17 @@ def test_grounding_rejects_ambiguous_malformed_and_boolean_coordinates():
         assert parse_location(text) is None
 
 
-def test_conditions_require_explicit_whole_answers():
-    assert condition_answer("YES.") is True
-    assert condition_answer("no") is False
-    for text in ("UNKNOWN", "probably yes", "not YES", "YES but I cannot see it"):
-        assert condition_answer(text) is None
+def test_condition_result_requires_a_fact_contract_not_a_bare_yes():
+    item = {
+        "kind": "CONFIRMED",
+        "target": "",
+        "text": "",
+        "expect": "Search button is quoted in the supplied observation",
+    }
+    assert parse_plan(json.dumps({"steps": [item]}))[0].kind == "CONFIRMED"
+    for bad in ({**item, "expect": ""}, {**item, "text": "YES"}):
+        with pytest.raises(ValueError):
+            parse_plan(json.dumps({"steps": [bad]}))
 
 
 def test_short_plans_require_targets_conditions_and_whitelisted_inputs():
@@ -56,3 +63,33 @@ def test_short_plans_require_targets_conditions_and_whitelisted_inputs():
     ):
         with pytest.raises(ValueError):
             parse_plan(json.dumps(bad))
+
+
+def test_completion_needs_posted_confirmed_input_and_no_outstanding_input_failure():
+    assert not completion_allowed([])
+    assert not completion_allowed([{"kind": "WAIT", "status": "model_confirmed"}])
+    assert not completion_allowed([{"kind": "CLICK", "status": "unavailable"}])
+    confirmed = {"kind": "TYPE", "posted": True, "status": "model_confirmed"}
+    assert completion_allowed([confirmed])
+    assert not completion_allowed(
+        [confirmed, {"kind": "CLICK", "status": "unavailable"}]
+    )
+    assert not completion_allowed(
+        [{"kind": "TYPE", "posted": True, "status": "unverified_input"}, confirmed]
+    )
+    assert not completion_allowed([{**confirmed, "posted": False}])
+
+
+def test_failure_and_success_are_separate_terminal_messages():
+    stopped = {"kind": "STOP", "target": "", "text": "Target unavailable", "expect": ""}
+    assert parse_plan(json.dumps({"steps": [stopped]}))[0].kind == "STOP"
+    with pytest.raises(ValueError):
+        parse_plan(
+            json.dumps(
+                {
+                    "steps": [
+                        {**stopped, "kind": "DONE", "expect": "input contains Paris"}
+                    ]
+                }
+            )
+        )

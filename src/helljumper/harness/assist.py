@@ -119,6 +119,8 @@ async def assist(args, emit):
     planner = Planner(config)
     if not math.isfinite(args.seconds) or args.seconds <= 0:
         raise ValueError("--seconds must be positive and finite")
+    if not 320 <= args.capture_width <= 3840:
+        raise ValueError("--capture-width must be between 320 and 3840")
     window = window_by_id(args.window)
     observer = (
         Backend(
@@ -158,7 +160,9 @@ async def assist(args, emit):
         # ScreenCaptureKit can stop callbacks on a completely still window.
         # Reopen the same filter for a fresh sample instead of stamping old pixels.
         while True:
-            async with aclosing(capture(4, args.window, max_width=1920)) as stream:
+            async with aclosing(
+                capture(4, args.window, max_width=args.capture_width)
+            ) as stream:
                 while True:
                     try:
                         frame = await asyncio.wait_for(anext(stream), 2.5 if n else 10)
@@ -293,7 +297,12 @@ async def assist(args, emit):
             from .stream_control import StreamControl
 
             active = StreamControl(
-                planner, goal, record, observer, start_only=args.start_only
+                planner,
+                goal,
+                record,
+                observer,
+                start_only=args.start_only,
+                review=review,
             )
         else:
             active = Control(planner, goal, record, observer, review)
@@ -350,6 +359,7 @@ async def assist(args, emit):
             "background": args.background,
             "window_bounds": window.bounds,
             "max_pixels": args.max_pixels,
+            "capture_width": args.capture_width,
             "provenance": execution_manifest(
                 Path(__file__).resolve().parents[3],
                 MANIFEST[config.observer] if observer else None,

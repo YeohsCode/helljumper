@@ -82,6 +82,12 @@ def parser():
         default=230400,
     )
     assist.add_argument(
+        "--capture-width",
+        type=int,
+        default=1280,
+        help="Maximum width of the actual window video frames",
+    )
+    assist.add_argument(
         "--seconds",
         type=float,
         default=120,
@@ -100,7 +106,7 @@ def parser():
     assist.add_argument(
         "--execute",
         action="store_true",
-        help="Allow supported AX actions in this window",
+        help="Allow real input through the explicitly selected transport",
     )
     commands.add_parser("windows")
     locate = commands.add_parser("locate")

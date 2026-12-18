@@ -34,4 +34,4 @@
 - Source frame, timestamp, generation and cache commit must accompany visual answers. Unknown, stale, incomplete or malformed results must remain explicitly unavailable.
 - Named targets must be grounded from the real video state. Do not substitute AX controls, OCR, guessed coordinates or an unannounced screenshot model when grounding fails.
 - A posted input is a receipt, not proof of success. Subsequent video must establish its visible result before continuing a dependent action batch.
-- The current authorization ends when step 3 starts: `--start-only` obtains the first real TravelHub plan, then stops before input. Further task execution requires a subsequent user instruction.
+- Latest authorization (2026-12-18): continue step 3 on the non-primary-display TravelHub window, including real input and subsequent video confirmation. The earlier start-only boundary is superseded.

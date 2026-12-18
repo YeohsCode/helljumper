@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 
 from ..harness.control import consistent, observation_current, wait_preview
 from ..harness.decision import Decision
+from .backend import PROBE_QUESTION
 
 
 @dataclass(frozen=True)
@@ -29,11 +30,6 @@ class StateReply:
         return asdict(self)
 
 
-def condition_answer(text):
-    value = text.strip().upper().rstrip(".!。")
-    return {"YES": True, "NO": False, "UNKNOWN": None}.get(value)
-
-
 def parse_location(text):
     """Validate model output syntax only; this does not establish correctness."""
     try:
@@ -52,14 +48,17 @@ def parse_location(text):
 
 
 class VideoState:
-    def __init__(self, backend, record, *, max_age_ms=2500):
+    def __init__(self, backend, record, *, max_age_ms=2500, judge=None):
         self.backend, self.record = backend, record
         self.max_age_ms = max_age_ms
         self.latest = None
         self.received = 0
         self.frames = deque(maxlen=128)
-        self.images = deque(maxlen=32)
+        # Four seconds at the 4 FPS capture cadence covers the 2.5 s source-age
+        # bound. Keeping older full-resolution images only consumes headroom.
+        self.images = deque(maxlen=16)
         self.changed = asyncio.Event()
+        self.judge = judge
 
     def update(self, snapshot):
         self.latest = snapshot
@@ -121,21 +120,41 @@ class VideoState:
             raise ValueError("Expected a bounded visible condition")
         if not 0 < timeout <= 30:
             raise ValueError("Condition wait must be bounded")
+        if self.judge is None:
+            self.record(
+                {
+                    "event": "condition",
+                    "status": "unavailable",
+                    "condition": condition,
+                    "reason": "no_text_evidence_judge",
+                }
+            )
+            return None
         deadline = time.monotonic() + timeout
         minimum = minimum_frame
         while time.monotonic() < deadline:
             result = await self.query(
-                "Read the current visible interface only. Is this condition visibly true: "
-                + condition
-                + "? Reply exactly YES, NO, or UNKNOWN. Do not infer success from the requested action.",
+                PROBE_QUESTION,
                 minimum_frame=minimum,
                 timeout=min(3, max(0.01, deadline - time.monotonic())),
             )
-            if result.status == "available" and condition_answer(result.answer) is True:
+            confirmed = False
+            if result.status == "available":
+                try:
+                    async with asyncio.timeout(max(0.01, deadline - time.monotonic())):
+                        confirmed = await self.judge(condition, result)
+                except TimeoutError:
+                    break
+            current = (
+                self.latest
+                and 0 <= self.latest.ms - result.pts_ms <= self.max_age_ms
+                and observation_current(result.frame, self.frames, self.latest.pixels)
+            )
+            if confirmed and current and time.monotonic() - self.received <= 1.5:
                 self.record(
                     {
                         "event": "condition",
-                        "status": "model_confirmed",
+                        "status": "text_evidence_confirmed",
                         "condition": condition,
                         "frame": result.frame,
                     }

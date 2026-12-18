@@ -32,6 +32,8 @@ async def run(args):
     report = {
         "scope": "read-only real live macOS TravelHub video/cache and real persistent text-only planner; no input or task acceptance",
         "score": None,
+        "language_linear_bits": args.bits,
+        "max_pixels": args.max_pixels,
         "accepted": False,
         "status": "starting",
         "queries": [],
@@ -51,7 +53,10 @@ async def run(args):
         "bounds": window.bounds,
     }
     backend = Backend(
-        "efficientstream-mlx", bits=4, max_pixels=args.max_pixels, bridge_ms=1500
+        "efficientstream-mlx",
+        bits=args.bits,
+        max_pixels=args.max_pixels,
+        bridge_ms=1500,
     )
     planner = Planner(Config.read(Path("helljumper.toml")))
     state = VideoState(backend, record)
@@ -72,7 +77,9 @@ async def run(args):
             number = 0
             received = 0
             while True:
-                async with aclosing(capture(4, args.window, max_width=1920)) as stream:
+                async with aclosing(
+                    capture(4, args.window, max_width=args.capture_width)
+                ) as stream:
                     while True:
                         try:
                             frame = await asyncio.wait_for(
@@ -121,10 +128,6 @@ async def run(args):
                     report["location"] = bool(
                         await state.locate("the destination search input field")
                     )
-                    condition = await state.wait(
-                        "the TravelHub brand name is visible", timeout=6
-                    )
-                    report["wait_result"] = condition.record() if condition else None
                     for turn in range(2):
                         reply = await state.query(
                             "Quote one prominent current page label or modal title.",
@@ -169,6 +172,42 @@ async def run(args):
                         )
                     if any(p["transport"]["image_inputs"] != 0 for p in plans):
                         raise RuntimeError("State-only planner received an image")
+                    report["condition_checks"] = []
+
+                    async def judge(condition, evidence):
+                        steps, raw = await plan_state(
+                            planner,
+                            {
+                                "request_type": "verify_condition",
+                                "condition": condition,
+                                "video_state": evidence.record(),
+                            },
+                            "video-state-check:1",
+                        )
+                        row = {
+                            "condition": condition,
+                            "evidence": evidence.record(),
+                            "raw": raw,
+                            "confirmed": steps[0].kind == "CONFIRMED",
+                            "transport": dict(planner.session.last_call),
+                        }
+                        report["condition_checks"].append(row)
+                        record({"event": "condition_judgment", **row})
+                        return row["confirmed"]
+
+                    state.judge = judge
+                    for condition in (
+                        "the search controls include a Search button",
+                        "the destination input field contains Paris",
+                    ):
+                        answer = await state.wait(condition, timeout=6)
+                        record(
+                            {
+                                "event": "condition_wait_result",
+                                "condition": condition,
+                                "result": answer.record() if answer else None,
+                            }
+                        )
                     report["status"] = "executed_read_only_integration"
             finally:
                 for worker in workers:
@@ -206,5 +245,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--max-pixels", type=int, choices=(230400, 518400), default=230400
     )
+    parser.add_argument("--bits", type=int, choices=(4, 8, 16), default=4)
+    parser.add_argument("--capture-width", type=int, default=1280)
     args = parser.parse_args()
     raise SystemExit(0 if asyncio.run(run(args)) else 2)

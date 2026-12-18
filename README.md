@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Experimental; no completed desktop-task acceptance.** Current work targets real macOS usability and latency; OSWorld scores are comparison references. The new state-only path has passed a real read-only TravelHub video/cache and persistent-planner integration check. Target grounding has not passed. See the [current implementation and evidence](docs/video-state-macos-2026-12-18.md).
+**Experimental; no completed desktop-task acceptance.** Current work targets real macOS usability and latency; OSWorld scores are comparison references. The new state-only path has passed a real read-only TravelHub video/cache and persistent-planner integration check. Target grounding has not passed. See the [current implementation](docs/video-state-macos-2026-12-18.md) and [failed live step-three result and fixes](docs/travelhub-step3-2026-12-18.md).
 
 Helljumper is an experimental desktop agent for Apple Silicon Macs. Its native `assist` path continuously sends one selected window to **EfficientStream‑0.8B** and queries the committed visual cache. **GPT‑6.1 Terra** maintains a task conversation and receives state text and action receipts, without screenshots. Cache reads do not encode additional images. Real input effects must be confirmed by subsequent video.
 

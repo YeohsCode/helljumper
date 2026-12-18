@@ -1,0 +1,34 @@
+{
+  "scope": "post-run assessment of actual TravelHub run; original model event is retained as erroneous evidence",
+  "status": "failed_before_input_with_false_model_completion",
+  "score": null,
+  "completed": false,
+  "source_sha256": "b65ea68614fa6fa5cc62a00997c655f572cbc998f995eb474ad7c82db6bbf5b1",
+  "posted_inputs": 0,
+  "grounding_results": [
+    {
+      "event": "locate",
+      "target": "Where are you going? 输入框",
+      "status": "unavailable",
+      "frame": 17
+    },
+    {
+      "event": "locate",
+      "target": "搜索框下方、蓝色促销横幅上方的目的地输入框",
+      "status": "unavailable",
+      "frame": 55
+    }
+  ],
+  "false_completion_events": [
+    {
+      "event": "model_confirmed_completion"
+    }
+  ],
+  "manual_visual_assessment": {
+    "source_frame": 80,
+    "screenshot": ".local/macos-reviews/travelhub-step3-01/004-plan-80.png",
+    "sha256": "bc05eaf30faa30ac495de46c27f50948629e52afb1947711bb2a0910b6d09cf1",
+    "observed": "TravelHub homepage; destination field displays placeholder Where are you going?; no Paris suggestion menu or selection is visible."
+  },
+  "cause": "Malformed grounding prevented all inputs; bare YES cache answers falsely affirmed a goal-containing condition. The completion event does not establish success."
+}
