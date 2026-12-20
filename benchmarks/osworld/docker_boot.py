@@ -44,10 +44,15 @@ def local_docker():
         raise ValueError("Use a local Docker socket")
     if os.getenv("DOCKER_CONTEXT"):
         raise ValueError("Unset DOCKER_CONTEXT and use a local Docker socket")
-    if not os.getenv("DOCKER_HOST") and not docker(
-        "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"
-    ).startswith("unix://"):
-        raise ValueError("Docker context is not local")
+    if not os.getenv("DOCKER_HOST"):
+        endpoint = docker(
+            "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"
+        )
+        if not endpoint.startswith("unix://"):
+            raise ValueError("Docker context is not local")
+        # docker-py does not read the CLI's selected context. Both must use
+        # the same verified local socket when the real provider is created.
+        os.environ["DOCKER_HOST"] = endpoint
 
 
 def start(image, disk, ports=(5000,), size="32G"):
@@ -228,6 +233,15 @@ def configure_mac_provider(env_module, image, *, use_display=False):
     factory = env_module.create_vm_manager_and_provider
 
     class MacDockerProvider(DockerProvider):
+        def assert_alive(self):
+            state = json.loads(
+                docker("inspect", "--format", "{{json .State}}", self.container)
+            )
+            if not state["Running"]:
+                raise RuntimeError(
+                    f"Docker guest exited; stopping setup retries: {state}"
+                )
+
         def start_emulator(self, path_to_vm, headless, os_type):
             if os_type.lower() != "ubuntu":
                 raise ValueError("This runtime expects the Ubuntu 2.1 image")

@@ -6,7 +6,7 @@
 
 Helljumper is an experimental desktop agent for Apple Silicon Macs. Its native `assist` path continuously sends one selected window to **EfficientStream‑0.8B** and queries the committed visual cache. **GPT‑6.1 Terra** maintains a task conversation and receives state text and action receipts, without screenshots. Cache reads do not encode additional images. Real input effects must be confirmed by subsequent video.
 
-The checkpoint is pinned and verified. Successful current diagnostics explicitly use language linear INT4; BF16 remains the default when no precision is specified. No model or screenshot fallback is used in state-only mode.
+The checkpoint is pinned and verified. On a 24 GB Mac, `--bits 4 --compact` enables INT4 language linear layers and an INT8 shared input embedding/output projection in `watch`, `bench replay` and `assist`. BF16 remains the default. See the [runtime results, semantic errors and reproduction commands](docs/efficientstream-runtime-2026-12-20.md). No model or screenshot fallback is used in state-only mode.
 
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 

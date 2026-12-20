@@ -1,11 +1,24 @@
 import asyncio
 from types import SimpleNamespace
 
+import pytest
 from PIL import Image
 
 from helljumper.harness.control import Control, Snapshot
 from helljumper.harness.decision import Config, Decision
 from helljumper.streaming.backend import Backend
+
+
+def test_compact_precision_never_selected_implicitly():
+    assert not Backend("efficientstream-mlx", bits=4).compact
+    assert Backend("efficientstream-mlx", bits=4, compact=True).bits == 4
+    for name, bits in [
+        ("efficientstream-mlx", None),
+        ("efficientstream-mlx", 8),
+        ("qwen-frame", 4),
+    ]:
+        with pytest.raises(ValueError, match="Compact mode"):
+            Backend(name, bits=bits, compact=True)
 
 
 def test_model_override_and_silent_stream(tmp_path):

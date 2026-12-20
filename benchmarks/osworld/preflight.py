@@ -15,7 +15,7 @@ from helljumper.provenance import execution_manifest
 from .prepare import DEFAULT, PIN, digest, inputs, verify_streaming_assets, verify_tasks
 
 
-def inspect(root, task, backend="efficientstream-mlx"):
+def inspect(root, task, backend="efficientstream-mlx", runtime_path=None):
     report = {
         "scope": "actual environment preflight; no inference or task evaluation",
         "release": PIN,
@@ -90,7 +90,8 @@ def inspect(root, task, backend="efficientstream-mlx"):
             [
                 sys.executable,
                 "-c",
-                "import desktop_env.desktop_env; import task_loader",
+                "import sys; sys.path.insert(0, sys.argv[1]); import desktop_env.desktop_env; import task_loader; from desktop_env.providers.docker.manager import DockerVMManager; from desktop_env.providers.docker.provider import DockerProvider",
+                str(runtime_path or root),
             ],
             cwd=root,
             capture_output=True,
@@ -102,6 +103,7 @@ def inspect(root, task, backend="efficientstream-mlx"):
             raise RuntimeError(result.stderr[-2000:])
         return {
             "python": sys.executable,
+            "runtime": str(runtime_path or root),
             "imports": "actual OSWorld runtime modules imported",
         }
 
@@ -152,9 +154,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=DEFAULT)
     parser.add_argument("--task", default="052")
+    parser.add_argument(
+        "--runtime", type=Path, help="Actual import overlay passed to the OSWorld host"
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    report = inspect(args.root.resolve(), args.task)
+    report = inspect(
+        args.root.resolve(),
+        args.task,
+        runtime_path=args.runtime.resolve() if args.runtime else None,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(

@@ -70,6 +70,11 @@ def parser():
     )
     assist.add_argument("--max-calls", type=int)
     assist.add_argument(
+        "--compact",
+        action="store_true",
+        help="Use INT8 tied embeddings with EfficientStream --bits 4",
+    )
+    assist.add_argument(
         "--bits",
         type=int,
         choices=(4, 8, 16),
@@ -171,6 +176,11 @@ def parser():
                 help="Offline sequential playback without clock pacing",
             )
         sub.add_argument("--bits", type=int, choices=(16, 8, 4))
+        sub.add_argument(
+            "--compact",
+            action="store_true",
+            help="Use INT8 tied embeddings with EfficientStream --bits 4",
+        )
         sub.add_argument("--reuse-visual", action="store_true")
         sub.add_argument(
             "--max-pixels",
@@ -226,7 +236,11 @@ async def run(args, name):
             synthetic(args.seed) if args.fixture else replay(args.video), fast
         )
     backend = Backend(
-        name, bits=args.bits, max_pixels=args.max_pixels, reuse_visual=args.reuse_visual
+        name,
+        bits=args.bits,
+        max_pixels=args.max_pixels,
+        reuse_visual=args.reuse_visual,
+        compact=args.compact,
     )
     config = SessionConfig(uuid.uuid4().hex)
     await backend.start(config)
@@ -310,6 +324,7 @@ async def run(args, name):
         * (1 if sys.platform == "darwin" else 1024),
         "revision": MANIFEST.get(name, {}).get("revision"),
         "language_linear_bits": backend.bits,
+        "compact": backend.compact,
         "actions": 0,
     }
 

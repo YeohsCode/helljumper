@@ -6,7 +6,7 @@
 
 原生 `assist` 默认将指定窗口的连续视频交给 **EfficientStream‑0.8B**，从已提交的流式缓存中回答问题。**GPT‑6.1 Terra** 使用持续任务会话，只接收状态文字和操作回执，不接收截图。缓存追问不额外编码图片；真实键鼠输入的效果必须由后续视频确认。
 
-权重固定版本并校验。本轮成功诊断显式采用语言线性层 INT4；不指定精度时仍默认 BF16。状态模式没有模型或截图兜底。
+权重固定版本并校验。24 GB Mac 可显式使用 `--bits 4 --compact`（语言线性层 INT4，共用的输入词表和输出投影 INT8），支持 `watch`、`bench replay` 和 `assist`。不指定精度时仍默认 BF16。见[真实运行数据、语义误报和复现命令](docs/efficientstream-runtime-2026-12-20.md)。状态模式没有模型或截图兜底。
 
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 

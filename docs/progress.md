@@ -1,66 +1,48 @@
-# Helljumper 进度 · 2026-12-18
+# Helljumper 项目进度 · 2026-12-20
 
-> 最新：优先 EfficientStream，新增 pair-compare v3、历史观察分类、运行溯源和延迟边界记录。052 原站点截图已执行 INT4 缓存诊断，官方 Ubuntu 任务仍未重跑；详情面板仍有供应商误读。见 [EfficientStream 修复与实际结果](efficientstream-repair-2026-12-18.md)。下方为早先记录。
+**EfficientStream 已能在 24 GB M4 Pro 上持续推理并参与 TravelHub 实时测试。尚未证明它能让桌面操作更快或更准。** 当前最明确的提速来自本地像素跟踪：在一个固定任务里省去了两次远程视觉请求。
 
-> 本文下方为远端 b4d5efb 的历史进度。迁移后新增缓存策略 `text_anchor_model_compare_commit_v2`，尚未通过真实模型复验。当前本机 EfficientStream 加载被实际内存压力检查拦截，MiniCPM checkpoint 缺失。工程检查不代表模型、动作或 OSWorld 验收。详见 [审计记录](audit-2026-12-18.md)。
+目标是在 macOS 上更快、更可靠地完成真实操作。优先看任务成功率、错误操作、耗时和成本，OSWorld 官方成绩只作参考。
 
-## 当前状态
+## 已验证的结果
 
-默认组合为 MiniCPM-o 4.5 MLX 4bit + GPT‑6.1 Terra。Mac 助手、OSWorld 混合模式和报价单演示已切换。EfficientStream‑0.8B 保留为历史对照。5 秒报价单回放中，MiniCPM 编码了全部 5 个采样帧，读出“加载中”变为“已加载”。
+| 问题 | 实测结果 | 结论与限制 |
+|---|---|---|
+| 小模型能否跑起来？ | `--bits 4 --compact` 保持语言线性层 INT4，将共享词表和输出投影改为 INT8。同一段 120 帧录屏的 MLX 峰值从 1,628 降至 1,388 MB。另一次 130 秒回放处理 462 帧、231 次更新，零丢帧。 | 之前 5 次并行实验因 macOS 内存压力等级 2 中止。紧凑模式下 3 次冷启动均跑完，内存保护未放宽。机器负载不同，仍需验证长期稳定性。 |
+| 缓存能否直接回答问题？ | 3 轮共 9 次查询，额外图像编码为 0，查询中位数 262 ms。输入和选择后都读出 Paris；空框时 3 次都返回占位文字，未按要求答 `EMPTY`。 | 可以复用缓存，但回答可能错误。130 秒回放中的 231 次原生输出全部为 `Silence`，缓存刷新不代表主动报告了变化。 |
+| 加入 EfficientStream 能否加速？ | 保持每轮 4 次视觉请求、2 次文字规划，三对实验中，像素组平均 22.68 秒，增加观察器后 22.94 秒。观察组 9 次动作后均由像素变化先唤醒。 | 未观察到额外唤醒收益。这组实验固定了请求数，无法验证替代远程调用的收益。 |
+| 能否用它替代远程语义判断？ | 同一批 13 个检查点，Terra 严格命中 13 个，EfficientStream 原词表和紧凑词表均命中 6 个。7 个无弹窗画面中有 5 个被误报为阻挡，另 2 个答案带了额外解释。 | 暂不让它独立决定点击、阻断或完成。6 个有遮挡的样本来自同一个移动弹窗，不能当作 6 个独立任务。 |
 
-## OSWorld 2.1 第 052 题
+## 1.74 倍从何而来
 
-| 组合 | 6 次上限 · 得分 / 用时 | 16 次上限 · 得分 / 用时 |
-|---|---:|---:|
-| Terra | 0 / 75.42 秒 | 0 / 237.39 秒 |
-| MiniCPM + Terra | 0 / 103.12 秒 | 0 / 215.22 秒 |
-| EfficientStream + Terra | 0 / 84.54 秒 | 0 / 304.24 秒 |
+另一组三对交错实验只做一件事：在 TravelHub 聚焦目的地、输入 Paris、选择匹配项，再检查菜单关闭且文字保留。**两组均未启用 EfficientStream。**
 
-[6 次对照](../benchmarks/osworld/052-minicpm-6.json)中，MiniCPM 发出 4 条变化报告，送达 0 条。等待当前页面的报告和追问现在共用 2.5 秒，追问期间切页会丢弃旧回答并等候新报告。[16 次对照](../benchmarks/osworld/052-minicpm-16.json)中，Terra 收到了 2 条首帧或变化报告和 6 条追问回答。MiniCPM 组的 10 次动作因画面改变被拦截。详见[请求帧与回复帧对比](minicpm-plan.md)。
+- 基线：4 次远程视觉检测 + 2 次文字规划，平均 **23.476 秒**。
+- 复用：保留首次定位和输入后的候选识别；用焦点边框、光标变化和后续画面校验替代另外 2 次视觉检测。文字规划仍为 2 次，平均 **13.492 秒**。
 
-来宾显示器休眠导致一次无效运行，保留本地日志并重新启动来宾完成评分。评测入口已增加来宾防休眠和任务启动前的画面检查。GNOME 服务启动较慢时在现有超时内重试。
+`23.476 ÷ 13.492 ≈ 1.74`，即用时减少 **42.5%**，平均总 token 减少 **35.7%**。两组各 3 次可见终态都正确。规则依赖同一页面的布局、光标和背景，存在过拟合风险，不能外推到不同表单、应用或整个 macOS 桌面。
 
-## 下一步
+**实现边界：** 原生 `assist --mode stream` 使用连续窗口视频、已提交的 EfficientStream 缓存和持续的纯文字 Terra 规划会话。上述浏览器实验使用 TravelHub 独立兼容构建、内置浏览器后台页、独立 Terra 视觉定位器和本地跟踪。紧凑模式的实时实验中，缓存读值只作独立核对。原生路径的目标定位和端到端操作仍待验收。
 
-1. 记录从截图、模型回复、动作发出到界面反馈的时间，分离决策延迟和来宾执行延迟。
-2. 用已保存的帧对评估移动目标跟踪，量化位置误差和误匹配。目标不可确认时继续拦截。
-3. 让持续动画期间仍然有效的观察可被决策层使用，保留切页后旧内容立即失效的规则。
+## 下一步计划（按优先级）
 
-## 切换前的 EfficientStream 与 Terra 对照
+1. **先验证可重复运行。** 在日常应用并行运行时重复冷启动和长视频测试。记录系统压力、MLX 峰值、丢帧、缓存年龄、启动失败和中断。保留失败轮次，区分加载、推理、缓存查询和远程等待。
+2. **定位语义误报。** 将“是否有阻挡弹窗”“显示了什么文字”“是否已输入值”分成三道题。固定测试集后分别调整问题、分辨率和历史窗口，比较误报、漏报、拒答和延迟。用未参与调试的页面、弹窗和录屏复验，避免相邻帧跨集。
+3. **测量真正省下的远程请求。** 固定规划器与定位器，对比纯像素跟踪、增加 EfficientStream 旁路观察、由缓存替代一项明确的远程判断。先离线评估，未知、过期或矛盾证据停止执行。统计所有尝试的成功率、误点、假完成、耗时、请求数和 token。
+4. **再决定是否接入原生执行。** 只有在新任务上不增加误点或假完成，且能重复节省时间或请求时，才把对应能力接入 `assist`。在 Mac 副屏的真实窗口验证移动、遮挡、输入和后续视频确认。
 
-[052 画面变化唤醒对照](../benchmarks/osworld/052-terra-wake.json)已完成。两个模式各等 1 次、执行 3 次点击、得 0 分。两组都在 6 次调用后结束。6 对画面的本地回放查出 2 条旧观察，采集端已增加即时失效检查。
+## 参考与复现
 
-[052 同预算对照](../benchmarks/osworld/052-terra-paired.json)已完成。两组各调用 GPT‑6.1 Terra 6 次，得分均为 0。单独决策组执行 1 次点击，混合组 6 次均等待。混合组每次都拿到了视频缓存追问文字，主动报告仍为 0。两组的决策中位耗时分别为 6.799 和 5.817 秒。
+- [EfficientStream 运行、权重校验、缓存问答与语义对照](efficientstream-runtime-2026-12-20.md) · [固定模型清单](../src/helljumper/models/manifest.json)
+- [TravelHub 变化检测、移动跟踪与观察器对照](travelhub-abc-2026-12-20.md) · [两次视觉请求实验与失败记录](travelhub-reuse-2026-12-20.md)
+- [原生视频状态链路](video-state-macos-2026-12-18.md) · [原生定位失败与假完成修复](travelhub-step3-2026-12-18.md)
+- [Computer Use 延迟分析](computer-use-latency-2026-12-18.md) · [Skydive、AnyDive、Freefall 与 EfficientStream 架构核对](streaming-architecture-audit-2026-12-18.md)
+- [历史进度与 OSWorld 对照](progress-2026-12-18.md) · [OSWorld 环境记录](osworld-environment-2026-12-18.md)
 
-当时的[混合模式](decision.md)由 EfficientStream‑0.8B 观察，GPT‑6.1 Terra 决策。[OSWorld 052 实跑](../benchmarks/osworld/052-hybrid.json)中，Terra 给出 1 次等待和 5 次点击。3 次点击在复核时画面已经变化，主机执行 2 次。170.84 秒后达到本轮 6 次调用上限，官方得分 0。0.8B 编码 538 帧，269 次更新全部静默。每次决策都有原图，均无观察文本。实跑后增加了静默时仍可用的观察时间和刷新记录。
+本机可在仓库根目录执行以下命令复跑真实录像，无需启动浏览器或虚拟机。`runs/` 不随 Git 分发；其他机器需准备已校验的模型和本地视频。
 
-## 本地模型结果
-
-**本地 0.8B 能持续接收画面，主动操作没有达到验收目标。** 在报价单窗口中，60 个需要点击的任务均未发出点击。事件 F1 目标为 0.90，简单任务成功率目标为 90%。
-
-| 实验 | 实测结果 |
-|---|---|
-| [网页流式缓存对照](../benchmarks/quote-cache-paired.jsonl) | 同一段 50 帧画面，保留旧画面时末尾误答加载中，刷新后答已加载。两组都在第 7 片主动报告变化。[实时网页](../benchmarks/quote-cache-live.jsonl)追问答出已加载、蓝色、可用 |
-| [ScreenCaptureKit 连续推理](../benchmarks/vision/README.md) | 同一代码运行 150 条。打开 0/30，改口 0/30，重试 2/30，取消和保持加载各 30/30 |
-| [Qwen3.5-0.8B 单帧](../benchmarks/streaming/summary.json) | 权重已校验。相同画面下 245 次均回答 READY，10 次事件全部漏检，误报 8 次，F1 为 0 |
-| [8 个场景的状态识别](../benchmarks/streaming/README.md) | BF16、INT8、INT4 的 F1 分别为 0.267、0.267、0.333，各漏掉 8/10 次事件 |
-| [动态画面 5 Hz](../benchmarks/cadence/README.md) | [刷新改动前的三轮长测](../benchmarks/cadence/full-v1/README.md)共编码 18000 帧，复用与丢片均为 0，更新 P95 分别为 191.2、193.3 和 195.8 ms |
-| [中文文字和控件](../benchmarks/streaming/README.md#中文文字与控件) | 三档分辨率、三档字号、三种图像处理、两种控件共 54 组。点命中和完整状态变化识别均为 0/54 |
-| [OSWorld 2.1](../benchmarks/osworld/README.md) | 6 份代码通过校验。流式组已跑 052、068、101，均得 0 分。[052 对照](../benchmarks/osworld/052-paired.json)单帧组点击 30 次后超时 |
-
-[Skydive 与 Freefall 架构对照](skydive-freefall.md) · [101 逐片证据](../benchmarks/osworld/101-trace.json)
-
-## 工程改动
-
-- [视频后端](../src/helljumper/models/efficientstream_mlx.py)在当前轮写入回复尾部和结束标记，再计算整轮 KV 长度。默认逐帧编码，单列复用帧、排队与丢片。[两次 46 片回放](../benchmarks/cadence/repaired/kv.jsonl)各触发 4 次淘汰。
-- [报价单批测](../fixtures/quote/batch.py)连续采集窗口并调用流式后端。模型输出报价编号和按钮位置。应用按预测点派发点击，评分脚本离线核对目标和时序。代码版本、协议或权重混用会中止评分。
-- [OSWorld 主机](../benchmarks/osworld/host.py)接入 QEMU 直接读屏、WebSocket 和截图轮询，支持键盘、快捷键、右键、双击和拖拽。滚动和提交不比较整张截图，动作被拒绝时记录原因。[比较器](../benchmarks/osworld/compare.py)允许跨入口配对。
-- [P2 单窗口命令](desktop.md)支持 AX、OCR、聚焦、翻页、快捷键和选区输入。[测试](../tests)覆盖流式淘汰、视觉定位、macOS 像素解包、AppKit 点击、OSWorld 主机与评分。
-
-## 进展与后续安排
-
-1. [单帧与视频窗口对照](../benchmarks/vision/paired.json)已完成 150 对，双方都没有发出点击。流式模型 33 次提前报告详情，27 次只等待或静默。单帧模型 60 次都在等待。两组均未提出打开动作。
-2. [原计划第六节](INIT.md#6-性能实验和决策)的 [24 轮长测](../benchmarks/cadence/full-v1/README.md)已完成。5 Hz 的三轮均达标，100 ms 更新预算未达标。
-3. 将语义漏报、动作格式和坐标错误分开处理。在相同任务上对照纯视觉与系统 OCR、AX 辅助模式。
-4. [Mac 上的 OSWorld 环境](../benchmarks/osworld/README.md)已下载并校验 14.89 GB 的官方系统盘归档。[实测记录](../benchmarks/osworld/mac-docker-display.json)显示，Ubuntu 桌面已启动，QEMU 直接读屏实收 3.89 FPS。EfficientStream 编码了全部 20 帧，10 次更新中 9 次沿用上下文。官方控制器发出快捷键后，回传画面出现终端窗口。题库和素材库已获授权。首轮 052 使用官方 TravelHub，主机采集 271 帧，模型编码 228 帧，产生 114 次回复，113 次格式无效，最后一次提交 DONE。
-5. 8 GB 和 16 GB 办公负载测试需要对应实机，当前设备为 64 GiB M4 Pro。
+```sh
+.venv/bin/helljumper bench replay --backend efficientstream-mlx --bits 4 --compact \
+  --video runs/efficientstream-runtime/live-02.mkv --fps 4 --chunk-ms 500 --fast \
+  --instruction 'Observe the visible interface without predicting future actions.'
+```

@@ -188,7 +188,9 @@ async def read(reader):
     return json.loads(line)
 
 
-async def play(env, reader, pipe, generation, budget, trace, stream=None):
+async def play(
+    env, reader, pipe, generation, budget, trace, stream=None, frame_dir=None
+):
     frames = deque(maxlen=8)
     count = responses = steps = acknowledged = 0
     ack_status = ""
@@ -201,6 +203,8 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
     if await asyncio.wait_for(read(reader), 20) != {"ready": True}:
         raise ValueError("Expected ready")
     stop = asyncio.Event()
+    if frame_dir:
+        frame_dir.mkdir(mode=0o700)
 
     async def capture():
         nonlocal count
@@ -263,6 +267,20 @@ async def play(env, reader, pipe, generation, budget, trace, stream=None):
                 "ms": round((tick - start) * 1000),
                 "bytes": len(data),
             }
+            if frame_dir:
+                name = f"{count:06}.png"
+                (frame_dir / name).write_bytes(data)
+                with (frame_dir / "frames.jsonl").open("a") as manifest:
+                    manifest.write(
+                        json.dumps(
+                            {
+                                **header,
+                                "path": name,
+                                "sha256": hashlib.sha256(data).hexdigest(),
+                            }
+                        )
+                        + "\n"
+                    )
             await asyncio.to_thread(send, pipe, header, data)
             if stream is None:
                 await asyncio.sleep(max(0, tick + 1 / FPS - time.monotonic()))
@@ -421,21 +439,37 @@ async def run(args, pipe):
             from .docker_boot import check_frame, configure_mac_provider
         else:
             from docker_boot import check_frame, configure_mac_provider
-        configure_mac_provider(
-            env_module, image["runtime_image"], use_display=args.capture == "display"
-        )
+        if args.provider == "mac-qemu":
+            from benchmarks.osworld.native_qemu import configure_native_provider
+
+            configure_native_provider(env_module, out / "native")
+        else:
+            configure_mac_provider(
+                env_module,
+                image["runtime_image"],
+                use_display=args.capture == "display",
+            )
 
     class LocalDesktop(env_module.DesktopEnv):
         def _start_emulator(self):
             # reset() replaces both controllers on every setup retry.
             super()._start_emulator()
             try:
+                if hasattr(self.provider, "assert_alive"):
+                    self.setup_controller.assert_guest_alive = (
+                        self.provider.assert_alive
+                    )
                 if args.capture == "display":
                     self.controller.get_screenshot = (
                         self.provider.display.get_screenshot
                     )
                 if args.local_site_port:
-                    forward_site(self, args.task, args.local_site_port)
+                    forward_site(
+                        self,
+                        args.task,
+                        args.local_site_port,
+                        native=args.provider == "mac-qemu",
+                    )
             except BaseException:
                 self.close()
                 raise
@@ -454,6 +488,12 @@ async def run(args, pipe):
         "episodes": [],
         "host_provenance": code_provenance,
         "agent_provenance": hello.get("provenance"),
+        "runtime_code_sha256": {
+            str(p.relative_to(runtime)): digest(p)
+            for p in sorted(runtime.rglob("*.py"))
+        }
+        if runtime
+        else None,
         "task_sha256": tasks,
         "evaluator_sha256": {
             str(p.relative_to(root)): digest(p)
@@ -483,24 +523,71 @@ async def run(args, pipe):
             cache_dir=str(path / "cache"),
             volume_size=task.get("volume_size"),
         )
+        phase = "setup"
         try:
             await asyncio.to_thread(env.reset, task_config=task)
             if not env.instruction:
                 raise ValueError("Missing task instruction")
+            if args.record_frames:
+                (path / "initial.png").write_bytes(
+                    await asyncio.to_thread(env.controller.get_screenshot)
+                )
+            if args.memory_settle_seconds:
+                from helljumper.platforms.macos.memory import snapshot
+
+                deadline = time.monotonic() + args.memory_settle_seconds
+                stable = None
+                samples = []
+                while True:
+                    memory = await asyncio.to_thread(snapshot)
+                    now = time.monotonic()
+                    samples.append({"monotonic": now, **memory.__dict__})
+                    (path / "memory-readiness.json").write_text(
+                        json.dumps(samples, indent=2) + "\n"
+                    )
+                    if memory.allows(reserve=0):
+                        stable = now if stable is None else stable
+                        if now - stable >= 5:
+                            break
+                    else:
+                        stable = None
+                    if now >= deadline:
+                        raise RuntimeError(
+                            "Memory did not meet the unchanged inference guard for five seconds before episode"
+                        )
+                    await asyncio.sleep(1)
             if sys.platform == "darwin" and args.capture == "display":
                 # Setup can outlast the guest idle timer even after a valid boot.
                 # Reject an inactive display before spending any planner calls.
                 check_frame(await asyncio.to_thread(env.controller.get_screenshot))
             with (path / "actions.jsonl").open("x", buffering=1) as trace:
+                phase = "episode"
+                frame_dir = path / "frames" if args.record_frames else None
                 if args.capture == "websocket":
                     with env.controller.open_stream(
                         fps=FPS, image_format="png", queue_size=1
                     ) as stream:
                         row = await play(
-                            env, reader, pipe, generation, budget, trace, stream
+                            env,
+                            reader,
+                            pipe,
+                            generation,
+                            budget,
+                            trace,
+                            stream,
+                            frame_dir,
                         )
                 else:
-                    row = await play(env, reader, pipe, generation, budget, trace)
+                    row = await play(
+                        env,
+                        reader,
+                        pipe,
+                        generation,
+                        budget,
+                        trace,
+                        frame_dir=frame_dir,
+                    )
+            phase = "evaluation"
             result = await asyncio.to_thread(env.evaluate)
             score = float(result["score"] if isinstance(result, dict) else result)
             if not 0 <= score <= 1:
@@ -516,8 +603,12 @@ async def run(args, pipe):
                 snapshot=image["artifact_sha256"],
                 instruction_sha256=hashlib.sha256(env.instruction.encode()).hexdigest(),
                 environment={
-                    "runtime": image["runtime_image"],
-                    "provider_mode": "mac-docker-tcg"
+                    "runtime": env.provider.display.identity
+                    if args.provider == "mac-qemu"
+                    else image["runtime_image"],
+                    "provider_mode": "mac-native-qemu-tcg"
+                    if args.provider == "mac-qemu"
+                    else "mac-docker-tcg"
                     if sys.platform == "darwin"
                     else "upstream-docker",
                     "size": SIZE,
@@ -549,6 +640,19 @@ async def run(args, pipe):
             temp = out / "run.tmp"
             temp.write_text(json.dumps(report, indent=2) + "\n")
             temp.replace(out / "run.json")
+        except BaseException as error:
+            failure = {
+                "status": "environment_or_agent_failure",
+                "phase": phase,
+                "task_id": key,
+                "score": None,
+                "error": f"{type(error).__name__}: {error}",
+                "provider": args.provider,
+            }
+            (path / "failure.json").write_text(json.dumps(failure, indent=2) + "\n")
+            report["episodes"].append(failure)
+            (out / "run.json").write_text(json.dumps(report, indent=2) + "\n")
+            raise
         finally:
             env.close()
     send(pipe, {"kind": "end"})
@@ -560,6 +664,7 @@ if __name__ == "__main__":
     parser.add_argument("--local-site-port", type=int)
     parser.add_argument("--task", help="Run a single pinned streaming task")
     parser.add_argument("--runtime", type=Path, help="Local desktop_env import overlay")
+    parser.add_argument("--provider", choices=("docker", "mac-qemu"), default="docker")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
         "--environment", required=True, help="Stable host and network profile ID"
@@ -569,7 +674,24 @@ if __name__ == "__main__":
     )
     parser.add_argument("--steps", type=int, default=200)
     parser.add_argument("--seconds", type=int, default=900)
+    parser.add_argument(
+        "--record-frames",
+        action="store_true",
+        help="Save actual received guest frames and their timing/checksums locally",
+    )
+    parser.add_argument(
+        "--memory-settle-seconds",
+        type=int,
+        default=0,
+        help="Bounded pre-episode wait for five seconds under the unchanged macOS memory guard",
+    )
     args = parser.parse_args()
+    if args.provider == "mac-qemu" and sys.platform != "darwin":
+        parser.error("mac-qemu requires macOS")
+    if args.memory_settle_seconds < 0 or (
+        args.memory_settle_seconds and sys.platform != "darwin"
+    ):
+        parser.error("Memory readiness wait requires macOS and a nonnegative limit")
     if args.capture == "display" and sys.platform != "darwin":
         parser.error("Display capture requires the local macOS Docker provider")
     if min(args.seconds, args.steps) <= 0:

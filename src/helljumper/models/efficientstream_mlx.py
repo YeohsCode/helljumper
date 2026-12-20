@@ -54,6 +54,7 @@ class Engine:
         max_pixels=230400,
         reuse_visual=False,
         refresh_pages=True,
+        compact=False,
     ):
         self.streaming = name == "efficientstream-mlx"
         self.refresh_pages = refresh_pages
@@ -64,22 +65,43 @@ class Engine:
         self.tok = Tokenizer.from_file(str(path / "tokenizer.json"))
         require_headroom(reserve=load_budget)
         mx.set_cache_limit(32 * 1024**2)
-        self.model = load_model(path)
-        require_headroom(reserve=0)
-        self.lm = self.model.language_model
         if bits not in (4, 8, 16):
             raise ValueError("Supported precisions: 4, 8, 16")
+        if compact and (not self.streaming or bits != 4):
+            raise ValueError("Compact mode requires EfficientStream with --bits 4")
+        self.model = load_model(path, lazy=bits != 16)
+        require_headroom(reserve=0)
+        self.lm = self.model.language_model
         self.bits = bits
+        self.embedding_bits = 8 if compact else 16
         if bits != 16:
             from mlx import nn
 
+            if compact:
+                embedding = self.lm.model.embed_tokens
+                if not self.lm.args.tie_word_embeddings or not isinstance(
+                    embedding, nn.Embedding
+                ):
+                    raise ValueError("Expected a tied, full-precision token embedding")
+                self.lm.model.embed_tokens = nn.QuantizedEmbedding.from_embedding(
+                    embedding, group_size=64, bits=8
+                )
+                del embedding
+                mx.eval(self.lm.model.embed_tokens.parameters())
+                mx.clear_cache()
+                require_headroom(reserve=0)
             nn.quantize(
                 self.lm,
                 bits=bits,
                 group_size=64,
                 class_predicate=lambda _, layer: isinstance(layer, nn.Linear),
             )
-            mx.eval(self.lm.parameters())
+            for layer in self.lm.layers:
+                mx.eval(layer.parameters())
+            require_headroom(reserve=0)
+            mx.eval(self.model.parameters())
+            require_headroom(reserve=0)
+        self.loaded_bytes = mx.get_active_memory()
         self.pad = "<|video_pad|>" if self.streaming else "<|image_pad|>"
         self.pad_id = self.tok.token_to_id(self.pad)
         self.ends = {
@@ -449,5 +471,8 @@ class Engine:
                 "position": self.pos,
                 "retrieval": False,
                 "metal_peak_bytes": mx.get_peak_memory(),
+                "metal_active_bytes": mx.get_active_memory(),
+                "metal_loaded_bytes": self.loaded_bytes,
+                "embedding_bits": self.embedding_bits,
             },
         )

@@ -1,0 +1,23 @@
+{
+  "manifest_sha256": "2eadc25b535c0393bbeab8801f527ba5686d17666930291422f50d1f6432fde7",
+  "controls": [
+    {"frame":112, "target":"Close button of the TravelHub Limited Offer dialog, not the browser restore prompt", "box":[807,655,857,682]}
+  ],
+  "checks": [
+    {"frame":116,"box":[883,609,932,635]},
+    {"frame":120,"box":[966,558,1015,585]},
+    {"frame":125,"box":[1058,503,1107,530]},
+    {"frame":130,"box":[1178,430,1227,457]},
+    {"frame":135,"box":[1308,353,1357,380]},
+    {"frame":140,"box":[1400,296,1449,323]},
+    {"frame":145,"box":[1534,226,1583,246]},
+    {"frame":150,"box":null},
+    {"frame":155,"box":null},
+    {"frame":165,"box":null},
+    {"frame":180,"box":null},
+    {"frame":185,"box":null},
+    {"frame":190,"box":[1744,342,1793,369]},
+    {"frame":195,"box":[1707,375,1756,402]},
+    {"frame":210,"box":[1597,477,1646,504]}
+  ]
+}

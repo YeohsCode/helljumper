@@ -116,6 +116,8 @@ async def assist(args, emit):
         )
     if config.mode == "direct":
         raise ValueError("Use hybrid or planner for window assistance")
+    if args.compact and config.mode not in ("hybrid", "stream"):
+        raise ValueError("Compact mode requires an active EfficientStream observer")
     planner = Planner(config)
     if not math.isfinite(args.seconds) or args.seconds <= 0:
         raise ValueError("--seconds must be positive and finite")
@@ -127,6 +129,7 @@ async def assist(args, emit):
             config.observer,
             max_pixels=args.max_pixels,
             bits=args.bits,
+            compact=args.compact,
             bridge_ms=1500,
         )
         if config.mode in ("hybrid", "stream")
@@ -353,6 +356,7 @@ async def assist(args, emit):
             "mode": config.mode,
             "observer": config.observer if observer else None,
             "observer_bits": observer.bits if observer else None,
+            "observer_compact": observer.compact if observer else None,
             "input_transport": args.input_transport,
             "planner_image_inputs": 0 if config.mode == "stream" else "per_call",
             "start_only": args.start_only,

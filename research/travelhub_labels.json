@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "2eadc25b535c0393bbeab8801f527ba5686d17666930291422f50d1f6432fde7",
+  "scope": "Manually inspected TravelHub recording, task-relevant transitions only. Ignore image loads, cursor, browser toolbar and continued motion after the results overlay appears.",
+  "end_frame": 120,
+  "controls": [
+    {"frame": 46, "target": "Destination text input", "box": [310, 392, 1010, 443]},
+    {"frame": 46, "target": "Paris, France in open destination suggestions", "box": null},
+    {"frame": 55, "target": "Paris, France in open destination suggestions", "box": [310, 566, 1010, 625]},
+    {"frame": 80, "target": "Destination text input", "box": [310, 392, 1010, 443]},
+    {"frame": 112, "target": "Destination text input", "box": null}
+  ],
+  "events": [
+    {"frame": 15, "transition": "Homepage appears"},
+    {"frame": 55, "transition": "Destination menu opens"},
+    {"frame": 80, "transition": "Placeholder changes to Le Meurice"},
+    {"frame": 109, "transition": "Results with offer overlay appear"}
+  ]
+}

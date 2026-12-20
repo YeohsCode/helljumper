@@ -47,7 +47,21 @@ def prepare_runtime(root: Path, dest: Path):
             + "".join("        " + line + "\n" for line in imports)
             + text[at:]
         )
+    text = text.replace(
+        "        while retry < MAX_RETRIES:\n",
+        "        while retry < MAX_RETRIES:\n"
+        '            health = getattr(self, "assert_guest_alive", None)\n'
+        "            if health:\n"
+        "                health()\n",
+        1,
+    )
     setup.write_text(extend_chrome_startup(text))
+    env = target / "desktop_env.py"
+    text = env.read_text()
+    if text.count("MAX_RETRIES = 5 #") != 1:
+        raise ValueError("Unexpected environment setup retry policy")
+    # Preserve each failed setup as an explicit environment attempt.
+    env.write_text(text.replace("MAX_RETRIES = 5 #", "MAX_RETRIES = 1 #"))
 
 
 def extend_chrome_startup(text):
@@ -55,6 +69,14 @@ def extend_chrome_startup(text):
     begin = text.index("    def _chrome_open_tabs_setup(")
     end = text.index("\n    def ", begin + 1)
     part = text[begin:end]
+    part = part.replace(
+        "            browser = None\n",
+        "            health = getattr(self, 'assert_guest_alive', None)\n"
+        "            if health:\n"
+        "                health()\n"
+        "            browser = None\n",
+        1,
+    )
     for old, new in [
         ("range(15)", "range(45)"),
         ("attempt < 14", "attempt < 44"),

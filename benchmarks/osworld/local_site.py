@@ -35,7 +35,7 @@ def local_site(key, port):
         socket.getaddrinfo = original
 
 
-def forward_site(env, key, port):
+def forward_site(env, key, port, *, native=False):
     """Use QEMU user networking. Neither proxy listens on a public interface."""
     if type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError("Invalid local site port")
@@ -54,15 +54,16 @@ http {{
     }}
 }}
 """
-    docker(
-        "exec",
-        env.provider.container,
-        "sh",
-        "-c",
-        'printf "%s" "$1" >/tmp/helljumper.conf && nginx -c /tmp/helljumper.conf',
-        "helljumper",
-        conf,
-    )
+    if not native:
+        docker(
+            "exec",
+            env.provider.container,
+            "sh",
+            "-c",
+            'printf "%s" "$1" >/tmp/helljumper.conf && nginx -c /tmp/helljumper.conf',
+            "helljumper",
+            conf,
+        )
     env.setup_controller.launch(
         [
             "socat",

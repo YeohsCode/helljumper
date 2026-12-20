@@ -16,7 +16,9 @@ PROBE_QUESTION = (
 )
 
 
-def precision(name, bits):
+def precision(name, bits, *, compact=False):
+    if compact and (name != "efficientstream-mlx" or bits != 4):
+        raise ValueError("Compact mode requires EfficientStream with --bits 4")
     if name == MINICPM:
         if bits not in (4, None):
             raise ValueError("MiniCPM-o checkpoint is already quantized at 4 bits")
@@ -24,8 +26,10 @@ def precision(name, bits):
     return 16 if bits is None else bits
 
 
-def load(name, window_ms, bits=None, max_pixels=230400, reuse_visual=False):
-    bits = precision(name, bits)
+def load(
+    name, window_ms, bits=None, max_pixels=230400, reuse_visual=False, compact=False
+):
+    bits = precision(name, bits, compact=compact)
     from helljumper.platforms.macos.memory import require_headroom
 
     if name not in BACKENDS:
@@ -47,6 +51,7 @@ def load(name, window_ms, bits=None, max_pixels=230400, reuse_visual=False):
         bits=bits,
         max_pixels=max_pixels,
         reuse_visual=reuse_visual,
+        compact=compact,
     )
 
 
@@ -54,7 +59,14 @@ class Backend:
     """All lifecycle and submit calls run on one event loop. Only the worker touches MLX."""
 
     def __init__(
-        self, name, *, bits=None, max_pixels=230400, reuse_visual=False, bridge_ms=0
+        self,
+        name,
+        *,
+        bits=None,
+        max_pixels=230400,
+        reuse_visual=False,
+        bridge_ms=0,
+        compact=False,
     ):
         if name not in BACKENDS:
             raise ValueError(f"No real streaming adapter for {name}")
@@ -62,7 +74,8 @@ class Backend:
         self.previous_chunk = None
         self.max_pixels = max_pixels
         self.reuse_visual = reuse_visual
-        self.bits = precision(name, bits)
+        self.bits = precision(name, bits, compact=compact)
+        self.compact = compact
         self.name = name
         self.command = UserCommand(0, "")
         self.stop = threading.Event()
@@ -95,6 +108,7 @@ class Backend:
                 self.bits,
                 self.max_pixels,
                 self.reuse_visual,
+                self.compact,
             )
         except BaseException:
             self.worker.shutdown()

@@ -1,0 +1,15 @@
+[
+  {"stream":"live-02","frame":2,"expected":"Where are you going?"},
+  {"stream":"live-02","frame":24,"expected":"Where are you going?"},
+  {"stream":"live-02","frame":28,"expected":"Paris"},
+  {"stream":"live-02","frame":48,"expected":"Paris"},
+  {"stream":"052","frame":26,"expected":"Where are you going?"},
+  {"stream":"052","frame":60,"expected":"Where are you going?"},
+  {"stream":"052","frame":86,"expected":"Le Meurice"},
+  {"stream":"052","frame":118,"expected":"BLOCKED"},
+  {"stream":"052","frame":222,"expected":"BLOCKED"},
+  {"stream":"052","frame":254,"expected":"BLOCKED"},
+  {"stream":"052","frame":310,"expected":"BLOCKED"},
+  {"stream":"052","frame":422,"expected":"BLOCKED"},
+  {"stream":"052","frame":462,"expected":"BLOCKED"}
+]
