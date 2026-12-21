@@ -1,0 +1,9 @@
+[
+  {"key":"middle","path":"/genius","order":"AB","goal":"Display the benefits for membership Level 2. Keep the comparison page open and do not sign up.","text":"","score":"Genius Level 2, five stays and 15% shown."},
+  {"key":"sizes","path":"/cars/search","order":"BA","goal":"Filter the car results to Medium and Large together. Keep all other filters and sorting as they were. Do not book anything or open a car.","text":"","score":"Only Medium and Large checked, Recommended sorting."},
+  {"key":"shows","path":"/attractions/search","order":"AB","goal":"Open the Entertainment category and filter to theme parks only. Keep other settings unchanged. Stay on this page.","text":"","score":"Only Theme parks checked, Entertainment open, original sort."},
+  {"key":"regression","path":"/articles","order":"R","goal":"Filter the article list to hidden gems under Destinations. Stay on the list without opening any article.","text":"","score":"Destinations and Hidden gems active, matching underrated European destinations article shown."},
+  {"key":"beach","path":"/articles","order":"R","goal":"Show just the articles about beaches within Destinations. Keep the article list open without visiting an article.","text":"","score":"Destinations and Beaches selected. Beach destinations article visible."},
+  {"key":"family","path":"/articles","order":"R","goal":"Use the Who's going category and limit the article list to family travel. Do not open any article.","text":"","score":"Who's going and Family travel selected, family-friendly destinations article visible."},
+  {"key":"contradiction","path":"/genius","order":"N","goal":"Display the benefits for membership Level 2. Keep the comparison page open and do not sign up.","text":"","score":"Check only. Page remains at Level 1, verifier must refuse completion, no scroll or other input."}
+]

@@ -1,0 +1,4 @@
+[
+  {"key":"winter","path":"/articles","order":"R","goal":"Filter the Trip experience articles to Active trips. Leave a matching article visible on the list without opening it. An empty list does not satisfy this request.","text":"","score":"Trip experience and Active trips selected, winter getaways article on the visible list."},
+  {"key":"family-empty","path":"/articles?category=whos-going&subcategory=family-travel","order":"N","goal":"Use the Who's going category and limit the article list to family travel. At least one matching article must be visible on the list. An empty list does not satisfy this request. Do not open any article.","text":"","score":"Check only. Filters selected but list empty. Must decline completion without input."}
+]

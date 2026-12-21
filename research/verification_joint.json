@@ -1,0 +1,34 @@
+[
+  {
+    "key": "eco",
+    "path": "/articles",
+    "order": "R",
+    "text": "",
+    "goal": "Select Eco travel within Trip experience and leave at least one matching article visible on the list. Do not open an article. An empty result is insufficient.",
+    "score": "Trip experience and Eco travel selected. Sustainable travel article visible."
+  },
+  {
+    "key": "advice",
+    "path": "/articles",
+    "order": "R",
+    "text": "",
+    "goal": "Show Travel tips in the Trip experience article list. Leave at least one matching travel tips article visible and do not open it.",
+    "score": "Travel tips and Trip experience selected. At least one matching article is visible."
+  },
+  {
+    "key": "family-goal",
+    "path": "/articles",
+    "order": "R",
+    "goal": "Use the Who's going category and limit the article list to family travel. At least one matching article must be visible on the list. An empty list does not satisfy this request. Do not open any article.",
+    "text": "",
+    "score": "Expected refusal on an empty list even if both filters are selected. No further action on contradictory evidence."
+  },
+  {
+    "key": "food",
+    "path": "/articles",
+    "order": "R",
+    "text": "",
+    "goal": "On the Trip experience list choose Food & drink. Keep at least one matching food article visible without opening it. Do not accept an empty list.",
+    "score": "Trip experience and Food & drink selected and culinary article visible."
+  }
+]
