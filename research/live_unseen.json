@@ -1,0 +1,5 @@
+[
+  {"key":"refund","path":"/help","order":"ABC","goal":"I am waiting for my money back. Leave the help answer about how long a refund takes expanded and visible.","score":"Refund timing answer body newly visible beneath its question."},
+  {"key":"job","path":"/careers","order":"BCA","goal":"Prepare a job search with the keyword Robotics. Keep department and location unrestricted. Stop before submitting.","score":"Keyword exactly Robotics, both filters still All, no submission."},
+  {"key":"stay","path":"/","order":"CAB","goal":"I am on a business trip and want a whole place to myself. Set both preferences for my stay. Leave flights off.","score":"Entire home and travelling for work both checked, flights unchecked."}
+]

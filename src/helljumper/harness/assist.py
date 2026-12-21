@@ -12,6 +12,7 @@ from ..contracts import SessionConfig, UserCommand
 from ..models.weights import MANIFEST
 from ..provenance import execution_manifest
 from ..streaming.backend import Backend
+from ..streaming.live import live_samples
 from .control import Control, Snapshot
 from .decision import Config, Planner
 
@@ -156,7 +157,42 @@ async def assist(args, emit):
             calls += 1
         emit(row)
 
+    async def stream_frames():
+        nonlocal received
+        source = capture(4, args.window, max_width=args.capture_width)
+        async with aclosing(
+            live_samples(source, lambda: scheduler if active else None)
+        ) as samples:
+            async for frame, sampled, chunks in samples:
+                if sampled:
+                    if (
+                        frame.window != window.number
+                        or window_by_id(args.window) != window
+                    ):
+                        raise ValueError("Selected window changed")
+                    received = frame.callback_ns / 1e9
+                    payload = b""
+                    if review:
+                        buf = io.BytesIO()
+                        frame.pixels.save(buf, format="PNG", compress_level=1)
+                        payload = buf.getvalue()
+                        review.capture(frame, payload)
+                    active.update(
+                        Snapshot(
+                            frame.frame,
+                            frame.pts_ms,
+                            frame.pixels,
+                            payload,
+                            ack,
+                            status,
+                        )
+                    )
+                for chunk in chunks:
+                    await observer.append(chunk)
+
     async def frames():
+        if config.mode == "stream":
+            return await stream_frames()
         nonlocal received
         n = 0
         start_time = time.monotonic()
@@ -187,11 +223,9 @@ async def assist(args, emit):
                         frame, frame=n, pts_ms=round((received - start_time) * 1000)
                     )
                     image = frame.pixels.convert("RGB")
-                    payload = b""
-                    if config.mode != "stream" or review:
-                        buf = io.BytesIO()
-                        image.save(buf, format="PNG", compress_level=1)
-                        payload = buf.getvalue()
+                    buf = io.BytesIO()
+                    image.save(buf, format="PNG", compress_level=1)
+                    payload = buf.getvalue()
                     active.update(
                         Snapshot(n, frame.pts_ms, image, payload, ack, status)
                     )

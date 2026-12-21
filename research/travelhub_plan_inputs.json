@@ -1,0 +1,374 @@
+[
+  {
+    "task": "stay",
+    "field": "destination search input",
+    "box": [
+      23,
+      276,
+      592,
+      321
+    ],
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "stay0-1.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 0,
+            "frame": 1
+          },
+          {
+            "path": "stay0-2.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 243,
+            "frame": 2
+          },
+          {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "Where are you going?",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "Where are you going?"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "stay1-1.png",
+            "sha256": "62445be0e9e9b7b521a2443f1febca33da35c8d1bcde9509ff43c57fd0cd45e8",
+            "ms": 7417,
+            "frame": 4
+          },
+          {
+            "path": "stay1-2.png",
+            "sha256": "62445be0e9e9b7b521a2443f1febca33da35c8d1bcde9509ff43c57fd0cd45e8",
+            "ms": 7665,
+            "frame": 5
+          },
+          {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          }
+        ],
+        "expected": {
+          "text": "Vienna",
+          "value": "Vienna",
+          "modal": "NO",
+          "check": "Vienna"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "stay2-1.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8349,
+            "frame": 7
+          },
+          {
+            "path": "stay2-2.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8582,
+            "frame": 8
+          },
+          {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          }
+        ],
+        "expected": {
+          "text": "Vienna",
+          "value": "Vienna",
+          "modal": "YES",
+          "check": "BLOCKED"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "stay3-1.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14305,
+            "frame": 10
+          },
+          {
+            "path": "stay3-2.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14554,
+            "frame": 11
+          },
+          {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          }
+        ],
+        "expected": {
+          "text": "Vienna",
+          "value": "Vienna",
+          "modal": "NO",
+          "check": "Vienna"
+        }
+      }
+    ]
+  },
+  {
+    "task": "sights",
+    "field": "attractions destination input",
+    "box": [
+      38,
+      313,
+      867,
+      356
+    ],
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "sights0-1.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 0,
+            "frame": 1
+          },
+          {
+            "path": "sights0-2.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 250,
+            "frame": 2
+          },
+          {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "Destination, attraction",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "Destination, attraction"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "sights1-1.png",
+            "sha256": "7ee4bee522240ff62516d97de39ae3d6b4b0d26411aab5871f96b5e1d3ff7725",
+            "ms": 5321,
+            "frame": 4
+          },
+          {
+            "path": "sights1-2.png",
+            "sha256": "7ee4bee522240ff62516d97de39ae3d6b4b0d26411aab5871f96b5e1d3ff7725",
+            "ms": 5571,
+            "frame": 5
+          },
+          {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          }
+        ],
+        "expected": {
+          "text": "Rome",
+          "value": "Rome",
+          "modal": "NO",
+          "check": "Rome"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "sights2-1.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6238,
+            "frame": 7
+          },
+          {
+            "path": "sights2-2.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6488,
+            "frame": 8
+          },
+          {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          }
+        ],
+        "expected": {
+          "text": "Rome",
+          "value": "Rome",
+          "modal": "YES",
+          "check": "BLOCKED"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "sights3-1.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 11858,
+            "frame": 10
+          },
+          {
+            "path": "sights3-2.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12110,
+            "frame": 11
+          },
+          {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          }
+        ],
+        "expected": {
+          "text": "Rome",
+          "value": "Rome",
+          "modal": "NO",
+          "check": "Rome"
+        }
+      }
+    ]
+  },
+  {
+    "task": "combo",
+    "field": "Flying to input",
+    "box": [
+      637,
+      317,
+      1206,
+      359
+    ],
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "combo0-1.png",
+            "sha256": "30ba0d978a0a77ef9d06447bf7d29575815d3fe6465218a626dc1af183de40f5",
+            "ms": 0,
+            "frame": 1
+          },
+          {
+            "path": "combo0-2.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 250,
+            "frame": 2
+          },
+          {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "combo1-1.png",
+            "sha256": "cafa07211a66ff2bef5c301926864c13d8e644f679930e199b41526c0be66f6d",
+            "ms": 6589,
+            "frame": 4
+          },
+          {
+            "path": "combo1-2.png",
+            "sha256": "cafa07211a66ff2bef5c301926864c13d8e644f679930e199b41526c0be66f6d",
+            "ms": 6837,
+            "frame": 5
+          },
+          {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          }
+        ],
+        "expected": {
+          "text": "Sydney",
+          "value": "Sydney",
+          "modal": "NO",
+          "check": "Sydney"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "combo2-1.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7489,
+            "frame": 7
+          },
+          {
+            "path": "combo2-2.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7740,
+            "frame": 8
+          },
+          {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          }
+        ],
+        "expected": {
+          "text": "UNKNOWN",
+          "value": "UNKNOWN",
+          "modal": "YES",
+          "check": "BLOCKED"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "combo3-1.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8407,
+            "frame": 10
+          },
+          {
+            "path": "combo3-2.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8657,
+            "frame": 11
+          },
+          {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          }
+        ],
+        "expected": {
+          "text": "Sydney",
+          "value": "Sydney",
+          "modal": "NO",
+          "check": "Sydney"
+        }
+      }
+    ]
+  }
+]

@@ -219,6 +219,12 @@ class Backend:
             reset=chunk.reset,
         )
         self.commit += 1
+        metrics["commit"] = self.commit
+        if last.callback_ns is not None:
+            metrics["callback_ns"] = last.callback_ns
+            metrics["callback_to_commit_ms"] = round(
+                (time.monotonic_ns() - last.callback_ns) / 1e6, 3
+            )
         self.committed = (
             command.generation,
             last,
@@ -296,8 +302,8 @@ class Backend:
             raise ValueError("Invalid cache question")
         if type(minimum_frame) is not int or minimum_frame < 0:
             raise ValueError("Invalid minimum source frame")
-        if self.name != "efficientstream-mlx":
-            raise ValueError("The video-state service requires EfficientStream")
+        if self.name not in ("efficientstream-mlx", MINICPM):
+            raise ValueError("This backend does not support committed video queries")
         if not 0 < timeout <= 30 or not 1 <= limit <= 128:
             raise ValueError("Invalid query budget")
         generation, parent_stop = self.command.generation, self.stop
@@ -331,6 +337,7 @@ class Backend:
                 "frame": frame.frame,
                 "pts_ms": frame.pts_ms,
                 "window": frame.window,
+                "callback_ns": frame.callback_ns,
                 "commit": commit,
                 "page": page,
                 "text": text,

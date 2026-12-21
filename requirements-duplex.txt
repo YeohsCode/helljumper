@@ -1,0 +1,7 @@
+# Install in a separate Python 3.12 environment. mlx-vlm uses Transformers 5.
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.51.0
+accelerate==1.16.0
+mlx==0.32.4
+numpy==2.3.5

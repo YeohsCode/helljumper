@@ -1,0 +1,39 @@
+{"kind": "config", "ns": 392339350063375, "arm": "duplex", "region": [1034, 96, 1510, 1228], "window": 14976, "display": 1, "model": "gpt-6.1-terra", "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db", "task": "refund", "run": "03-C", "sha256": {"live_unseen.json": "06267406853faeb24409d137abbe4d2b892f21d66078516a80b25f7358b3f9ac", "live_unseen.py": "b5cfb712585cc9350b13137456cc4de3397e2682e2bb03374494d420de10e36d", "live_unseen.js": "855e1776a755ea35938bde7fa63c3621820b895d651afe913c43c5d6fcaa8ddb", "live_pair.py": "6df52b6d9bc56e11ea822d703abbc20222543f659a35dc31acdfdbfb3582b243", "decision.py": "eeb3285871562e20cd2e9e6552130d423b4bee14234c87e646a0b966d6f1081a", "travelhub_events.py": "cb50e2093b4e5afc6cb1828f5ed2621a764f7fd56f43c4c0c8cf80aa342d5742"}}
+{"kind": "loaded", "ns": 392349898141541, "seconds": 10.548308082972653}
+{"kind": "first", "ns": 392350030986666, "size": [1280, 1041], "callback": 392350004533958}
+{"kind": "discontinuity", "ns": 392351621454500, "frame": 17, "reason": "capture_dropped_1"}
+{"kind": "discontinuity", "ns": 392351693228250, "frame": 18, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392351759393208, "frame": 0, "pts_ms": 0, "commit": 1, "frames": [0], "age_ms": 1754.850125, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392353243995375, "frame": 34, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392353352356250, "frame": 18, "pts_ms": 1686, "commit": 2, "frames": [18], "age_ms": 1665.629166, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392354862705916, "frame": 51, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392354972258333, "frame": 34, "pts_ms": 3220, "commit": 3, "frames": [34], "age_ms": 1751.296542, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392356531922750, "frame": 69, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392356615494500, "frame": 51, "pts_ms": 4837, "commit": 4, "frames": [51], "age_ms": 1776.797625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392358127609583, "frame": 86, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392358229942125, "frame": 69, "pts_ms": 6524, "commit": 5, "frames": [69], "age_ms": 1705.7285, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392359219082333, "mode": "plan", "frame": 8, "pts_ms": 672, "generation": 1, "commit": 1, "reply": {"action": "CLICK", "args": "728 834", "evidence": "The “When will I receive my refund?” help answer is visible and collapsed."}, "usage": {"totalTokens": 8071, "inputTokens": 8030, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 41, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 8524.78825, "output_sha256": "d0086e3a66eb84225441835126401a7b7486d1fbb160c391e104856331ff7ea1"}
+{"kind": "proposal", "ns": 392359234224458, "id": 1, "frame": 99, "source": 8, "action": "CLICK"}
+{"kind": "discontinuity", "ns": 392359742351833, "frame": 103, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392359839048500, "frame": 86, "pts_ms": 8119, "commit": 6, "frames": [86], "age_ms": 1719.515084, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "receipt", "ns": 392359863063583, "id": 1, "frame": 104}
+{"kind": "wake", "ns": 392359863205000, "id": 1, "source": "pixels", "frame": 103, "anchor": 99, "delay_ms": 512.052958}
+{"kind": "discontinuity", "ns": 392361352627583, "frame": 120, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392361478966791, "frame": 103, "pts_ms": 9716, "commit": 7, "frames": [103], "age_ms": 1762.991083, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392362985343958, "frame": 137, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392363108718208, "frame": 120, "pts_ms": 11343, "commit": 8, "frames": [120], "age_ms": 1764.832125, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392364651810166, "frame": 155, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392364768885125, "frame": 137, "pts_ms": 12960, "commit": 9, "frames": [137], "age_ms": 1808.344667, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392366304282208, "frame": 173, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392366423344625, "frame": 155, "pts_ms": 14641, "commit": 10, "frames": [155], "age_ms": 1782.359916, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392366715379166, "mode": "plan", "frame": 109, "pts_ms": 10226, "generation": 1, "commit": 2, "reply": {"action": "DONE", "args": "", "evidence": "The refund timing answer is expanded and visible under “When will I receive my refund?”"}, "usage": {"totalTokens": 8087, "inputTokens": 8049, "cachedInputTokens": 6272, "cacheWriteInputTokens": 0, "outputTokens": 38, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 6460.724917, "output_sha256": "ccae2df22238ca754d0cda7bef3f2424e8b5500e6a03140a33991114c87cc314"}
+{"kind": "discontinuity", "ns": 392367943942250, "frame": 190, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392368091836291, "frame": 173, "pts_ms": 16296, "commit": 11, "frames": [173], "age_ms": 1795.268583, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392369619195000, "frame": 208, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392369756982000, "frame": 190, "pts_ms": 17931, "commit": 12, "frames": [190], "age_ms": 1826.06625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392371313356625, "frame": 226, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392371467931708, "frame": 208, "pts_ms": 19606, "commit": 13, "frames": [208], "age_ms": 1861.184666, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392373016363666, "frame": 244, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392373163168375, "frame": 226, "pts_ms": 21290, "commit": 14, "frames": [226], "age_ms": 1872.627333, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392374022457166, "mode": "verify", "frame": 177, "pts_ms": 16633, "generation": 1, "commit": 3, "reply": {"action": "DONE", "args": "", "evidence": "The refund timing answer is expanded and visible under Popular articles."}, "usage": {"totalTokens": 8059, "inputTokens": 8026, "cachedInputTokens": 0, "cacheWriteInputTokens": 0, "outputTokens": 33, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 7291.504708, "output_sha256": "ef0d6bceeca7a5663f01002a1b0e48710cbec610e875991cbfe948c57af693c1"}
+{"kind": "finish", "ns": 392374036715375, "outcome": "confirmed", "stage": "verify", "error": null, "elapsed": 24.032167208, "calls": 3, "tokens": 24217, "wakes": ["pixels"], "received": 257, "sampled": 90, "processed": 14, "skipped": 74, "incomplete_buffers": 0, "capture_queue_full": 27}

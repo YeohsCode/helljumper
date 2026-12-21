@@ -1,0 +1,58 @@
+[
+  {
+    "input": {
+      "status": "unavailable",
+      "reason": "no secondary display for test window",
+      "active_displays": 1,
+      "screen_capture_preflight": true
+    },
+    "scope": "hardware preflight only, no observer or screen",
+    "thread_id": "thread-53",
+    "reported_model": "gpt-6.1-terra",
+    "turn_id": "turn-66",
+    "session_turn": 1,
+    "image_inputs": 0,
+    "persistent": true,
+    "latency_ms": 7597.04,
+    "usage": {
+      "totalTokens": 6591,
+      "inputTokens": 6529,
+      "cachedInputTokens": 3840,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 62,
+      "reasoningOutputTokens": 0
+    },
+    "kinds": [
+      "STOP"
+    ],
+    "sha256": "099e6049d85ef64ae7ebf0b473ecf9087cfd00af4b194f15e2372230ff0d6c52"
+  },
+  {
+    "input": {
+      "status": "unavailable",
+      "reason": "no secondary display for test window",
+      "active_displays": 1,
+      "screen_capture_preflight": true
+    },
+    "scope": "hardware preflight only, no observer or screen",
+    "thread_id": "thread-53",
+    "reported_model": "gpt-6.1-terra",
+    "turn_id": "turn-67",
+    "session_turn": 2,
+    "image_inputs": 0,
+    "persistent": true,
+    "latency_ms": 2284.25,
+    "usage": {
+      "totalTokens": 6746,
+      "inputTokens": 6688,
+      "cachedInputTokens": 6526,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 58,
+      "reasoningOutputTokens": 0
+    },
+    "kinds": [
+      "STOP"
+    ],
+    "sha256": "b071273a676a4cf0ab04264b454c0ec75da74e7f25788c433999f8cb1a5cb795"
+  }
+]

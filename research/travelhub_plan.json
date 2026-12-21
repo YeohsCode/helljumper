@@ -1,0 +1,14 @@
+{
+  "phase": "held-out for EfficientStream, fixed before collection",
+  "tasks": ["stays destination", "attractions search", "flight + hotel destination"],
+  "states": ["empty", "typed", "modal", "cleared modal"],
+  "questions":{
+    "modal":"Is a website modal dialog dimming and blocking the page? Ignore browser chrome and dropdown menus. Return only YES, NO or UNKNOWN.",
+    "text":"Transcribe only the exact text inside the {field}, including its placeholder. Ignore suggestion rows and cards. Return UNKNOWN if unreadable.",
+    "value":"Read the editable {field}. Return only its current typed text, EMPTY for placeholder text, or UNKNOWN if unreadable. Do not use suggestion rows or cards.",
+    "check":"If a modal dims and blocks the page, return BLOCKED. Otherwise return the exact text visible inside the {field}, including any placeholder. Ignore suggestion rows. Return UNKNOWN if uncertain. No explanation."
+  },
+  "comparison":"Use check as the single remote decision. Strict string match. Unknown, stale, incomplete or contradictory output stops. Do not use labels for decisions. Hold query syntax, prompt and settings constant across test recordings.",
+  "settings":[[4,true,230400],[16,false,230400]],
+  "age_ms":2500
+}

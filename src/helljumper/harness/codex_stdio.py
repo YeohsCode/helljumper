@@ -101,37 +101,49 @@ class CodexStdio:
     async def decide(self, png, rules, context, schema):
         return await self.complete(context, rules, schema, png=png)
 
+    async def _ensure_thread(self, rules, schema, session_key):
+        if not self.proc:
+            await self.start()
+        key = (session_key, rules, json.dumps(schema, sort_keys=True))
+        if self.thread_id is None or self.thread_key != key:
+            if self.thread_id:
+                await self.request("thread/unsubscribe", {"threadId": self.thread_id})
+            thread = await self.request(
+                "thread/start",
+                {
+                    "model": self.model,
+                    "sandbox": "read-only",
+                    "approvalPolicy": "never",
+                    "baseInstructions": rules,
+                    "ephemeral": True,
+                    "cwd": self.temp.name,
+                },
+            )
+            if thread["model"] != self.model:
+                raise RuntimeError("Codex returned a different decision model")
+            self.reported_model = thread["model"]
+            self.thread_id, self.thread_key, self.turns = (
+                thread["thread"]["id"],
+                key,
+                0,
+            )
+
+    async def prepare(self, rules, schema, *, session_key=None):
+        """Open an empty thread without sending a turn. Serialize with complete()."""
+        try:
+            if self.thread_id and self.turns:
+                raise RuntimeError("Cannot prepare an active conversation")
+            await self._ensure_thread(rules, schema, session_key)
+        except BaseException:
+            await self.close()
+            raise
+
     async def complete(self, context, rules, schema, *, png=None, session_key=None):
         """A state-only task session has no image input and reuses its thread."""
         try:
-            if not self.proc:
-                await self.start()
-            self.usage = {}
-            key = (session_key, rules, json.dumps(schema, sort_keys=True))
             persistent = session_key is not None
-            if not persistent or self.thread_id is None or self.thread_key != key:
-                if self.thread_id:
-                    await self.request(
-                        "thread/unsubscribe", {"threadId": self.thread_id}
-                    )
-                thread = await self.request(
-                    "thread/start",
-                    {
-                        "model": self.model,
-                        "sandbox": "read-only",
-                        "approvalPolicy": "never",
-                        "baseInstructions": rules,
-                        "ephemeral": True,
-                        "cwd": self.temp.name,
-                    },
-                )
-                if thread["model"] != self.model:
-                    raise RuntimeError("Codex returned a different decision model")
-                self.thread_id, self.thread_key, self.turns = (
-                    thread["thread"]["id"],
-                    key,
-                    0,
-                )
+            self.usage = {}
+            await self._ensure_thread(rules, schema, session_key)
             tid = self.thread_id
             content = [
                 {"type": "text", "text": json.dumps(context, ensure_ascii=False)}
@@ -174,6 +186,7 @@ class CodexStdio:
             self.turns += 1
             self.last_call = {
                 "thread_id": tid,
+                "reported_model": self.reported_model,
                 "turn_id": turn_id,
                 "session_turn": self.turns,
                 "image_inputs": int(png is not None),

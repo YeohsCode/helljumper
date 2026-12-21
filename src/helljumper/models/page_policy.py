@@ -3,14 +3,19 @@
 import re
 
 
-def comparison_question(previous_ms, incoming_ms, question=None):
+def comparison_question(previous_ms, incoming_ms, question=None, *, brief=False):
+    instruction = (
+        "Return only YES or NO. "
+        if brief
+        else "Start with YES or NO, then briefly describe the visible difference. "
+    )
     return (
         f"Compare the previous screen at {previous_ms} ms with the incoming latest screen "
         f"at {incoming_ms} ms. "
         + (question or "Has visible page content changed? Ignore only cursor movement.")
         + " "
-        "Start with YES or NO, then briefly describe the visible difference. "
-        "Read the actual screens; a changed user goal is not a screen content change."
+        + instruction
+        + "Read the actual screens; a changed user goal is not a screen content change."
     )
 
 

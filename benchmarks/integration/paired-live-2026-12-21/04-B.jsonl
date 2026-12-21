@@ -1,0 +1,97 @@
+{"kind": "config", "ns": 390984742942750, "arm": "efficient", "city": "Edinburgh", "region": [1034, 96, 1510, 1228], "window": 14976, "display": 1, "model": "gpt-6.1-terra", "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1"}
+{"kind": "loaded", "ns": 390986576861208, "seconds": 1.8339148340164684}
+{"kind": "first", "ns": 390993602073541, "size": [1280, 1041], "callback": 390993577573125}
+{"kind": "update", "ns": 390994314276583, "frame": 3, "pts_ms": 253, "commit": 1, "event": "Silence", "refresh": false, "frames": [0, 3], "age_ms": 485.003, "reset": "new_task", "gap": 0}
+{"kind": "update", "ns": 390994781386583, "frame": 9, "pts_ms": 762, "commit": 2, "event": "Silence", "refresh": false, "frames": [6, 9], "age_ms": 444.688, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390995331810375, "frame": 15, "pts_ms": 1262, "commit": 3, "event": "Silence", "refresh": false, "frames": [12, 15], "age_ms": 495.517, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390995782119500, "frame": 21, "pts_ms": 1765, "commit": 4, "event": "Silence", "refresh": false, "frames": [18, 21], "age_ms": 441.685, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390996359283166, "frame": 27, "pts_ms": 2269, "commit": 5, "event": "Silence", "refresh": false, "frames": [24, 27], "age_ms": 512.484, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390996803420333, "frame": 33, "pts_ms": 2770, "commit": 6, "event": "Silence", "refresh": false, "frames": [30, 33], "age_ms": 455.554, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390997300957708, "frame": 39, "pts_ms": 3272, "commit": 7, "event": "Silence", "refresh": false, "frames": [36, 39], "age_ms": 453.923, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390997789338208, "frame": 45, "pts_ms": 3773, "commit": 8, "event": "Silence", "refresh": false, "frames": [42, 45], "age_ms": 439.913, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390998301420541, "frame": 51, "pts_ms": 4281, "commit": 9, "event": "Silence", "refresh": false, "frames": [48, 51], "age_ms": 444.943, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390998786015125, "frame": 57, "pts_ms": 4781, "commit": 10, "event": "Silence", "refresh": false, "frames": [54, 57], "age_ms": 429.707, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390999329114666, "frame": 63, "pts_ms": 5282, "commit": 11, "event": "Silence", "refresh": false, "frames": [60, 63], "age_ms": 472.719, "reset": null, "gap": 0}
+{"kind": "update", "ns": 390999807722333, "frame": 69, "pts_ms": 5782, "commit": 12, "event": "Silence", "refresh": false, "frames": [66, 69], "age_ms": 450.832, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391000325476375, "frame": 75, "pts_ms": 6283, "commit": 13, "event": "Silence", "refresh": false, "frames": [72, 75], "age_ms": 467.277, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391000818517333, "frame": 81, "pts_ms": 6785, "commit": 14, "event": "Silence", "refresh": false, "frames": [78, 81], "age_ms": 458.447, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391001336921541, "frame": 87, "pts_ms": 7287, "commit": 15, "event": "Silence", "refresh": false, "frames": [84, 87], "age_ms": 475.143, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391001809020000, "frame": 93, "pts_ms": 7790, "commit": 16, "event": "Silence", "refresh": false, "frames": [90, 93], "age_ms": 442.737, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391002324434833, "frame": 99, "pts_ms": 8300, "commit": 17, "event": "Silence", "refresh": false, "frames": [96, 99], "age_ms": 449.693, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391002809460875, "frame": 105, "pts_ms": 8801, "commit": 18, "event": "Silence", "refresh": false, "frames": [102, 105], "age_ms": 432.149, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391003312311750, "frame": 111, "pts_ms": 9307, "commit": 19, "event": "Silence", "refresh": false, "frames": [108, 111], "age_ms": 428.114, "reset": null, "gap": 0}
+{"kind": "visual_index", "ns": 391003489843958, "frame": 1, "pts_ms": 89, "generation": 1, "commit": 1, "usage": {"totalTokens": 7883, "inputTokens": 7836, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 47, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-26", "reported_model": "gpt-6.1-terra", "turn_id": "turn-36", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 9799.465542, "output_sha256": "e7922eb1a17ebbc46a68508161f140892679c539de6570813cb2d8b5192b0ea9", "menu_open": false, "empty": true, "city_matches": false, "options": 0}
+{"kind": "update", "ns": 391003796195708, "frame": 117, "pts_ms": 9813, "commit": 20, "event": "Silence", "refresh": false, "frames": [114, 117], "age_ms": 408.426, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391004358356750, "frame": 123, "pts_ms": 10319, "commit": 21, "event": "Silence", "refresh": false, "frames": [120, 123], "age_ms": 464.015, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391004812009125, "frame": 129, "pts_ms": 10820, "commit": 22, "event": "Silence", "refresh": false, "frames": [126, 129], "age_ms": 417.214, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391005329466083, "frame": 135, "pts_ms": 11322, "commit": 23, "event": "Silence", "refresh": false, "frames": [132, 135], "age_ms": 431.237, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391005815185958, "frame": 141, "pts_ms": 11825, "commit": 24, "event": "Silence", "refresh": false, "frames": [138, 141], "age_ms": 415.546, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391006342079875, "frame": 147, "pts_ms": 12328, "commit": 25, "event": "Silence", "refresh": false, "frames": [144, 147], "age_ms": 429.579, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391006813971750, "frame": 152, "pts_ms": 12752, "commit": 26, "event": "Silence", "refresh": false, "frames": [150, 152], "age_ms": 483.834, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391007331959750, "frame": 158, "pts_ms": 13255, "commit": 27, "event": "Silence", "refresh": false, "frames": [155, 158], "age_ms": 502.103, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391007823588041, "frame": 164, "pts_ms": 13758, "commit": 28, "event": "Silence", "refresh": false, "frames": [161, 164], "age_ms": 490.966, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391008332777291, "frame": 170, "pts_ms": 14261, "commit": 29, "event": "Silence", "refresh": false, "frames": [167, 170], "age_ms": 496.938, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391008829966750, "frame": 176, "pts_ms": 14772, "commit": 30, "event": "Silence", "refresh": false, "frames": [173, 176], "age_ms": 482.44, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391009335526666, "frame": 182, "pts_ms": 15275, "commit": 31, "event": "Silence", "refresh": false, "frames": [179, 182], "age_ms": 485.911, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391009819651916, "frame": 188, "pts_ms": 15777, "commit": 32, "event": "Silence", "refresh": false, "frames": [185, 188], "age_ms": 468.183, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391010342961250, "frame": 194, "pts_ms": 16280, "commit": 33, "event": "Silence", "refresh": false, "frames": [191, 194], "age_ms": 488.059, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391010825475208, "frame": 200, "pts_ms": 16790, "commit": 34, "event": "Silence", "refresh": false, "frames": [197, 200], "age_ms": 460.18, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391011310556625, "frame": 206, "pts_ms": 17292, "commit": 35, "event": "Silence", "refresh": false, "frames": [203, 206], "age_ms": 443.085, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391011846834416, "frame": 212, "pts_ms": 17795, "commit": 36, "event": "Silence", "refresh": false, "frames": [209, 212], "age_ms": 477.475, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391012316052791, "frame": 218, "pts_ms": 18299, "commit": 37, "event": "Silence", "refresh": false, "frames": [215, 218], "age_ms": 442.396, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391012823864291, "frame": 224, "pts_ms": 18804, "commit": 38, "event": "Silence", "refresh": false, "frames": [221, 224], "age_ms": 444.061, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391013337515500, "frame": 230, "pts_ms": 19310, "commit": 39, "event": "Silence", "refresh": false, "frames": [227, 230], "age_ms": 452.544, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391013839818000, "frame": 236, "pts_ms": 19810, "commit": 40, "event": "Silence", "refresh": false, "frames": [233, 236], "age_ms": 454.618, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391014315639833, "frame": 242, "pts_ms": 20314, "commit": 41, "event": "Silence", "refresh": false, "frames": [239, 242], "age_ms": 423.768, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391014826139416, "frame": 248, "pts_ms": 20821, "commit": 42, "event": "Silence", "refresh": false, "frames": [245, 248], "age_ms": 427.878, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391015331614208, "frame": 254, "pts_ms": 21327, "commit": 43, "event": "Silence", "refresh": false, "frames": [251, 254], "age_ms": 427.129, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391015815518500, "frame": 260, "pts_ms": 21830, "commit": 44, "event": "Silence", "refresh": false, "frames": [257, 260], "age_ms": 410.328, "reset": null, "gap": 0}
+{"kind": "plan", "ns": 391015959366833, "transport": {"thread_id": "thread-27", "reported_model": "gpt-6.1-terra", "turn_id": "turn-37", "session_turn": 1, "image_inputs": 0, "persistent": true}, "usage": {"totalTokens": 6598, "inputTokens": 6526, "cachedInputTokens": 0, "cacheWriteInputTokens": 0, "outputTokens": 72, "reasoningOutputTokens": 0}, "latency_ms": 12460.692916, "output_sha256": "329e48fa6a16aae566a28562496cf6cd608b47ede5365dbedb568799db29e940", "steps": ["CLICK", "TYPE"], "frame": 1}
+{"kind": "proposal", "ns": 391015973067541, "id": 1, "frame": 266, "source": 1, "action": "CLICK"}
+{"kind": "update", "ns": 391016318019541, "frame": 265, "pts_ms": 22251, "commit": 45, "event": "Silence", "refresh": false, "frames": [263, 265], "age_ms": 492.627, "reset": null, "gap": 0}
+{"kind": "receipt", "ns": 391016573508875, "id": 1, "frame": 273}
+{"kind": "wake", "ns": 391016573620666, "id": 1, "source": "pixels", "frame": 272, "anchor": 266, "delay_ms": 446.193375}
+{"kind": "update", "ns": 391017075183708, "frame": 271, "pts_ms": 22753, "commit": 46, "event": "Silence", "refresh": true, "frames": [268, 271], "age_ms": 747.286, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391017545031250, "frame": 277, "pts_ms": 23256, "commit": 47, "event": "Silence", "refresh": true, "frames": [274, 277], "age_ms": 710.196, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391018055189166, "frame": 283, "pts_ms": 23763, "commit": 48, "event": "Silence", "refresh": true, "frames": [280, 283], "age_ms": 717.105, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391018540555000, "frame": 289, "pts_ms": 24264, "commit": 49, "event": "Silence", "refresh": true, "frames": [286, 289], "age_ms": 701.584, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391019035685125, "frame": 295, "pts_ms": 24764, "commit": 50, "event": "Silence", "refresh": true, "frames": [292, 295], "age_ms": 695.552, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391019539788833, "frame": 301, "pts_ms": 25268, "commit": 51, "event": "Silence", "refresh": true, "frames": [298, 301], "age_ms": 689.367, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391020042871333, "frame": 307, "pts_ms": 25771, "commit": 52, "event": "Silence", "refresh": true, "frames": [304, 307], "age_ms": 690.157, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391020542479708, "frame": 313, "pts_ms": 26274, "commit": 53, "event": "Silence", "refresh": true, "frames": [310, 313], "age_ms": 689.764, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391021043935375, "frame": 319, "pts_ms": 26782, "commit": 54, "event": "Silence", "refresh": true, "frames": [316, 319], "age_ms": 679.748, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391021555322958, "frame": 325, "pts_ms": 27284, "commit": 55, "event": "Silence", "refresh": true, "frames": [322, 325], "age_ms": 690.142, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391021783608500, "frame": 331, "pts_ms": 27788, "commit": 56, "event": "Silence", "refresh": false, "frames": [328, 331], "age_ms": 412.413, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391022574068041, "frame": 337, "pts_ms": 28293, "commit": 57, "event": "Silence", "refresh": true, "frames": [334, 337], "age_ms": 706.223, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391023041538375, "frame": 343, "pts_ms": 28793, "commit": 58, "event": "Silence", "refresh": true, "frames": [340, 343], "age_ms": 669.974, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391023544880333, "frame": 349, "pts_ms": 29294, "commit": 59, "event": "Silence", "refresh": true, "frames": [346, 349], "age_ms": 673.665, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391024051873791, "frame": 355, "pts_ms": 29796, "commit": 60, "event": "Silence", "refresh": true, "frames": [352, 355], "age_ms": 679.201, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391024542228708, "frame": 361, "pts_ms": 30296, "commit": 61, "event": "Silence", "refresh": true, "frames": [358, 361], "age_ms": 665.848, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391025042557791, "frame": 367, "pts_ms": 30803, "commit": 62, "event": "Silence", "refresh": true, "frames": [364, 367], "age_ms": 665.081, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391025542906416, "frame": 373, "pts_ms": 31305, "commit": 63, "event": "Silence", "refresh": true, "frames": [370, 373], "age_ms": 663.119, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391026045156833, "frame": 379, "pts_ms": 31807, "commit": 64, "event": "Silence", "refresh": true, "frames": [376, 379], "age_ms": 663.074, "reset": null, "gap": 0}
+{"kind": "visual_index", "ns": 391026255325750, "frame": 278, "pts_ms": 23340, "generation": 1, "commit": 2, "usage": {"totalTokens": 7971, "inputTokens": 7836, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 135, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-28", "reported_model": "gpt-6.1-terra", "turn_id": "turn-38", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 9295.083542, "output_sha256": "436bb0adac4cd05ccbb9897b6337ab1f79491d065ac7185f66726c72bf04857c", "menu_open": true, "empty": true, "city_matches": false, "options": 4}
+{"kind": "proposal", "ns": 391026270513500, "id": 2, "frame": 389, "source": 278, "action": "TYPE"}
+{"kind": "update", "ns": 391026553815625, "frame": 385, "pts_ms": 32310, "commit": 65, "event": "Silence", "refresh": true, "frames": [382, 385], "age_ms": 668.977, "reset": null, "gap": 0}
+{"kind": "receipt", "ns": 391026565160125, "id": 2, "frame": 392}
+{"kind": "wake", "ns": 391026565386958, "id": 2, "source": "pixels", "frame": 391, "anchor": 389, "delay_ms": 160.723334}
+{"kind": "update", "ns": 391027054887500, "frame": 391, "pts_ms": 32814, "commit": 66, "event": "Silence", "refresh": true, "frames": [388, 391], "age_ms": 665.989, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391027549922666, "frame": 397, "pts_ms": 33321, "commit": 67, "event": "Silence", "refresh": true, "frames": [394, 397], "age_ms": 650.589, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391028037643875, "frame": 403, "pts_ms": 33822, "commit": 68, "event": "Silence", "refresh": true, "frames": [400, 403], "age_ms": 637.413, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391028541267291, "frame": 409, "pts_ms": 34325, "commit": 69, "event": "Silence", "refresh": true, "frames": [406, 409], "age_ms": 641.371, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391029042256333, "frame": 415, "pts_ms": 34826, "commit": 70, "event": "Silence", "refresh": true, "frames": [412, 415], "age_ms": 640.773, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391029555159958, "frame": 421, "pts_ms": 35327, "commit": 71, "event": "Silence", "refresh": true, "frames": [418, 421], "age_ms": 653.041, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391030053076958, "frame": 427, "pts_ms": 35831, "commit": 72, "event": "Silence", "refresh": true, "frames": [424, 427], "age_ms": 642.03, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391030293390458, "frame": 432, "pts_ms": 36251, "commit": 73, "event": "Silence", "refresh": false, "frames": [430, 432], "age_ms": 467.843, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391031098620500, "frame": 438, "pts_ms": 36759, "commit": 74, "event": "Silence", "refresh": true, "frames": [435, 438], "age_ms": 757.05, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391031578478833, "frame": 444, "pts_ms": 37261, "commit": 75, "event": "Silence", "refresh": true, "frames": [441, 444], "age_ms": 743.006, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391032056222625, "frame": 450, "pts_ms": 37763, "commit": 76, "event": "Silence", "refresh": true, "frames": [447, 450], "age_ms": 718.03, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391032559939833, "frame": 456, "pts_ms": 38267, "commit": 77, "event": "Silence", "refresh": true, "frames": [453, 456], "age_ms": 718.378, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391033066702750, "frame": 462, "pts_ms": 38776, "commit": 78, "event": "Silence", "refresh": true, "frames": [459, 462], "age_ms": 709.123, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391033560208541, "frame": 468, "pts_ms": 39279, "commit": 79, "event": "Silence", "refresh": true, "frames": [465, 468], "age_ms": 698.784, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391034053573541, "frame": 474, "pts_ms": 39781, "commit": 80, "event": "Silence", "refresh": true, "frames": [471, 474], "age_ms": 693.305, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391034560462458, "frame": 480, "pts_ms": 40286, "commit": 81, "event": "Silence", "refresh": true, "frames": [477, 480], "age_ms": 698.469, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391035060150583, "frame": 486, "pts_ms": 40787, "commit": 82, "event": "Silence", "refresh": true, "frames": [483, 486], "age_ms": 691.407, "reset": null, "gap": 0}
+{"kind": "update", "ns": 391035562537583, "frame": 492, "pts_ms": 41294, "commit": 83, "event": "Silence", "refresh": true, "frames": [489, 492], "age_ms": 684.421, "reset": null, "gap": 0}
+{"kind": "visual_index", "ns": 391035677524125, "frame": 397, "pts_ms": 33321, "generation": 1, "commit": 3, "usage": {"totalTokens": 7974, "inputTokens": 7836, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 138, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-29", "reported_model": "gpt-6.1-terra", "turn_id": "turn-39", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 8737.345375, "output_sha256": "cbc97d7ad46bc661c98b3c566ed0db3d24e73423c85af2a59a042545c296d6e9", "menu_open": true, "empty": false, "city_matches": true, "options": 4}
+{"kind": "finish", "ns": 391035687431458, "outcome": "failed", "stage": "verify-2", "error": "ValueError: Typed value or unique suggestion not visible", "elapsed": 42.109842416, "calls": 4, "tokens": 30426, "wakes": ["pixels", "pixels"], "received": 502, "sampled": 169, "processed": 166, "skipped": 0, "incomplete_buffers": 0, "capture_queue_full": 0}

@@ -1,0 +1,61 @@
+{"kind": "config", "ns": 391053518955000, "arm": "duplex", "city": "Edinburgh", "region": [1034, 96, 1510, 1228], "window": 14976, "display": 1, "model": "gpt-6.1-terra", "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db"}
+{"kind": "loaded", "ns": 391064495656333, "seconds": 10.976701958978083}
+{"kind": "first", "ns": 391064620311375, "size": [1280, 1041], "callback": 391064593935125}
+{"kind": "discontinuity", "ns": 391066219854833, "frame": 17, "reason": "capture_dropped_1"}
+{"kind": "discontinuity", "ns": 391066281294750, "frame": 18, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 391066352157125, "frame": 0, "pts_ms": 0, "commit": 1, "frames": [0], "age_ms": 1758.212, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391067872099416, "frame": 35, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391067933145166, "frame": 18, "pts_ms": 1688, "commit": 2, "frames": [18], "age_ms": 1655.392625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391069424852666, "frame": 52, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 391069533140333, "frame": 35, "pts_ms": 3274, "commit": 3, "frames": [35], "age_ms": 1669.47775, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391071056145000, "frame": 69, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391071172514583, "frame": 52, "pts_ms": 4823, "commit": 4, "frames": [52], "age_ms": 1758.648708, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391072690474583, "frame": 86, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391072814801750, "frame": 69, "pts_ms": 6456, "commit": 5, "frames": [69], "age_ms": 1768.222375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391074325112875, "frame": 103, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391074445160916, "frame": 86, "pts_ms": 8091, "commit": 6, "frames": [86], "age_ms": 1764.589416, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391075996443916, "frame": 121, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391076128113833, "frame": 103, "pts_ms": 9725, "commit": 7, "frames": [103], "age_ms": 1812.740375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "visual_index", "ns": 391076880456208, "frame": 1, "pts_ms": 85, "generation": 1, "commit": 1, "usage": {"totalTokens": 7881, "inputTokens": 7834, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 47, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-30", "reported_model": "gpt-6.1-terra", "turn_id": "turn-40", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 12112.286833, "output_sha256": "cc029124b6584420fd42ba4dbb18b0f3bb2f6fa2a4ca102fe33e64949b4fcb7c", "menu_open": false, "empty": true, "city_matches": false, "options": 0}
+{"kind": "discontinuity", "ns": 391077680459958, "frame": 139, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391077804925458, "frame": 121, "pts_ms": 11398, "commit": 8, "frames": [121], "age_ms": 1817.269, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391079364102208, "frame": 157, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391079488334458, "frame": 139, "pts_ms": 13070, "commit": 9, "frames": [139], "age_ms": 1827.85725, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391081063857958, "frame": 175, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391081186609708, "frame": 157, "pts_ms": 14763, "commit": 10, "frames": [157], "age_ms": 1834.186666, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391082767954583, "frame": 193, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391082904201500, "frame": 175, "pts_ms": 16465, "commit": 11, "frames": [175], "age_ms": 1849.734167, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391084513769958, "frame": 211, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391084657625041, "frame": 193, "pts_ms": 18166, "commit": 12, "frames": [193], "age_ms": 1901.426417, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "plan", "ns": 391084729845500, "transport": {"thread_id": "thread-31", "reported_model": "gpt-6.1-terra", "turn_id": "turn-41", "session_turn": 1, "image_inputs": 0, "persistent": true}, "usage": {"totalTokens": 6598, "inputTokens": 6526, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 72, "reasoningOutputTokens": 0}, "latency_ms": 7839.541917, "output_sha256": "329e48fa6a16aae566a28562496cf6cd608b47ede5365dbedb568799db29e940", "steps": ["CLICK", "TYPE"], "frame": 1}
+{"kind": "proposal", "ns": 391084779881500, "id": 1, "frame": 213, "source": 1, "action": "CLICK"}
+{"kind": "receipt", "ns": 391085330588708, "id": 1, "frame": 220}
+{"kind": "wake", "ns": 391085330697208, "id": 1, "source": "pixels", "frame": 219, "anchor": 213, "delay_ms": 406.386375}
+{"kind": "discontinuity", "ns": 391086299336583, "frame": 231, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 391086439200250, "frame": 211, "pts_ms": 19919, "commit": 13, "frames": [211], "age_ms": 1929.675792, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391088063474458, "frame": 250, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391088208136958, "frame": 231, "pts_ms": 21687, "commit": 14, "frames": [231], "age_ms": 1931.7045, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391089857142125, "frame": 269, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391090014734625, "frame": 250, "pts_ms": 23454, "commit": 15, "frames": [250], "age_ms": 1970.438583, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391091672826958, "frame": 289, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 391091827108750, "frame": 269, "pts_ms": 25258, "commit": 16, "frames": [269], "age_ms": 1979.216375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391093487144125, "frame": 308, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391093654813041, "frame": 289, "pts_ms": 27073, "commit": 17, "frames": [289], "age_ms": 1991.626375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "visual_index", "ns": 391094041918958, "frame": 225, "pts_ms": 21087, "generation": 1, "commit": 2, "usage": {"totalTokens": 7973, "inputTokens": 7834, "cachedInputTokens": 0, "cacheWriteInputTokens": 0, "outputTokens": 139, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-32", "reported_model": "gpt-6.1-terra", "turn_id": "turn-42", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 8332.991292, "output_sha256": "0b456c1127973b00ca9d0f619225bc9ab2b6b13d0ca83cfad7e9de16b3492dfe", "menu_open": true, "empty": true, "city_matches": false, "options": 4}
+{"kind": "proposal", "ns": 391094063059000, "id": 2, "frame": 314, "source": 225, "action": "TYPE"}
+{"kind": "receipt", "ns": 391094372653125, "id": 2, "frame": 318}
+{"kind": "wake", "ns": 391094372729875, "id": 2, "source": "pixels", "frame": 317, "anchor": 314, "delay_ms": 173.153625}
+{"kind": "discontinuity", "ns": 391095320085208, "frame": 327, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391095483209625, "frame": 308, "pts_ms": 28876, "commit": 18, "frames": [308], "age_ms": 2014.982667, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391097178906375, "frame": 347, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 391097355766458, "frame": 327, "pts_ms": 30709, "commit": 19, "frames": [327], "age_ms": 2051.36825, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391099032557500, "frame": 366, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391099209705083, "frame": 347, "pts_ms": 32578, "commit": 20, "frames": [347], "age_ms": 2041.4685, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391100888878666, "frame": 385, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391101057651583, "frame": 366, "pts_ms": 34429, "commit": 21, "frames": [366], "age_ms": 2038.651834, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391102742776041, "frame": 404, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391102922109791, "frame": 385, "pts_ms": 36281, "commit": 22, "frames": [385], "age_ms": 2051.062625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 391104616933041, "frame": 423, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 391104802945083, "frame": 404, "pts_ms": 38148, "commit": 23, "frames": [404], "age_ms": 2064.749167, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "visual_index", "ns": 391105484227750, "frame": 323, "pts_ms": 30128, "generation": 1, "commit": 3, "usage": {"totalTokens": 7972, "inputTokens": 7834, "cachedInputTokens": 6144, "cacheWriteInputTokens": 0, "outputTokens": 138, "reasoningOutputTokens": 0}, "transport": {"thread_id": "thread-33", "reported_model": "gpt-6.1-terra", "turn_id": "turn-43", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 10721.031209, "output_sha256": "4bff36861a3ded6d3ec14004f1000f4f7dc7e97034e2ddf856ba0674be9337ec", "menu_open": true, "empty": false, "city_matches": true, "options": 4}
+{"kind": "finish", "ns": 391105495309375, "outcome": "failed", "stage": "verify-2", "error": "ValueError: Typed value or unique suggestion not visible", "elapsed": 40.901359666, "calls": 4, "tokens": 30424, "wakes": ["pixels", "pixels"], "received": 434, "sampled": 154, "processed": 23, "skipped": 129, "incomplete_buffers": 0, "capture_queue_full": 42}

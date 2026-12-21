@@ -1,0 +1,5 @@
+[
+  {"key":"rental","path":"/cars","order":"AB","goal":"Set the rental car form so I can return it at a different location. Leave all fields and the driver age unchanged. Do not search.","text":"","score":"Different drop-off location checked, extra location field shown and both locations blank, driver age still checked."},
+  {"key":"visit","path":"/attractions","order":"BA","goal":"Prepare an attraction search by entering Lisbon in the destination field. Leave the dates alone. Do not choose a suggestion or run the search.","text":"Lisbon","score":"Destination field exactly Lisbon. No search or date change."},
+  {"key":"shorten","path":"/help/covid","order":"AB","goal":"Filter the questions to refunds only, then expand the answer about shortening a stay and receiving a partial refund. Keep the answer visible here.","text":"","score":"Refunds active, only refund questions shown and partial refund answer about the property policy expanded."}
+]

@@ -1,0 +1,331 @@
+{
+  "scope": "Post-hoc match of browser screenshot pairs. Delay is measured from wake log to observer log. No native capture or independent semantic grading.",
+  "index": "benchmarks/integration/travelhub-mac-2026-12-21.jsonl",
+  "median_delay_after_wake_ms": 683.4984999999999,
+  "records": [
+    {
+      "trial": "london-c",
+      "action_id": 1,
+      "anchor": 75,
+      "wake_frame": 76,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 74,
+      "observer_frames": [
+        75,
+        76
+      ],
+      "wake_ns": 354603587511625,
+      "observer_ns": 354604118946833,
+      "delay_after_wake_ms": 531.435,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "london-c",
+      "action_id": 2,
+      "anchor": 100,
+      "wake_frame": 101,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 98,
+      "observer_frames": [
+        101,
+        102
+      ],
+      "wake_ns": 354611592440541,
+      "observer_ns": 354612328346708,
+      "delay_after_wake_ms": 735.906,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "london-c",
+      "action_id": 3,
+      "anchor": 138,
+      "wake_frame": 139,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 136,
+      "observer_frames": [
+        139,
+        140
+      ],
+      "wake_ns": 354623549687833,
+      "observer_ns": 354624439129083,
+      "delay_after_wake_ms": 889.441,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "london-d",
+      "action_id": 1,
+      "anchor": 54,
+      "wake_frame": 55,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 54,
+      "observer_frames": [
+        55,
+        56
+      ],
+      "wake_ns": 354652923015458,
+      "observer_ns": 354653914680458,
+      "delay_after_wake_ms": 991.665,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "london-d",
+      "action_id": 2,
+      "anchor": 58,
+      "wake_frame": 59,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 58,
+      "observer_frames": [
+        59,
+        60
+      ],
+      "wake_ns": 354654374253708,
+      "observer_ns": 354655164537666,
+      "delay_after_wake_ms": 790.284,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "london-d",
+      "action_id": 3,
+      "anchor": 90,
+      "wake_frame": 91,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 88,
+      "observer_frames": [
+        91,
+        92
+      ],
+      "wake_ns": 354664549829416,
+      "observer_ns": 354665342246000,
+      "delay_after_wake_ms": 792.417,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-d",
+      "action_id": 1,
+      "anchor": 68,
+      "wake_frame": 69,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 68,
+      "observer_frames": [
+        69,
+        70
+      ],
+      "wake_ns": 354701912448166,
+      "observer_ns": 354702918414000,
+      "delay_after_wake_ms": 1005.966,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-d",
+      "action_id": 2,
+      "anchor": 71,
+      "wake_frame": 72,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 70,
+      "observer_frames": [
+        71,
+        72
+      ],
+      "wake_ns": 354703020537375,
+      "observer_ns": 354703532209750,
+      "delay_after_wake_ms": 511.672,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-d",
+      "action_id": 3,
+      "anchor": 111,
+      "wake_frame": 112,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 110,
+      "observer_frames": [
+        111,
+        112
+      ],
+      "wake_ns": 354715740213583,
+      "observer_ns": 354716306621958,
+      "delay_after_wake_ms": 566.408,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-c",
+      "action_id": 1,
+      "anchor": 84,
+      "wake_frame": 85,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 84,
+      "observer_frames": [
+        85,
+        86
+      ],
+      "wake_ns": 354747265622333,
+      "observer_ns": 354748015096583,
+      "delay_after_wake_ms": 749.474,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-c",
+      "action_id": 2,
+      "anchor": 116,
+      "wake_frame": 117,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 114,
+      "observer_frames": [
+        117,
+        118
+      ],
+      "wake_ns": 354757259915875,
+      "observer_ns": 354758090310083,
+      "delay_after_wake_ms": 830.394,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "tokyo-c",
+      "action_id": 3,
+      "anchor": 151,
+      "wake_frame": 152,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 150,
+      "observer_frames": [
+        151,
+        152
+      ],
+      "wake_ns": 354768283258166,
+      "observer_ns": 354768734980583,
+      "delay_after_wake_ms": 451.722,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-c",
+      "action_id": 1,
+      "anchor": 81,
+      "wake_frame": 82,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 80,
+      "observer_frames": [
+        81,
+        82
+      ],
+      "wake_ns": 354816216091833,
+      "observer_ns": 354816642676750,
+      "delay_after_wake_ms": 426.585,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-c",
+      "action_id": 2,
+      "anchor": 107,
+      "wake_frame": 108,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 106,
+      "observer_frames": [
+        107,
+        108
+      ],
+      "wake_ns": 354824373181458,
+      "observer_ns": 354824918517166,
+      "delay_after_wake_ms": 545.336,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-c",
+      "action_id": 3,
+      "anchor": 140,
+      "wake_frame": 141,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 140,
+      "observer_frames": [
+        141,
+        142
+      ],
+      "wake_ns": 354834788018666,
+      "observer_ns": 354835594736666,
+      "delay_after_wake_ms": 806.718,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-d",
+      "action_id": 1,
+      "anchor": 67,
+      "wake_frame": 68,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 66,
+      "observer_frames": [
+        67,
+        68
+      ],
+      "wake_ns": 354866080928166,
+      "observer_ns": 354866712018791,
+      "delay_after_wake_ms": 631.091,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-d",
+      "action_id": 2,
+      "anchor": 71,
+      "wake_frame": 72,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 70,
+      "observer_frames": [
+        71,
+        72
+      ],
+      "wake_ns": 354867508228791,
+      "observer_ns": 354867974566625,
+      "delay_after_wake_ms": 466.338,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    },
+    {
+      "trial": "york-d",
+      "action_id": 3,
+      "anchor": 105,
+      "wake_frame": 106,
+      "wake_source": "pixels",
+      "latest_observer_frame_at_wake": 104,
+      "observer_frames": [
+        105,
+        106
+      ],
+      "wake_ns": 354878332725916,
+      "observer_ns": 354878774620041,
+      "delay_after_wake_ms": 441.894,
+      "page_refresh": true,
+      "comparison_answer": "Yes",
+      "native_output": "</Silence>"
+    }
+  ]
+}

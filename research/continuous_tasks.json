@@ -1,0 +1,5 @@
+[
+  {"key":"role","path":"/dispute","order":"ABT","goal":"I represent the property. Set my role on this form. Leave everything else blank and do not submit.","score":"Partner selected, Guest unselected. No text entry or submission."},
+  {"key":"topics","path":"/partner-help","order":"BTA","goal":"Set the live topic filter to chargebacks and expand the matching topic so the relevant article title is visible. Do not open the article.","score":"Exact filter chargebacks, only Payments & Invoicing remains in Help Topics, its Handling chargebacks and disputes link visible."},
+  {"key":"rules","path":"/trust-and-safety","order":"TAB","goal":"Show me the community rules about respect and honest communication. Leave that section open on this page.","score":"Community guidelines body shows both Respect and dignity and Honest communication."}
+]

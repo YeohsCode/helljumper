@@ -25,6 +25,7 @@ class StateReply:
     additional_vision_calls: int = 0
     latency_ms: float = 0
     reason: str = ""
+    callback_to_answer_ms: float | None = None
 
     def record(self):
         return asdict(self)
@@ -79,8 +80,15 @@ class VideoState:
             result = StateReply("unavailable", question, reason="cache_timeout")
         else:
             age = self.latest.ms - answer["pts_ms"]
+            callback_ns = answer.get("callback_ns")
+            elapsed = (
+                (time.monotonic_ns() - callback_ns) / 1e6
+                if callback_ns is not None
+                else None
+            )
             current = (
                 0 <= age <= self.max_age_ms
+                and (elapsed is None or 0 <= elapsed <= self.max_age_ms)
                 and time.monotonic() - self.received <= 1.5
                 and observation_current(
                     answer["frame"], self.frames, self.latest.pixels
@@ -107,6 +115,7 @@ class VideoState:
                 and answer["finish_reason"] == "eos"
                 and answer["text"].strip()
                 else "stale_or_incomplete",
+                elapsed,
             )
         self.record({"event": "state_query", **result.record()})
         return result
@@ -138,6 +147,7 @@ class VideoState:
                 minimum_frame=minimum,
                 timeout=min(3, max(0.01, deadline - time.monotonic())),
             )
+            answered_at = time.monotonic()
             confirmed = False
             if result.status == "available":
                 try:
@@ -148,6 +158,12 @@ class VideoState:
             current = (
                 self.latest
                 and 0 <= self.latest.ms - result.pts_ms <= self.max_age_ms
+                and (
+                    result.callback_to_answer_ms is None
+                    or result.callback_to_answer_ms
+                    + 1000 * (time.monotonic() - answered_at)
+                    <= self.max_age_ms
+                )
                 and observation_current(result.frame, self.frames, self.latest.pixels)
             )
             if confirmed and current and time.monotonic() - self.received <= 1.5:

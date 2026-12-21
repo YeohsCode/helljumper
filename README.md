@@ -8,6 +8,8 @@ Helljumper is an experimental desktop agent for Apple Silicon Macs. Its native `
 
 The checkpoint is pinned and verified. On a 24 GB Mac, `--bits 4 --compact` enables INT4 language linear layers and an INT8 shared input embedding/output projection in `watch`, `bench replay` and `assist`. BF16 remains the default. See the [runtime results, semantic errors and reproduction commands](docs/efficientstream-runtime-2026-12-20.md). No model or screenshot fallback is used in state-only mode.
 
+The read-only [MiniCPM-o 4.5 duplex command](docs/minicpm-duplex-2026-12-21.md) accepts video and optional WAV input and streams text. Use `--all-frames` to retain every frame during offline replay.
+
 ![Synthetic quote window changing from loading to ready](fixtures/quote/web/quote-preview.gif)
 
 *The synthetic quote fixture. The page changes while the agent is watching. [Video](fixtures/quote/web/quote.mp4) · [HTML source](fixtures/quote/web/index.html)*

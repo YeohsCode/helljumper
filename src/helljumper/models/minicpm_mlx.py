@@ -4,6 +4,7 @@ import json
 import math
 from collections import deque
 from copy import copy
+from time import perf_counter_ns
 
 import mlx.core as mx
 import numpy as np
@@ -79,12 +80,15 @@ class MiniCPMStream:
         self.max_pixels = min(max_pixels, self.model.config.vision_config.image_size**2)
         self.window_ms = window_ms
         self.vision_calls = 0
+        self.profile_stages = False
+        self.brief_comparison = False
         self.reset()
         require_headroom(reserve=0)
 
     def reset(self):
         self.cache = [KVCache() for _ in self.lm.layers]
         self.last_frame = None
+        self.last_answer = None
         self.anchor_state = None
         self.page_index = 0
         self.last_comparison = None
@@ -93,6 +97,12 @@ class MiniCPMStream:
 
     def ids(self, text):
         return self.tokenizer.encode(text, add_special_tokens=False).ids
+
+    def _mark(self, name):
+        # Opt-in measurements only. The standard observer keeps lazy evaluation.
+        now = perf_counter_ns()
+        self._stages[name] = self._stages.get(name, 0) + (now - self._stage_start) / 1e6
+        self._stage_start = now
 
     def forward(self, ids, cache, position, visual=None):
         tokens = mx.array([ids])
@@ -127,7 +137,11 @@ class MiniCPMStream:
             self.anchor_state = [
                 tuple(mx.array(v) for v in c.state) for c in self.cache
             ]
+            if self.profile_stages:
+                mx.eval(self.anchor_state)
+                self._mark("anchor")
         w, h = size
+        restoring = features is not None
         if features is None:
             self.vision_calls += 1
             pixels = np.asarray(
@@ -135,9 +149,14 @@ class MiniCPMStream:
                 dtype=np.float32,
             )
             grid = [h // self.patch, w // self.patch]
-            features = self.model.get_vision_embedding(
-                [[mx.array(pixels / 127.5 - 1)]], [[grid]]
-            )[0][0]
+            inputs = mx.array(pixels / 127.5 - 1)
+            if self.profile_stages:
+                mx.eval(inputs)
+                self._mark("preprocess")
+            features = self.model.get_vision_embedding([[inputs]], [[grid]])[0][0]
+            if self.profile_stages:
+                mx.eval(features)
+                self._mark("vision")
         if features.shape[0] != self.model.config.query_num:
             raise RuntimeError("MiniCPM vision token count mismatch")
         ids = self.ids(f"[{frame.pts_ms} ms]<image>")
@@ -148,6 +167,9 @@ class MiniCPMStream:
         self.position += len(ids)
         self.frames.append((frame.pts_ms, len(ids)))
         self.last_frame = frame
+        if self.profile_stages:
+            mx.eval([layer.state for layer in self.cache])
+            self._mark("refresh" if restoring else "prefill")
         return features
 
     def evict(self, now):
@@ -177,15 +199,18 @@ class MiniCPMStream:
         )
         pos = self.position
         generated = []
+        finish_reason = "length"
         for _ in range(limit):
             if stop is not None and stop.is_set():
-                break
+                raise InterruptedError("Cache question cancelled")
             token = mx.argmax(self.forward(ids, cache, pos)).item()
             if token in self.ends:
+                finish_reason = "eos"
                 break
             generated.append(token)
             pos += len(ids)
             ids = [token]
+        self.last_answer = {"finish_reason": finish_reason, "token_ids": generated}
         return self.tokenizer.decode(generated, skip_special_tokens=True).strip()
 
     def update(self, chunk, command, stop):
@@ -213,6 +238,9 @@ class MiniCPMStream:
         previous = self.last_frame
         carried = bool(self.frames)
         size = image_size(chunk.frames[-1].pixels.size, self.max_pixels, self.patch)
+        if self.profile_stages:
+            self._stages = {}
+            self._stage_start = perf_counter_ns()
         features = [self.append_frame(frame, size, command) for frame in chunk.frames]
         comparison = None
         refresh = False
@@ -221,14 +249,30 @@ class MiniCPMStream:
             and previous.pixels.tobytes() != self.last_frame.pixels.tobytes()
         ):
             question = comparison_question(
-                previous.pts_ms, self.last_frame.pts_ms, command.change_question
+                previous.pts_ms,
+                self.last_frame.pts_ms,
+                command.change_question,
+                brief=self.brief_comparison and not command.change_question,
             )
+            if self.profile_stages:
+                self._mark("compare_setup")
             comparison = self.stream_question(question, 48, stop)
+            if self.profile_stages:
+                self._mark("compare")
             self.last_comparison = {
                 "question": question,
                 "answer": comparison,
                 "scope": "pre_refresh_candidate",
             }
+            if (
+                self.brief_comparison
+                and not command.change_question
+                and (
+                    self.last_answer["finish_reason"] != "eos"
+                    or comparison.upper() not in ("YES", "NO")
+                )
+            ):
+                raise RuntimeError(f"Incomplete binary comparison: {comparison!r}")
             refresh = confirmed_change(comparison)
         if refresh:
             for layer, state in zip(self.cache, self.anchor_state, strict=True):
@@ -244,11 +288,15 @@ class MiniCPMStream:
         if any(layer.offset != length for layer in self.cache):
             raise RuntimeError("MiniCPM KV length differs from recorded frame spans")
         direct = bool(command.stream_system)
+        if self.profile_stages:
+            self._mark("maintenance")
         raw = ""
         if direct or not carried or refresh:
             raw = self.stream_question(
                 command.text if direct else OBSERVE, 64 if direct else 32, stop
             )
+            if self.profile_stages:
+                self._mark("report")
         require_headroom(reserve=0)
         kind = (
             ("Response" if direct else "Observe")
@@ -260,6 +308,7 @@ class MiniCPMStream:
             raw,
             {
                 "encoded_frames": len(chunk.frames),
+                **({"stages_ms": self._stages} if self.profile_stages else {}),
                 "encoded_size": list(size),
                 "reused_frames": 0,
                 "visual_tokens": len(chunk.frames) * self.model.config.query_num,

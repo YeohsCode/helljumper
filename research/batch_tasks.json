@@ -1,0 +1,6 @@
+[
+  {"key":"dining","path":"/restaurants","order":"SM","goal":"Prepare a restaurant search for Kyoto. Set only the location or restaurant field to Kyoto. Do not search.","text":"Kyoto","score":"The location or restaurant field contains exactly Kyoto. Other search controls unchanged."},
+  {"key":"air","path":"/flights","order":"MS","goal":"Set up a one-way flight with direct flights only. Keep every other preference unchanged. Do not search.","text":"","score":"One way selected, Direct flights only checked, no search."},
+  {"key":"reference","path":"/dispute","order":"MS","goal":"As a guest, prepare this form by entering 60271948 as the confirmation number. Leave the rest unchanged. Do not submit.","text":"60271948","score":"Guest selected, confirmation number exactly 60271948 and remaining text inputs blank."},
+  {"key":"topics","path":"/partner-help","order":"SM","goal":"Set the live topic filter to chargebacks and expand the matching topic so the relevant article title is visible. Do not open the article.","text":"chargebacks","score":"Exact filter chargebacks, only Payments & Invoicing in topics and Handling chargebacks and disputes link visible."}
+]

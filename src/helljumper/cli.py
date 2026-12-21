@@ -25,6 +25,44 @@ def parser():
     p = argparse.ArgumentParser(prog="helljumper")
     commands = p.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
+    duplex = commands.add_parser(
+        "duplex", help="Read-only OpenBMB MiniCPM-o duplex video stream"
+    )
+    source = duplex.add_mutually_exclusive_group(required=True)
+    source.add_argument(
+        "--video",
+        type=Path,
+        help="Local video, decoded in order without dropping backlog",
+    )
+    source.add_argument("--window", type=int, help="Live Mac window ID")
+    duplex.add_argument(
+        "--capture-fps",
+        type=int,
+        help="Limit live ScreenCaptureKit delivery independently of model sampling",
+    )
+    duplex.add_argument("--region", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    samples = duplex.add_mutually_exclusive_group()
+    samples.add_argument(
+        "--fps", type=int, default=1, help="Frame samples per one-second duplex unit"
+    )
+    samples.add_argument(
+        "--all-frames",
+        action="store_true",
+        help="Pass every decoded video frame in its one-second unit",
+    )
+    duplex.add_argument(
+        "--audio-wav", type=Path, help="Aligned 16 kHz mono PCM16 input for --video"
+    )
+    duplex.add_argument(
+        "--seconds", type=float, default=60, help="Live capture duration"
+    )
+    duplex.add_argument(
+        "--instruction",
+        default="Streaming Omni Conversation. Answer the user's question about the visible screen briefly.",
+    )
+    duplex.add_argument(
+        "--question", help="Submit one final text-only follow-up to the same session"
+    )
     assist = commands.add_parser(
         "assist", help="Send a selected window to a configured visual planner"
     )
@@ -330,7 +368,11 @@ async def run(args, name):
 
 
 async def execute(args):
-    if args.command == "assist":
+    if args.command == "duplex":
+        from .streaming.duplex import observe
+
+        await observe(args, emit)
+    elif args.command == "assist":
         if sys.platform != "darwin" or args.window <= 0:
             raise ValueError("assist requires one Mac window ID")
         from .harness.assist import assist

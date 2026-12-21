@@ -1,0 +1,2020 @@
+{
+  "labels_sha256": "fb0392c1143113d00b7aa006812748ddf7f8f4d6d9ffe61931d680c39868101f",
+  "fresh": {
+    "model": "gpt-6.1-terra",
+    "log_sha256": "7450823ac27969c85442b5e59964f562f172f32180ab1e50f360efd3d78af1d7",
+    "script_sha256": "ca54c24b09f4565394a6479b6772f8ce470c59d6b9b4c7858ba89a6f7ec72837",
+    "tracker_sha256": null,
+    "totals": {
+      "cases": 23,
+      "hits": 17,
+      "abstentions": 6,
+      "misses": 0,
+      "wrong": 0,
+      "requests": 23,
+      "tokens": 168420,
+      "seconds": 145.372,
+      "local_median_ms": null,
+      "paths": {
+        "fresh": 23
+      }
+    },
+    "groups": {
+      "flights": {
+        "cases": 7,
+        "hits": 5,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 7,
+        "tokens": 51279,
+        "seconds": 43.935,
+        "local_median_ms": null,
+        "paths": {
+          "fresh": 7
+        }
+      },
+      "rental": {
+        "cases": 4,
+        "hits": 3,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 4,
+        "tokens": 29276,
+        "seconds": 26.801,
+        "local_median_ms": null,
+        "paths": {
+          "fresh": 4
+        }
+      },
+      "taxi": {
+        "cases": 5,
+        "hits": 3,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 5,
+        "tokens": 36585,
+        "seconds": 30.179,
+        "local_median_ms": null,
+        "paths": {
+          "fresh": 5
+        }
+      },
+      "rust": {
+        "cases": 7,
+        "hits": 6,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 7,
+        "tokens": 51280,
+        "seconds": 44.457,
+        "local_median_ms": null,
+        "paths": {
+          "fresh": 7
+        }
+      }
+    },
+    "rows": [
+      {
+        "group": "flights",
+        "path": "round.png",
+        "sha256": "6647f10962e386d46b47e2485a53680e7da72a8e40043f8cb3840ab912cdd0e2",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          474
+        ],
+        "hit": true,
+        "ms": 8891.844792,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":666}",
+          "usage": {
+            "totalTokens": 7325,
+            "inputTokens": 7292,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "direct.png",
+        "sha256": "53bafde60302e4b4e8896c6a4d698e632671a10c04e62af3ff2af966e3af2d5f",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 5236.067541,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665}",
+          "usage": {
+            "totalTokens": 7325,
+            "inputTokens": 7292,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "oneway.png",
+        "sha256": "e90fa97837e431fbe17aca68eb15d1eb27c6da39f329f4901ca391e94238d520",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 5876.559125,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665}",
+          "usage": {
+            "totalTokens": 7325,
+            "inputTokens": 7292,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "multi.png",
+        "sha256": "19b0cfa7985488255d5a082b9686d7ae1267c7cbb00bf6d21794cc537c8315a7",
+        "box": [
+          241,
+          656,
+          260,
+          676
+        ],
+        "point": [
+          250,
+          664
+        ],
+        "hit": true,
+        "ms": 5859.583958,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":934}",
+          "usage": {
+            "totalTokens": 7325,
+            "inputTokens": 7292,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "third.png",
+        "sha256": "180d33a3e4643ed86674e61e577822c5a114373a69ef61179932061af27cf4a9",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 6463.34725,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7292,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 35,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "backround.png",
+        "sha256": "4b82613a2d5f66f5ee46543a2f2b8a9c88d70c79eb877f8241556e10c89d495a",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 4924.207542,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665}",
+          "usage": {
+            "totalTokens": 7325,
+            "inputTokens": 7292,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "flights",
+        "path": "currency.png",
+        "sha256": "24c51a4665916d5ccad3f2ad61cc2413258c06d59559abb656dd4036aa2fca17",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 6683.431542,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7292,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 35,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rental",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          338
+        ],
+        "hit": true,
+        "ms": 7191.3395,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"City, airport, station, region\",\"role\":\"input\",\"x\":139,\"y\":475}",
+          "usage": {
+            "totalTokens": 7323,
+            "inputTokens": 7286,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 37,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rental",
+        "path": "drop.png",
+        "sha256": "8dff4bb356f8521f55d51446284c747f1d7645e636338770b6cb009d1b1e1ad7",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          178,
+          338
+        ],
+        "hit": true,
+        "ms": 8285.65725,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Pick-up location\",\"role\":\"input\",\"x\":141,\"y\":475}",
+          "usage": {
+            "totalTokens": 7319,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rental",
+        "path": "age.png",
+        "sha256": "bbc851980023ee01380ab80e5e130135bdd882164aec848e164827168029ce00",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          181,
+          337
+        ],
+        "hit": true,
+        "ms": 5730.068667,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Pick-up location\",\"role\":\"input\",\"x\":143,\"y\":474}",
+          "usage": {
+            "totalTokens": 7319,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rental",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5594.173833,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7315,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 29,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "taxi",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          490
+        ],
+        "hit": true,
+        "ms": 4678.924583,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":689}",
+          "usage": {
+            "totalTokens": 7317,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 31,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "taxi",
+        "path": "airport.png",
+        "sha256": "d4f70625661ab50a62780ce444e1a29605f5e4d5ffeb508c2e485fc0edbf9d71",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          490
+        ],
+        "hit": true,
+        "ms": 7340.048334,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":689}",
+          "usage": {
+            "totalTokens": 7317,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 31,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "taxi",
+        "path": "languages.png",
+        "sha256": "38989409b08e53a3f9c0d2d37772c7ef83b010a0ecb2aa8006bc3e693464b8d0",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5961.705459,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"Search\",\"role\":\"button\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7319,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "taxi",
+        "path": "picked.png",
+        "sha256": "c6613aa330d5842d5666970cfd84c5907cb6d8bcffc775d577f070e6ccc45ed3",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          491
+        ],
+        "hit": true,
+        "ms": 6983.417042,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":690}",
+          "usage": {
+            "totalTokens": 7317,
+            "inputTokens": 7286,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 31,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "taxi",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5214.550292,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7315,
+            "inputTokens": 7286,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 29,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "book.png",
+        "sha256": "4f2128243134a823571289fcb90246e5889765b8935a2658b0bd91f14b344b49",
+        "box": [
+          28,
+          170,
+          141,
+          191
+        ],
+        "point": [
+          86,
+          182
+        ],
+        "hit": true,
+        "ms": 9732.7185,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":253}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "install.png",
+        "sha256": "74eb12392987f46f87acbb49dfb4f11341fe66e99d394848d26f3b1befa8b86d",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          86,
+          484
+        ],
+        "hit": true,
+        "ms": 5578.229791,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":68,\"y\":681}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "lookup.png",
+        "sha256": "aa5458ea3ab1cb6c0e03f5a61e2c1913dfaeb4dc31749eb5bc9ff7796e1c8bbd",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 5911.62575,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":680}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "traits.png",
+        "sha256": "afe04f56c21422916eaeb7b0aae712f1c0d6dafa4a381ea63bea5b0261348953",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 5737.370333,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":680}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "results.png",
+        "sha256": "9046202ab54428892b0d2f7ed9c9970688b03a69af5362351d9bfebd73c2e725",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          484
+        ],
+        "hit": true,
+        "ms": 6604.851291,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":681}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "collapsed.png",
+        "sha256": "1b6ba345a7609f760a13053071e1bab880694e1e85f5df38335cd325359b0d2d",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 4945.631667,
+        "remote": {
+          "raw": "{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}",
+          "usage": {
+            "totalTokens": 7318,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 29,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      },
+      {
+        "group": "rust",
+        "path": "restored.png",
+        "sha256": "ee0cfe421e94072ce8fec1a784d23b9fe54bd7c3fd8b115f237322767193e07b",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          81,
+          484
+        ],
+        "hit": true,
+        "ms": 5946.426417,
+        "remote": {
+          "raw": "{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":64,\"y\":681}",
+          "usage": {
+            "totalTokens": 7327,
+            "inputTokens": 7289,
+            "cachedInputTokens": 6016,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 38,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "fresh"
+      }
+    ]
+  },
+  "reuse": {
+    "model": "gpt-6.1-terra",
+    "log_sha256": "0aed3c6e9e527102dbb812feb94cd04557d80298e4eb3735d303eac2e09357eb",
+    "script_sha256": "69c8605e354d00c548334a9b3d82c03852fb160edd2062c826e208bc33dfd07b",
+    "tracker_sha256": "c20bb00a43fd0bf3ca6e224025868df4c7fe9764f819d0d34e5f720f0fa8a91c",
+    "totals": {
+      "cases": 23,
+      "hits": 17,
+      "abstentions": 6,
+      "misses": 0,
+      "wrong": 0,
+      "requests": 16,
+      "tokens": 119867,
+      "seconds": 114.88,
+      "local_median_ms": 49.84,
+      "paths": {
+        "initial": 7,
+        "unconfirmed": 8,
+        "stationary": 7,
+        "resized": 1
+      }
+    },
+    "groups": {
+      "flights": {
+        "cases": 7,
+        "hits": 5,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 6,
+        "tokens": 44962,
+        "seconds": 50.925,
+        "local_median_ms": 59.93,
+        "paths": {
+          "initial": 2,
+          "unconfirmed": 4,
+          "stationary": 1
+        }
+      },
+      "rental": {
+        "cases": 4,
+        "hits": 3,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 2,
+        "tokens": 14980,
+        "seconds": 11.973,
+        "local_median_ms": 46.25,
+        "paths": {
+          "initial": 1,
+          "stationary": 2,
+          "unconfirmed": 1
+        }
+      },
+      "taxi": {
+        "cases": 5,
+        "hits": 3,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 4,
+        "tokens": 29942,
+        "seconds": 27.512,
+        "local_median_ms": 45.75,
+        "paths": {
+          "initial": 2,
+          "stationary": 1,
+          "unconfirmed": 2
+        }
+      },
+      "rust": {
+        "cases": 7,
+        "hits": 6,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 4,
+        "tokens": 29983,
+        "seconds": 24.469,
+        "local_median_ms": 50.93,
+        "paths": {
+          "initial": 2,
+          "resized": 1,
+          "stationary": 3,
+          "unconfirmed": 1
+        }
+      }
+    },
+    "rows": [
+      {
+        "group": "flights",
+        "path": "round.png",
+        "sha256": "6647f10962e386d46b47e2485a53680e7da72a8e40043f8cb3840ab912cdd0e2",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 10621.94225,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":665}}",
+          "usage": {
+            "totalTokens": 7496,
+            "inputTokens": 7437,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "flights",
+        "path": "direct.png",
+        "sha256": "53bafde60302e4b4e8896c6a4d698e632671a10c04e62af3ff2af966e3af2d5f",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 5963.256333,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":666}}",
+          "usage": {
+            "totalTokens": 7496,
+            "inputTokens": 7437,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "oneway.png",
+        "sha256": "e90fa97837e431fbe17aca68eb15d1eb27c6da39f329f4901ca391e94238d520",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 59.929834,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "flights",
+        "path": "multi.png",
+        "sha256": "19b0cfa7985488255d5a082b9686d7ae1267c7cbb00bf6d21794cc537c8315a7",
+        "box": [
+          241,
+          656,
+          260,
+          676
+        ],
+        "point": [
+          250,
+          664
+        ],
+        "hit": true,
+        "ms": 7806.257917,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":934},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":934}}",
+          "usage": {
+            "totalTokens": 7496,
+            "inputTokens": 7437,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "third.png",
+        "sha256": "180d33a3e4643ed86674e61e577822c5a114373a69ef61179932061af27cf4a9",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 8434.48875,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"checkbox\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7490,
+            "inputTokens": 7437,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "backround.png",
+        "sha256": "4b82613a2d5f66f5ee46543a2f2b8a9c88d70c79eb877f8241556e10c89d495a",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 10756.323833,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":666}}",
+          "usage": {
+            "totalTokens": 7496,
+            "inputTokens": 7437,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "flights",
+        "path": "currency.png",
+        "sha256": "24c51a4665916d5ccad3f2ad61cc2413258c06d59559abb656dd4036aa2fca17",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 7282.69175,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7488,
+            "inputTokens": 7437,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rental",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          337
+        ],
+        "hit": true,
+        "ms": 6591.735708,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"City, airport, station, region\",\"role\":\"input\",\"x\":139,\"y\":474},\"anchor\":{\"visible\":true,\"label\":\"Car hire for any kind of trip\",\"role\":\"heading\",\"x\":244,\"y\":252}}",
+          "usage": {
+            "totalTokens": 7498,
+            "inputTokens": 7431,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 67,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "rental",
+        "path": "drop.png",
+        "sha256": "8dff4bb356f8521f55d51446284c747f1d7645e636338770b6cb009d1b1e1ad7",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          337
+        ],
+        "hit": true,
+        "ms": 45.654084,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rental",
+        "path": "age.png",
+        "sha256": "bbc851980023ee01380ab80e5e130135bdd882164aec848e164827168029ce00",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          337
+        ],
+        "hit": true,
+        "ms": 46.846042,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rental",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5289.209417,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7482,
+            "inputTokens": 7431,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "taxi",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          491
+        ],
+        "hit": true,
+        "ms": 6483.125042,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":690},\"anchor\":{\"visible\":true,\"label\":\"Book your airport taxi\",\"role\":\"heading\",\"x\":200,\"y\":253}}",
+          "usage": {
+            "totalTokens": 7489,
+            "inputTokens": 7431,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "taxi",
+        "path": "airport.png",
+        "sha256": "d4f70625661ab50a62780ce444e1a29605f5e4d5ffeb508c2e485fc0edbf9d71",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          491
+        ],
+        "hit": true,
+        "ms": 45.754459,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "taxi",
+        "path": "languages.png",
+        "sha256": "38989409b08e53a3f9c0d2d37772c7ef83b010a0ecb2aa8006bc3e693464b8d0",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 7591.610334,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7482,
+            "inputTokens": 7431,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "taxi",
+        "path": "picked.png",
+        "sha256": "c6613aa330d5842d5666970cfd84c5907cb6d8bcffc775d577f070e6ccc45ed3",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          491
+        ],
+        "hit": true,
+        "ms": 7488.429792,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":690},\"anchor\":{\"visible\":true,\"label\":\"Book your airport taxi\",\"role\":\"heading\",\"x\":201,\"y\":252}}",
+          "usage": {
+            "totalTokens": 7489,
+            "inputTokens": 7431,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "taxi",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5903.509375,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7482,
+            "inputTokens": 7431,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rust",
+        "path": "book.png",
+        "sha256": "4f2128243134a823571289fcb90246e5889765b8935a2658b0bd91f14b344b49",
+        "box": [
+          28,
+          170,
+          141,
+          191
+        ],
+        "point": [
+          86,
+          182
+        ],
+        "hit": true,
+        "ms": 5159.837417,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":253},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"section heading\",\"x\":53,\"y\":171}}",
+          "usage": {
+            "totalTokens": 7500,
+            "inputTokens": 7434,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 66,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "rust",
+        "path": "install.png",
+        "sha256": "74eb12392987f46f87acbb49dfb4f11341fe66e99d394848d26f3b1befa8b86d",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 8010.049666,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":680},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"text\",\"x\":53,\"y\":171}}",
+          "usage": {
+            "totalTokens": 7499,
+            "inputTokens": 7434,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "resized"
+      },
+      {
+        "group": "rust",
+        "path": "lookup.png",
+        "sha256": "aa5458ea3ab1cb6c0e03f5a61e2c1913dfaeb4dc31749eb5bc9ff7796e1c8bbd",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 67.619417,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "traits.png",
+        "sha256": "afe04f56c21422916eaeb7b0aae712f1c0d6dafa4a381ea63bea5b0261348953",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 50.9285,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "results.png",
+        "sha256": "9046202ab54428892b0d2f7ed9c9970688b03a69af5362351d9bfebd73c2e725",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          85,
+          483
+        ],
+        "hit": true,
+        "ms": 49.84225,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "collapsed.png",
+        "sha256": "1b6ba345a7609f760a13053071e1bab880694e1e85f5df38335cd325359b0d2d",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5100.140208,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7485,
+            "inputTokens": 7434,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rust",
+        "path": "restored.png",
+        "sha256": "ee0cfe421e94072ce8fec1a784d23b9fe54bd7c3fd8b115f237322767193e07b",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          81,
+          483
+        ],
+        "hit": true,
+        "ms": 6030.88275,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":64,\"y\":680},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"heading\",\"x\":50,\"y\":171}}",
+          "usage": {
+            "totalTokens": 7499,
+            "inputTokens": 7434,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      }
+    ]
+  },
+  "recent": {
+    "model": "gpt-6.1-terra",
+    "log_sha256": "31e26c932545f6e4091bc2789c039e27170748128bfe97f9440c9d2a9541b7dc",
+    "script_sha256": "874cae6a44452fc42b9308a29196cf6097fab0573fe508a36a9bd1a6871b56f0",
+    "tracker_sha256": "3c7f59d3297bc7cd4d921c0fd946bf107479a122578e47bd408a64929b769e2b",
+    "totals": {
+      "cases": 23,
+      "hits": 17,
+      "abstentions": 6,
+      "misses": 0,
+      "wrong": 0,
+      "requests": 14,
+      "tokens": 104854,
+      "seconds": 88.096,
+      "local_median_ms": 60.08,
+      "paths": {
+        "initial": 5,
+        "unconfirmed": 8,
+        "stationary": 7,
+        "restored": 2,
+        "resized": 1
+      }
+    },
+    "groups": {
+      "flights": {
+        "cases": 7,
+        "hits": 5,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 5,
+        "tokens": 37456,
+        "seconds": 31.722,
+        "local_median_ms": 60.93,
+        "paths": {
+          "initial": 1,
+          "unconfirmed": 4,
+          "stationary": 1,
+          "restored": 1
+        }
+      },
+      "rental": {
+        "cases": 4,
+        "hits": 3,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 2,
+        "tokens": 14976,
+        "seconds": 11.78,
+        "local_median_ms": 52.03,
+        "paths": {
+          "initial": 1,
+          "stationary": 2,
+          "unconfirmed": 1
+        }
+      },
+      "taxi": {
+        "cases": 5,
+        "hits": 3,
+        "abstentions": 2,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 3,
+        "tokens": 22447,
+        "seconds": 16.803,
+        "local_median_ms": 59.51,
+        "paths": {
+          "initial": 1,
+          "stationary": 1,
+          "unconfirmed": 2,
+          "restored": 1
+        }
+      },
+      "rust": {
+        "cases": 7,
+        "hits": 6,
+        "abstentions": 1,
+        "misses": 0,
+        "wrong": 0,
+        "requests": 4,
+        "tokens": 29975,
+        "seconds": 27.791,
+        "local_median_ms": 51.01,
+        "paths": {
+          "initial": 2,
+          "resized": 1,
+          "stationary": 3,
+          "unconfirmed": 1
+        }
+      }
+    },
+    "rows": [
+      {
+        "group": "flights",
+        "path": "round.png",
+        "sha256": "6647f10962e386d46b47e2485a53680e7da72a8e40043f8cb3840ab912cdd0e2",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 7653.823917,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":666}}",
+          "usage": {
+            "totalTokens": 7494,
+            "inputTokens": 7435,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "flights",
+        "path": "direct.png",
+        "sha256": "53bafde60302e4b4e8896c6a4d698e632671a10c04e62af3ff2af966e3af2d5f",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 5189.487667,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":665},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":665}}",
+          "usage": {
+            "totalTokens": 7494,
+            "inputTokens": 7435,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "oneway.png",
+        "sha256": "e90fa97837e431fbe17aca68eb15d1eb27c6da39f329f4901ca391e94238d520",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 60.620667,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "flights",
+        "path": "multi.png",
+        "sha256": "19b0cfa7985488255d5a082b9686d7ae1267c7cbb00bf6d21794cc537c8315a7",
+        "box": [
+          241,
+          656,
+          260,
+          676
+        ],
+        "point": [
+          250,
+          664
+        ],
+        "hit": true,
+        "ms": 7712.919459,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"checkbox\",\"x\":198,\"y\":934},\"anchor\":{\"visible\":true,\"label\":\"Direct flights only\",\"role\":\"text\",\"x\":259,\"y\":935}}",
+          "usage": {
+            "totalTokens": 7494,
+            "inputTokens": 7435,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "third.png",
+        "sha256": "180d33a3e4643ed86674e61e577822c5a114373a69ef61179932061af27cf4a9",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5563.245958,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"checkbox\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7488,
+            "inputTokens": 7435,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 53,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "flights",
+        "path": "backround.png",
+        "sha256": "4b82613a2d5f66f5ee46543a2f2b8a9c88d70c79eb877f8241556e10c89d495a",
+        "box": [
+          241,
+          464,
+          260,
+          484
+        ],
+        "point": [
+          250,
+          473
+        ],
+        "hit": true,
+        "ms": 61.236334,
+        "remote": null,
+        "reason": "restored"
+      },
+      {
+        "group": "flights",
+        "path": "currency.png",
+        "sha256": "24c51a4665916d5ccad3f2ad61cc2413258c06d59559abb656dd4036aa2fca17",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5480.955833,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7486,
+            "inputTokens": 7435,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rental",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          338
+        ],
+        "hit": true,
+        "ms": 5919.730833,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"City, airport, station, region\",\"role\":\"input\",\"x\":139,\"y\":475},\"anchor\":{\"visible\":true,\"label\":\"Car hire for any kind of trip\",\"role\":\"heading\",\"x\":244,\"y\":254}}",
+          "usage": {
+            "totalTokens": 7496,
+            "inputTokens": 7429,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 67,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "rental",
+        "path": "drop.png",
+        "sha256": "8dff4bb356f8521f55d51446284c747f1d7645e636338770b6cb009d1b1e1ad7",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          338
+        ],
+        "hit": true,
+        "ms": 60.083084,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rental",
+        "path": "age.png",
+        "sha256": "bbc851980023ee01380ab80e5e130135bdd882164aec848e164827168029ce00",
+        "box": [
+          40,
+          315,
+          617,
+          361
+        ],
+        "point": [
+          176,
+          338
+        ],
+        "hit": true,
+        "ms": 43.969708,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rental",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 5756.408708,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7480,
+            "inputTokens": 7429,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "taxi",
+        "path": "taxi.png",
+        "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          490
+        ],
+        "hit": true,
+        "ms": 4407.183834,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"Search\",\"role\":\"button\",\"x\":79,\"y\":689},\"anchor\":{\"visible\":true,\"label\":\"Book your airport taxi\",\"role\":\"heading\",\"x\":201,\"y\":253}}",
+          "usage": {
+            "totalTokens": 7487,
+            "inputTokens": 7429,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 58,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "taxi",
+        "path": "airport.png",
+        "sha256": "d4f70625661ab50a62780ce444e1a29605f5e4d5ffeb508c2e485fc0edbf9d71",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          490
+        ],
+        "hit": true,
+        "ms": 60.414458,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "taxi",
+        "path": "languages.png",
+        "sha256": "38989409b08e53a3f9c0d2d37772c7ef83b010a0ecb2aa8006bc3e693464b8d0",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 6217.395333,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7480,
+            "inputTokens": 7429,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "taxi",
+        "path": "picked.png",
+        "sha256": "c6613aa330d5842d5666970cfd84c5907cb6d8bcffc775d577f070e6ccc45ed3",
+        "box": [
+          40,
+          466,
+          160,
+          517
+        ],
+        "point": [
+          100,
+          490
+        ],
+        "hit": true,
+        "ms": 58.601958,
+        "remote": null,
+        "reason": "restored"
+      },
+      {
+        "group": "taxi",
+        "path": "cars.png",
+        "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 6059.744083,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7480,
+            "inputTokens": 7429,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rust",
+        "path": "book.png",
+        "sha256": "4f2128243134a823571289fcb90246e5889765b8935a2658b0bd91f14b344b49",
+        "box": [
+          28,
+          170,
+          141,
+          191
+        ],
+        "point": [
+          86,
+          182
+        ],
+        "hit": true,
+        "ms": 5469.15175,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":67,\"y\":253},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"text\",\"x\":53,\"y\":171}}",
+          "usage": {
+            "totalTokens": 7497,
+            "inputTokens": 7432,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      },
+      {
+        "group": "rust",
+        "path": "install.png",
+        "sha256": "74eb12392987f46f87acbb49dfb4f11341fe66e99d394848d26f3b1befa8b86d",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          86,
+          484
+        ],
+        "hit": true,
+        "ms": 6583.013417,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":68,\"y\":681},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"text\",\"x\":53,\"y\":171}}",
+          "usage": {
+            "totalTokens": 7497,
+            "inputTokens": 7432,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 65,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "resized"
+      },
+      {
+        "group": "rust",
+        "path": "lookup.png",
+        "sha256": "aa5458ea3ab1cb6c0e03f5a61e2c1913dfaeb4dc31749eb5bc9ff7796e1c8bbd",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          86,
+          484
+        ],
+        "hit": true,
+        "ms": 68.7205,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "traits.png",
+        "sha256": "afe04f56c21422916eaeb7b0aae712f1c0d6dafa4a381ea63bea5b0261348953",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          86,
+          484
+        ],
+        "hit": true,
+        "ms": 49.600083,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "results.png",
+        "sha256": "9046202ab54428892b0d2f7ed9c9970688b03a69af5362351d9bfebd73c2e725",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          86,
+          484
+        ],
+        "hit": true,
+        "ms": 51.005,
+        "remote": null,
+        "reason": "stationary"
+      },
+      {
+        "group": "rust",
+        "path": "collapsed.png",
+        "sha256": "1b6ba345a7609f760a13053071e1bab880694e1e85f5df38335cd325359b0d2d",
+        "box": null,
+        "point": null,
+        "hit": true,
+        "ms": 7144.367333,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1},\"anchor\":{\"visible\":false,\"label\":\"\",\"role\":\"\",\"x\":-1,\"y\":-1}}",
+          "usage": {
+            "totalTokens": 7483,
+            "inputTokens": 7432,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 51,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "unconfirmed"
+      },
+      {
+        "group": "rust",
+        "path": "restored.png",
+        "sha256": "ee0cfe421e94072ce8fec1a784d23b9fe54bd7c3fd8b115f237322767193e07b",
+        "box": [
+          29,
+          474,
+          141,
+          494
+        ],
+        "point": [
+          81,
+          484
+        ],
+        "hit": true,
+        "ms": 8424.814083,
+        "remote": {
+          "raw": "{\"control\":{\"visible\":true,\"label\":\"1.2. Hello, World!\",\"role\":\"link\",\"x\":64,\"y\":681},\"anchor\":{\"visible\":true,\"label\":\"1. Getting Started\",\"role\":\"section heading\",\"x\":50,\"y\":172}}",
+          "usage": {
+            "totalTokens": 7498,
+            "inputTokens": 7432,
+            "cachedInputTokens": 6144,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 66,
+            "reasoningOutputTokens": 0
+          },
+          "rejected_seed": null
+        },
+        "reason": "initial"
+      }
+    ]
+  }
+}

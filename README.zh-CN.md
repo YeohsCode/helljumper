@@ -8,6 +8,8 @@
 
 权重固定版本并校验。24 GB Mac 可显式使用 `--bits 4 --compact`（语言线性层 INT4，共用的输入词表和输出投影 INT8），支持 `watch`、`bench replay` 和 `assist`。不指定精度时仍默认 BF16。见[真实运行数据、语义误报和复现命令](docs/efficientstream-runtime-2026-12-20.md)。状态模式没有模型或截图兜底。
 
+[MiniCPM-o 4.5 官方全双工入口](docs/minicpm-duplex-2026-12-21.md)使用独立的 `helljumper duplex` 命令，支持视频、可选 WAV 输入和流式文字输出。可用 `--all-frames` 在离线回放中保留每一帧。
+
 ![合成报价单窗口从加载中变为可操作](fixtures/quote/web/quote-preview.gif)
 
 *演示输入为合成报价单，页面会在观察过程中发生变化。[视频](fixtures/quote/web/quote.mp4) · [网页源码](fixtures/quote/web/index.html)*

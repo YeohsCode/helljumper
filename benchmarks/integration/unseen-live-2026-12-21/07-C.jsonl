@@ -1,0 +1,80 @@
+{"kind": "config", "ns": 392558546804000, "arm": "duplex", "region": [1034, 96, 1510, 1228], "window": 14976, "display": 1, "model": "gpt-6.1-terra", "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db", "task": "stay", "run": "07-C", "sha256": {"live_unseen.json": "06267406853faeb24409d137abbe4d2b892f21d66078516a80b25f7358b3f9ac", "live_unseen.py": "b5cfb712585cc9350b13137456cc4de3397e2682e2bb03374494d420de10e36d", "live_unseen.js": "855e1776a755ea35938bde7fa63c3621820b895d651afe913c43c5d6fcaa8ddb", "live_pair.py": "6df52b6d9bc56e11ea822d703abbc20222543f659a35dc31acdfdbfb3582b243", "decision.py": "eeb3285871562e20cd2e9e6552130d423b4bee14234c87e646a0b966d6f1081a", "travelhub_events.py": "cb50e2093b4e5afc6cb1828f5ed2621a764f7fd56f43c4c0c8cf80aa342d5742"}}
+{"kind": "loaded", "ns": 392569350661500, "seconds": 10.804034334025346}
+{"kind": "first", "ns": 392569476932291, "size": [1280, 1041], "callback": 392569450221166}
+{"kind": "discontinuity", "ns": 392571062906458, "frame": 17, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392571187501958, "frame": 0, "pts_ms": 0, "commit": 1, "frames": [0], "age_ms": 1737.271875, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392572661569333, "frame": 35, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392572749829958, "frame": 17, "pts_ms": 1506, "commit": 2, "frames": [17], "age_ms": 1714.9955, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392574335291708, "frame": 52, "reason": "capture_dropped_3"}
+{"kind": "update", "ns": 392574375784541, "frame": 35, "pts_ms": 3205, "commit": 3, "frames": [35], "age_ms": 1724.385625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392575888346250, "frame": 68, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392575995622500, "frame": 52, "pts_ms": 4883, "commit": 4, "frames": [52], "age_ms": 1666.594417, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392577484863541, "frame": 85, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392577604995291, "frame": 68, "pts_ms": 6424, "commit": 5, "frames": [68], "age_ms": 1734.461958, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392579088926916, "frame": 103, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392579201662791, "frame": 85, "pts_ms": 7927, "commit": 6, "frames": [85], "age_ms": 1737.3545, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392580108369875, "mode": "plan", "frame": 8, "pts_ms": 671, "generation": 1, "commit": 1, "reply": {"action": "CLICK", "args": "53 306", "evidence": "The entire home or apartment checkbox is currently unchecked."}, "usage": {"totalTokens": 8066, "inputTokens": 8031, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 35, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 9962.892334, "output_sha256": "87847227850aa8fd3d04a670b1d3944926dde17dd1fc7f0b76ce9ce648f1f582"}
+{"kind": "proposal", "ns": 392580125365291, "id": 1, "frame": 115, "source": 8, "action": "CLICK"}
+{"kind": "receipt", "ns": 392580779236333, "id": 1, "frame": 120}
+{"kind": "discontinuity", "ns": 392580782255875, "frame": 121, "reason": "capture_dropped_2"}
+{"kind": "wake", "ns": 392580795820041, "id": 1, "source": "pixels", "frame": 121, "anchor": 115, "delay_ms": 668.789959}
+{"kind": "update", "ns": 392580838928708, "frame": 103, "pts_ms": 9629, "commit": 7, "frames": [103], "age_ms": 1764.22175, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392582332963916, "frame": 137, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392582459294500, "frame": 121, "pts_ms": 11329, "commit": 8, "frames": [121], "age_ms": 1684.112542, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392583972909541, "frame": 154, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392584106101416, "frame": 137, "pts_ms": 12880, "commit": 9, "frames": [137], "age_ms": 1779.808541, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392585640981541, "frame": 172, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392585775056833, "frame": 154, "pts_ms": 14514, "commit": 10, "frames": [154], "age_ms": 1814.53675, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392587323894958, "mode": "plan", "frame": 127, "pts_ms": 11830, "generation": 1, "commit": 2, "reply": {"action": "CLICK", "args": "433 306", "evidence": "The work-travel checkbox is visibly unchecked; flights remain unchecked."}, "usage": {"totalTokens": 8108, "inputTokens": 8050, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 58, "reasoningOutputTokens": 18}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 6023.8075, "output_sha256": "cdb5b37cbba3a3ff2b4ba2828b4b3baacd3d20b7be098a32eb482203b36425d0"}
+{"kind": "proposal", "ns": 392587337126208, "id": 2, "frame": 189, "source": 127, "action": "CLICK"}
+{"kind": "discontinuity", "ns": 392587337219041, "frame": 190, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392587467374708, "frame": 172, "pts_ms": 16185, "commit": 11, "frames": [172], "age_ms": 1836.241042, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "receipt", "ns": 392588285183208, "id": 2, "frame": 201}
+{"kind": "wake", "ns": 392588286721333, "id": 2, "source": "pixels", "frame": 200, "anchor": 189, "delay_ms": 820.783458}
+{"kind": "discontinuity", "ns": 392589043627083, "frame": 208, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392589159769500, "frame": 190, "pts_ms": 17870, "commit": 12, "frames": [190], "age_ms": 1844.054333, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392590750321958, "frame": 226, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392590905380500, "frame": 208, "pts_ms": 19568, "commit": 13, "frames": [208], "age_ms": 1891.619541, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392592482079958, "frame": 244, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392592627036125, "frame": 226, "pts_ms": 21284, "commit": 14, "frames": [226], "age_ms": 1896.542334, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392594223408208, "frame": 262, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392594385416916, "frame": 244, "pts_ms": 23022, "commit": 15, "frames": [244], "age_ms": 1916.651208, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392595991737625, "frame": 281, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392596149679625, "frame": 262, "pts_ms": 24774, "commit": 16, "frames": [262], "age_ms": 1930.209416, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392596705654208, "mode": "plan", "frame": 205, "pts_ms": 19119, "generation": 1, "commit": 3, "reply": {"action": "WAIT", "args": "", "evidence": "The entire-place preference is checked and flights are off; the work checkbox is obscured by the pointer."}, "usage": {"totalTokens": 8112, "inputTokens": 8070, "cachedInputTokens": 6272, "cacheWriteInputTokens": 0, "outputTokens": 42, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 7672.184417, "output_sha256": "6b7928a0c28429663e8f04a3fc39a3840ce27b9bdeb0d6acefda9f95277f98e4"}
+{"kind": "discontinuity", "ns": 392597781391500, "frame": 301, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392597935861791, "frame": 281, "pts_ms": 26539, "commit": 17, "frames": [281], "age_ms": 1950.776084, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392599630036791, "frame": 320, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392599724879250, "frame": 301, "pts_ms": 28326, "commit": 18, "frames": [301], "age_ms": 1952.994833, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392601380365541, "frame": 338, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392601558412000, "frame": 320, "pts_ms": 30178, "commit": 19, "frames": [320], "age_ms": 1933.932542, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392603192318375, "mode": "plan", "frame": 289, "pts_ms": 27210, "generation": 1, "commit": 4, "reply": {"action": "WAIT", "args": "", "evidence": "The entire-place preference is checked and flights are off, but the work preference is obscured by the pointer."}, "usage": {"totalTokens": 8149, "inputTokens": 8070, "cachedInputTokens": 6272, "cacheWriteInputTokens": 0, "outputTokens": 79, "reasoningOutputTokens": 34}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 6459.904583, "output_sha256": "155ed1aa14f781d757907e266ec3f8c8dc1714fd2551bb7a66b5938051aca5ca"}
+{"kind": "discontinuity", "ns": 392603212243750, "frame": 357, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392603362480666, "frame": 338, "pts_ms": 31912, "commit": 20, "frames": [338], "age_ms": 2002.5325, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392605034768625, "frame": 376, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392605219486375, "frame": 357, "pts_ms": 33745, "commit": 21, "frames": [357], "age_ms": 2028.312625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392606887240875, "frame": 395, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392607073811708, "frame": 376, "pts_ms": 35581, "commit": 22, "frames": [376], "age_ms": 2046.406833, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392608754749500, "frame": 414, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392608946280875, "frame": 395, "pts_ms": 37433, "commit": 23, "frames": [395], "age_ms": 2067.485917, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392610627251541, "frame": 434, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392610818873708, "frame": 414, "pts_ms": 39302, "commit": 24, "frames": [414], "age_ms": 2070.00925, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392612526184166, "frame": 454, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392612722401750, "frame": 434, "pts_ms": 41169, "commit": 25, "frames": [434], "age_ms": 2107.815708, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392613428469166, "mode": "plan", "frame": 356, "pts_ms": 33415, "generation": 1, "commit": 5, "reply": {"action": "WAIT", "args": "", "evidence": "The work-travel checkbox is obscured by the pointer, so its selected state cannot be verified."}, "usage": {"totalTokens": 8143, "inputTokens": 8070, "cachedInputTokens": 0, "cacheWriteInputTokens": 0, "outputTokens": 73, "reasoningOutputTokens": 30}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 10220.867584, "output_sha256": "e87496398fc55d129fdb8fa1462115fba6690c787503f81cccf86054b53cf6a5"}
+{"kind": "discontinuity", "ns": 392614416024416, "frame": 474, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392614615274250, "frame": 454, "pts_ms": 43053, "commit": 26, "frames": [454], "age_ms": 2115.875625, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392616336053500, "frame": 495, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392616532883625, "frame": 474, "pts_ms": 44954, "commit": 27, "frames": [474], "age_ms": 2132.652584, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392618250470500, "frame": 515, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392618456938083, "frame": 495, "pts_ms": 46876, "commit": 28, "frames": [495], "age_ms": 2135.03375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392619302428916, "mode": "plan", "frame": 465, "pts_ms": 43974, "generation": 1, "commit": 6, "reply": {"action": "WAIT", "args": "", "evidence": "Entire-home preference is checked and flights are off; the work checkbox is obscured by the pointer."}, "usage": {"totalTokens": 8111, "inputTokens": 8070, "cachedInputTokens": 6272, "cacheWriteInputTokens": 0, "outputTokens": 41, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 5855.089084, "output_sha256": "ee5788c8b01dbae25c1693b3b49f2e8dfa21cb6aac07c018c43610d3879970fc"}
+{"kind": "discontinuity", "ns": 392620221941250, "frame": 536, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392620431684083, "frame": 515, "pts_ms": 48793, "commit": 29, "frames": [515], "age_ms": 2192.5255, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392622176008458, "frame": 557, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392622536980833, "frame": 536, "pts_ms": 50762, "commit": 30, "frames": [536], "age_ms": 2328.918541, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392624280656833, "frame": 579, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392624500192500, "frame": 560, "pts_ms": 52965, "commit": 31, "frames": [560], "age_ms": 2089.626458, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392626353644000, "frame": 601, "reason": "capture_dropped_2"}
+{"kind": "decision", "ns": 392626424367875, "mode": "plan", "frame": 527, "pts_ms": 49795, "generation": 1, "commit": 7, "reply": {"action": "WAIT", "args": "", "evidence": "Entire place is checked and flights are off; the work checkbox is obscured by the pointer."}, "usage": {"totalTokens": 8143, "inputTokens": 8070, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 73, "reasoningOutputTokens": 31}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 7100.292208, "output_sha256": "5b1c2cec7cd955293f2515936dbb2ba07e49f7ad41e33cf7199af4689e4482ca"}
+{"kind": "finish", "ns": 392626427982375, "outcome": "failed", "stage": "plan", "error": "ValueError: Decision budget exhausted", "elapsed": 56.977748167, "calls": 7, "tokens": 56832, "wakes": ["pixels", "pixels"], "received": 603, "sampled": 211, "processed": 31, "skipped": 178, "incomplete_buffers": 0, "capture_queue_full": 58}

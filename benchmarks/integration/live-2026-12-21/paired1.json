@@ -1,0 +1,412 @@
+{
+  "scope": "read-only real live macOS TravelHub video/cache and real persistent text-only planner; no input or task acceptance",
+  "score": null,
+  "language_linear_bits": 4,
+  "max_pixels": 230400,
+  "accepted": false,
+  "status": "executed_read_only_integration",
+  "queries": [
+    {
+      "status": "available",
+      "question": "Quote the current destination search input text. Distinguish placeholder from entered text.",
+      "answer_sha256": "3a5e2d3677674583ecdfc2a0352e7c2bb964eb42d1e101761384b3ec87e79022",
+      "generation": 1,
+      "frame": 8,
+      "pts_ms": 275,
+      "age_ms": 504,
+      "commit": 1,
+      "page": 0,
+      "additional_vision_calls": 0,
+      "latency_ms": 891.592459,
+      "reason": "",
+      "callback_to_answer_ms": 645.845166
+    },
+    {
+      "status": "available",
+      "question": "Quote the title and close-button label of any currently visible modal. If none is visible, say NONE.",
+      "answer_sha256": "b263f233699544d92cbdbb37a517f600202c10014c52c62b7b20f3ebd3d35e7b",
+      "generation": 1,
+      "frame": 23,
+      "pts_ms": 779,
+      "age_ms": 232,
+      "commit": 2,
+      "page": 0,
+      "additional_vision_calls": 0,
+      "latency_ms": 350.583791,
+      "reason": "",
+      "callback_to_answer_ms": 494.824542
+    },
+    {
+      "status": "available",
+      "question": "Quote one prominent current page label or modal title.",
+      "answer_sha256": "b263f233699544d92cbdbb37a517f600202c10014c52c62b7b20f3ebd3d35e7b",
+      "generation": 1,
+      "frame": 67,
+      "pts_ms": 2266,
+      "age_ms": 511,
+      "commit": 5,
+      "page": 0,
+      "additional_vision_calls": 0,
+      "latency_ms": 543.242,
+      "reason": "",
+      "callback_to_answer_ms": 556.196792
+    },
+    {
+      "status": "available",
+      "question": "Quote one prominent current page label or modal title.",
+      "answer_sha256": "b263f233699544d92cbdbb37a517f600202c10014c52c62b7b20f3ebd3d35e7b",
+      "generation": 1,
+      "frame": 112,
+      "pts_ms": 3779,
+      "age_ms": 471,
+      "commit": 8,
+      "page": 0,
+      "additional_vision_calls": 0,
+      "latency_ms": 528.018291,
+      "reason": "",
+      "callback_to_answer_ms": 573.190833
+    }
+  ],
+  "plans": [
+    {
+      "raw_sha256": "6d30ccd8122886de51a413a402e706438ddff8430fdfc0f017dc38b9c085db02",
+      "source": {
+        "status": "available",
+        "question": "Quote one prominent current page label or modal title.",
+        "answer_sha256": "b263f233699544d92cbdbb37a517f600202c10014c52c62b7b20f3ebd3d35e7b",
+        "generation": 1,
+        "frame": 141,
+        "pts_ms": 4762,
+        "age_ms": 510,
+        "commit": 10,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 338.664125,
+        "reason": "",
+        "callback_to_answer_ms": 553.14875
+      },
+      "request_ns": 388708726659625,
+      "reply_ns": 388716149508375,
+      "step_count": 1,
+      "latency_ms": 7422.849041,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-2",
+        "session_turn": 1,
+        "image_inputs": 0,
+        "persistent": true
+      },
+      "usage": {
+        "totalTokens": 6623,
+        "inputTokens": 6578,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 45,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "raw_sha256": "6569d2ad6758ef61b1d7cbaa68330cc633a5aa0695b9b4e52ce6bcb9716e42dd",
+      "source": {
+        "status": "available",
+        "question": "Quote one prominent current page label or modal title.",
+        "answer_sha256": "37f1d8545b20cd599e8774f53775464006b14224f595bab83e816c8b6e26e5be",
+        "generation": 1,
+        "frame": 377,
+        "pts_ms": 12761,
+        "age_ms": 512,
+        "commit": 26,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 714.6805,
+        "reason": "",
+        "callback_to_answer_ms": 694.536708
+      },
+      "request_ns": 388716866621333,
+      "reply_ns": 388719282038875,
+      "step_count": 1,
+      "latency_ms": 2415.417708,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-3",
+        "session_turn": 2,
+        "image_inputs": 0,
+        "persistent": true
+      },
+      "usage": {
+        "totalTokens": 6797,
+        "inputTokens": 6757,
+        "cachedInputTokens": 6575,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 40,
+        "reasoningOutputTokens": 0
+      }
+    }
+  ],
+  "provenance": {
+    "git_commit": "28bc80165199a49cea7ff8e72b10b9cefc6f8ab4",
+    "git_worktree_dirty": true,
+    "source_sha256": {
+      "benchmarks/osworld/agent.py": "879d4a4c285340f3a2ba27b25fe2bd1ab02576c2431b6393e76efc1fa6c42f33",
+      "benchmarks/osworld/compare.py": "da241add34efed4165d4dfa7694d84f39b6b49318e26cbff0490e00992fcb039",
+      "benchmarks/osworld/decision_pair.py": "9c8e6f6333ce5fbc32e6e970b45797e2300c25edc187e6dd5e4ee05fd056a9d6",
+      "benchmarks/osworld/display.py": "451ad335eb39c0ea232fe31b65ccbf397fd97d130d89f60723ac4f588f09d3ea",
+      "benchmarks/osworld/docker_boot.py": "8a27797a6010ab523a95cb0c108e586dec161e8aa452176646115f1c8892bb49",
+      "benchmarks/osworld/docker_image.py": "b2e2d5c9642b9e3fcc635d073696bcd91458132c0e55ecb49f83bdae4d60aecc",
+      "benchmarks/osworld/guest_replay.py": "fe2bafa3bd8839aa1068989afcbb6b52f185095309b764d1d0e1e0347cf042c4",
+      "benchmarks/osworld/host.py": "777fa44de5ca69abbf849d6b2af165afb8b57daf822bbceff7f5150c784d1d69",
+      "benchmarks/osworld/local_runtime.py": "60c7cecfca44e18dbe86afe2f097fa13b3f92db4a90a6b31cf8bb200c997ad04",
+      "benchmarks/osworld/local_site.py": "b9074a4915aace4ce7ad0f29b9f34a1838e21280dfc5e2c30cdc9fb76e2fc603",
+      "benchmarks/osworld/macos.py": "ebb8dd82d084e26bc04bfb9800973d5f36e6ac06ed089a5c3dacf0c643e1b332",
+      "benchmarks/osworld/native_qemu.py": "7d21df50bc06e27b7535f1bff6df7ec36f1bde221f519620ee91f2e17f6f4bf3",
+      "benchmarks/osworld/preflight.py": "a7918d5278f7c62ae826163fd346e0dd05b1d594acb96cf569487b4d2f3b253c",
+      "benchmarks/osworld/prepare.py": "ca6d7ec5c0cdb128d66257ae563f8bea1188ab501588b60517c6667ccd75ff70",
+      "benchmarks/osworld/probe_review.py": "d73a97bfc9420f0098bcb23491f7bc15090b8b51c13b7833dfa443cec9fd835c",
+      "benchmarks/osworld/replay_observer.py": "8c72efa01ad0ff41830360e848f25b480efefe75aadc9fae1a4b87da7ffce122",
+      "benchmarks/osworld/window.py": "f91b99ea6ae587438a533fdcba8871faac2693109975a1ffb8b2498c90574c91",
+      "pyproject.toml": "4aba67984bc73c0f889f69af4ed49ba007cb4ff3409731e812d7d74dcbacbebe",
+      "src/helljumper/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/cli.py": "a315036ead002cf35c4bc56b19e2ecd69208d2fc80c3349c150245c4f4a74c06",
+      "src/helljumper/contracts.py": "2525adce61f1bd0e6de9d582b5b53096db050bbd15e1afa7f39487fd093028e7",
+      "src/helljumper/diagnostics.py": "c8583399c461f0e2936e9ce0a329edb1a0a775975bd6db0bc049bca8536674df",
+      "src/helljumper/executor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/executor/guard.py": "c746c136fef85399539f5344d7bbda716f55b66fdda5bc27802043165e08b9ff",
+      "src/helljumper/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/harness/assist.py": "63ecb031c0932d0fab56433b424f0862828318a6f953510a9305725bce17ed85",
+      "src/helljumper/harness/codex_stdio.py": "1a555380a4890b67a10fe2916699129bac1edf6871e14b1dc4829db8b96b354e",
+      "src/helljumper/harness/control.py": "937f0e9bdb07c6c06f7c862ae9b4538491aac742b5cf1ff81c519f97d049c8a9",
+      "src/helljumper/harness/decision.py": "eeb3285871562e20cd2e9e6552130d423b4bee14234c87e646a0b966d6f1081a",
+      "src/helljumper/harness/grounding.py": "3095188dc2184228af36136a41a3e9e1748ab4c04a4b730d17668bb53c2a9ae9",
+      "src/helljumper/harness/plan.py": "62405ef0c7d109ef7ed78ca9512de58214590d12e1fd642216fe90979e5e72f3",
+      "src/helljumper/harness/quote.py": "4579c7141b5d9cfbfb6c79639fc4de19fe3f12c67040c0bfff26e3f167e01167",
+      "src/helljumper/harness/review.py": "33679b72a64967d4c8c59b83abcc6f3f3967fac78843c6bc061ba462f1b8f9b2",
+      "src/helljumper/harness/stream_control.py": "4fc88292c6640e61c60ae7f8c6722b262cae3d380d1af2c73e01483109a18f7b",
+      "src/helljumper/harness/vision.py": "d53dafedf7f7bf3eb457e5f4fa74c11444682c096e5726ce470ddda651ddf904",
+      "src/helljumper/harness/voice.py": "2f655c415bc7d10ab1f7a3f95bbc61b33ecb7802eec5d96716e1bcc69a88165f",
+      "src/helljumper/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/models/efficientstream_mlx.py": "2272922df8cb2a1179bde9353fc137d89332034c1f1c1d78b3922fc8da67cc04",
+      "src/helljumper/models/fetch.py": "1007eb1a6ccf791db57df0b3ccc6fae17ba6322b7421b3d506d5d20d60edd6b4",
+      "src/helljumper/models/minicpm_duplex.py": "b64192ed5e9b516ac7904022970fc911b5a6a5330ae0e5df1d520a2200ac2659",
+      "src/helljumper/models/minicpm_int4.py": "156b34ffb704422786ce514c452f7d70b5b95889313ef63b8f96e18b9543dd9e",
+      "src/helljumper/models/minicpm_mlx.py": "a3465e2c23c0e2ff22c13e170c8e3c07e0b6ef3ef6f3d35fdcdd5836022d791d",
+      "src/helljumper/models/page_policy.py": "900b8a9c4b507160f2010abeafea530c4c5a7114809674a4a85911476d186428",
+      "src/helljumper/models/scene.py": "db0c30d961a2cef29350db9e8341b9603c7bae4e4f6ae251f3188b778621e6b1",
+      "src/helljumper/models/temporal.py": "b0af90840ccd0cfc1e4577b7638fe5308c9cd53106ddae52f1838402a34fb7cd",
+      "src/helljumper/models/weights.py": "2b60ace8d7bf0cc2e64a1209f10e32c7f61d876df758d089d27246036f50e1cf",
+      "src/helljumper/platforms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/platforms/macos/capture.py": "9203f1de7d7b8f85eb68c9d59f856df9b9eca17f7c15105fb786e3dd934f8f69",
+      "src/helljumper/platforms/macos/desktop.py": "5957b9f947cd54a382c9e27a988a3650b4f6ad37691ca69bd5a7815ecee92459",
+      "src/helljumper/platforms/macos/input.py": "94d6d077a03a25000970b3c422df9f3b8a5a261fbeca04165c3c93890d561164",
+      "src/helljumper/platforms/macos/memory.py": "ad7a973f9aef36876797f7a59595e9427ab0e3e0d2145a6e7906b7ef6d9b52fc",
+      "src/helljumper/platforms/macos/recognition.py": "64535bfdd5a3cbd97bd2a85f7f8544736dda876718f2da1b3f3cb6a21da18dd5",
+      "src/helljumper/provenance.py": "762894637c78739aaeddf9e0b39a916824cb5285f42a09a8028597644e68a0c9",
+      "src/helljumper/streaming/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/helljumper/streaming/backend.py": "279fef8bfeeb83dceee1dccf9de181eb95b0f21743cfe5df05979bac07dafbd9",
+      "src/helljumper/streaming/duplex.py": "d3b508da7fa8ab9c949505d3ef227103380aff60be113fb3feedb398b0655ed1",
+      "src/helljumper/streaming/live.py": "d090b070a63e19b8e55eeffef8eb60255b7cd132a9a049e07dc9c96bf431a7d5",
+      "src/helljumper/streaming/scheduler.py": "0f578ed56b13f1076e3885147e77883982966bb3710a87f8ca873774cf48095e",
+      "src/helljumper/streaming/sources.py": "3a880fd3b28cf620dd35d896d782228aa025d28196eaceef62356b5ee4e65654",
+      "src/helljumper/streaming/state.py": "20918d733183cf8c9e8fc107908d608bb72a9ce281c67ce3ed6389779f5a50f8",
+      "uv.lock": "6a0d1b7c437c91f64351c3498bd7ca7ed563393e5e6212f4a96b3474e9734df5"
+    },
+    "packages": {
+      "av": "19.1.0",
+      "pillow": "13.0.0",
+      "mlx": "0.32.4",
+      "mlx-vlm": "0.8.5",
+      "numpy": "2.5.5"
+    },
+    "checkpoint": {
+      "repo": "ahmedheakl/EfficientStream-0.8B",
+      "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+      "license": "mit",
+      "files": {
+        "chat_template.jinja": [
+          5292,
+          "124386803f142761528f710e77ae483f5f8c4fc4"
+        ],
+        "chat_template.json": [
+          5502,
+          "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+        ],
+        "config.json": [
+          2711,
+          "06f5209713b8a2957ae8d941ad72c0452d1936d2"
+        ],
+        "generation_config.json": [
+          163,
+          "789a96b6215367bf18147230ea1a12c00cbe5e81"
+        ],
+        "model.safetensors": [
+          1706030528,
+          "bbadf74723512d665787ff301bb4e62017095293182b7ebcd47665c94f8ee202"
+        ],
+        "processor_config.json": [
+          1220,
+          "43c4343ec493f200e452f87a7c6649ecdfcce1ac"
+        ],
+        "tokenizer.json": [
+          19990261,
+          "fd07a7df7b4ae190e8792e6a0affcd9610a77d594f871f506267e392c82a32d5"
+        ],
+        "tokenizer_config.json": [
+          1164,
+          "875b7b0a3aabbd4e5e2888802dfbd5624a4a2060"
+        ]
+      }
+    }
+  },
+  "display": 1,
+  "window": {
+    "number": 14976,
+    "pid": 22245,
+    "bounds": [
+      0.0,
+      25.0,
+      2560.0,
+      1330.0
+    ]
+  },
+  "capture": "ScreenCaptureKit",
+  "region": [
+    1034,
+    96,
+    1510,
+    1228
+  ],
+  "target_fps": 4,
+  "observe_seconds": 3,
+  "chunk_ms": 500,
+  "counts": {
+    "delivered": 823,
+    "sampled": 112,
+    "capture_losses": 0,
+    "idle": 7,
+    "discontinuities": 0,
+    "submitted": 110,
+    "committed": 108,
+    "gaps": 0,
+    "unsampled": 711,
+    "pending_samples": 2,
+    "unresolved_at_stop": 2
+  },
+  "compact": true,
+  "location": false,
+  "condition_checks": [
+    {
+      "condition": "the search controls include a Search button",
+      "evidence": {
+        "status": "available",
+        "question": "Quote the current input-field values and any open menu or modal text. Preserve visible text exactly. Use page headings only if no such controls are visible. Do not infer values from the task goal, button names or previous frames.",
+        "answer_sha256": "d3573bf54a4bcd8a1cb7766ed7a477a55ea4b5a04de1790ce03945a81b21f0f9",
+        "generation": 1,
+        "frame": 465,
+        "pts_ms": 15760,
+        "age_ms": 746,
+        "commit": 32,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 744.015417,
+        "reason": "",
+        "callback_to_answer_ms": 868.824166
+      },
+      "raw_sha256": "9acec0d0253bd244f4234feff576ff7104aecc80117c7f15152945136f13c96d",
+      "confirmed": false,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-4",
+        "session_turn": 3,
+        "image_inputs": 0,
+        "persistent": true
+      }
+    },
+    {
+      "condition": "the search controls include a Search button",
+      "evidence": {
+        "status": "available",
+        "question": "Quote the current input-field values and any open menu or modal text. Preserve visible text exactly. Use page headings only if no such controls are visible. Do not infer values from the task goal, button names or previous frames.",
+        "answer_sha256": "f27e08f402a3671a0a7ede439e305372aac50ba7be40b2e60e72fb77ba1cdbdd",
+        "generation": 1,
+        "frame": 539,
+        "pts_ms": 18274,
+        "age_ms": 744,
+        "commit": 37,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 676.012875,
+        "reason": "",
+        "callback_to_answer_ms": 944.101083
+      },
+      "raw_sha256": "9acec0d0253bd244f4234feff576ff7104aecc80117c7f15152945136f13c96d",
+      "confirmed": false,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-5",
+        "session_turn": 4,
+        "image_inputs": 0,
+        "persistent": true
+      }
+    },
+    {
+      "condition": "the destination input field contains Paris",
+      "evidence": {
+        "status": "available",
+        "question": "Quote the current input-field values and any open menu or modal text. Preserve visible text exactly. Use page headings only if no such controls are visible. Do not infer values from the task goal, button names or previous frames.",
+        "answer_sha256": "e5f5011607f40a7767b0507c49dbe2b9b22c0ad456a04d7d9ad4d17945278d2c",
+        "generation": 1,
+        "frame": 642,
+        "pts_ms": 21760,
+        "age_ms": 750,
+        "commit": 44,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 821.537792,
+        "reason": "",
+        "callback_to_answer_ms": 939.525334
+      },
+      "raw_sha256": "d2d2f2545bac7d6db650be8b8adefa6da56c45a6df4997c3ab802a546cd7ec05",
+      "confirmed": false,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-6",
+        "session_turn": 5,
+        "image_inputs": 0,
+        "persistent": true
+      }
+    },
+    {
+      "condition": "the destination input field contains Paris",
+      "evidence": {
+        "status": "available",
+        "question": "Quote the current input-field values and any open menu or modal text. Preserve visible text exactly. Use page headings only if no such controls are visible. Do not infer values from the task goal, button names or previous frames.",
+        "answer_sha256": "e5f5011607f40a7767b0507c49dbe2b9b22c0ad456a04d7d9ad4d17945278d2c",
+        "generation": 1,
+        "frame": 716,
+        "pts_ms": 24279,
+        "age_ms": 743,
+        "commit": 49,
+        "page": 0,
+        "additional_vision_calls": 0,
+        "latency_ms": 694.58,
+        "reason": "",
+        "callback_to_answer_ms": 981.856
+      },
+      "raw_sha256": "d2d2f2545bac7d6db650be8b8adefa6da56c45a6df4997c3ab802a546cd7ec05",
+      "confirmed": false,
+      "transport": {
+        "thread_id": "thread-2",
+        "reported_model": "gpt-6.1-terra",
+        "turn_id": "turn-7",
+        "session_turn": 6,
+        "image_inputs": 0,
+        "persistent": true
+      }
+    }
+  ]
+}

@@ -1,7 +1,13 @@
 async function runTrial(hub, bridge, state, budgetMs = 40000) {
   const start = Date.now();
-  const site = 'http://127.0.0.1:18523/';
-  const sink = 'http://127.0.0.1:18524/';
+  const site = state.narrow === true ? 'http://127.0.0.1:18550/' : 'http://127.0.0.1:18523/';
+  const port = state.port ?? 18524;
+  const city = state.city ?? 'Paris';
+  if (!Number.isInteger(port) || port < 18524 || port > 18549 ||
+      !['Paris', 'Tokyo', 'New York', 'London'].includes(city)) {
+    throw Error('Unknown trial');
+  }
+  const sink = 'http://127.0.0.1:' + port + '/';
   while (Date.now() - start < budgetMs) {
     if (await hub.url() !== site || await bridge.url() !== sink) throw Error('Page changed');
     const image = await hub.getScreenshot({emit: false});
@@ -23,7 +29,7 @@ async function runTrial(hub, bridge, state, budgetMs = 40000) {
         throw Error('Invalid normalized point');
       }
       await hub.click(point.map((v, i) => Math.round((res.size[i] - 1) * v / 1000)));
-    } else if (res.action === 'TYPE' && res.id === 2 && res.args === 'Paris') {
+    } else if (res.action === 'TYPE' && res.id === 2 && res.args === city) {
       await hub.typeText(null, res.args);
     } else {
       throw Error('Outside authorized interaction');

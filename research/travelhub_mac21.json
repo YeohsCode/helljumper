@@ -1,0 +1,104 @@
+[
+  {
+    "path": "003.png",
+    "frame": 107,
+    "ms": 26683,
+    "sha256": "28c1e7e7a76747cc467462b7c5d773245e9c08a43e0168fdcc8f54e0903cf0e4",
+    "expected": {
+      "modal": "NO",
+      "text": "Where are you going?",
+      "value": "EMPTY"
+    }
+  },
+  {
+    "path": "004.png",
+    "frame": 218,
+    "ms": 54632,
+    "sha256": "9c0ca37805d856707d8ff4418df1b4de64222e6a00a15ee1ef5273bd85518b32",
+    "expected": {
+      "modal": "NO",
+      "text": "Where are you going?",
+      "value": "EMPTY"
+    }
+  },
+  {
+    "path": "005.png",
+    "frame": 246,
+    "ms": 61680,
+    "sha256": "a194601eacbbb183b2a9d9a166e4adb5c6d01a0cc2726d9a4896756f88a45c56",
+    "expected": {
+      "modal": "NO",
+      "text": "Where are you going?",
+      "value": "EMPTY"
+    }
+  },
+  {
+    "path": "006.png",
+    "frame": 312,
+    "ms": 78310,
+    "sha256": "a194601eacbbb183b2a9d9a166e4adb5c6d01a0cc2726d9a4896756f88a45c56",
+    "expected": {
+      "modal": "NO",
+      "text": "Where are you going?",
+      "value": "EMPTY"
+    }
+  },
+  {
+    "path": "007.png",
+    "frame": 354,
+    "ms": 88885,
+    "sha256": "b159724b1c0f1763194476fd94cac22972de5aae6785f6a54f25e0aeaa6165c5",
+    "expected": {
+      "modal": "NO",
+      "text": "Paris",
+      "value": "Paris"
+    }
+  },
+  {
+    "path": "008.png",
+    "frame": 411,
+    "ms": 103236,
+    "sha256": "b159724b1c0f1763194476fd94cac22972de5aae6785f6a54f25e0aeaa6165c5",
+    "expected": {
+      "modal": "NO",
+      "text": "Paris",
+      "value": "Paris"
+    }
+  },
+  {
+    "path": "009.png",
+    "frame": 463,
+    "ms": 116339,
+    "sha256": "354d9423169890d2b65b7efe9edd0749860273966caf39e9b7b18a7d3d648514",
+    "expected": {
+      "modal": "YES"
+    }
+  },
+  {
+    "path": "011.png",
+    "frame": 705,
+    "ms": 177294,
+    "sha256": "5b62b274b943ca7167024b179f1000350b04a6c6546b3e86bb9dab3e5fdc6718",
+    "expected": {
+      "modal": "YES"
+    }
+  },
+  {
+    "path": "013.png",
+    "frame": 799,
+    "ms": 200974,
+    "sha256": "cc3795f3090a20f215b3cf023f7d2deb49f4cf84cac302fd754060ecd7d320d1",
+    "expected": {
+      "modal": "YES"
+    }
+  },
+  {
+    "path": "015.png",
+    "frame": 878,
+    "ms": 220873,
+    "sha256": "e3e633029062a05250346f8714974f5c5eb787268793546cd92aa867f7c0f80c",
+    "expected": {
+      "modal": "YES"
+    }
+  }
+]

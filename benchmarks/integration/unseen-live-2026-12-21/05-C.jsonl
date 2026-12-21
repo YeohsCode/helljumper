@@ -1,0 +1,46 @@
+{"kind": "config", "ns": 392466055737833, "arm": "duplex", "region": [1034, 96, 1510, 1228], "window": 14976, "display": 1, "model": "gpt-6.1-terra", "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db", "task": "job", "run": "05-C", "sha256": {"live_unseen.json": "06267406853faeb24409d137abbe4d2b892f21d66078516a80b25f7358b3f9ac", "live_unseen.py": "b5cfb712585cc9350b13137456cc4de3397e2682e2bb03374494d420de10e36d", "live_unseen.js": "855e1776a755ea35938bde7fa63c3621820b895d651afe913c43c5d6fcaa8ddb", "live_pair.py": "6df52b6d9bc56e11ea822d703abbc20222543f659a35dc31acdfdbfb3582b243", "decision.py": "eeb3285871562e20cd2e9e6552130d423b4bee14234c87e646a0b966d6f1081a", "travelhub_events.py": "cb50e2093b4e5afc6cb1828f5ed2621a764f7fd56f43c4c0c8cf80aa342d5742"}}
+{"kind": "loaded", "ns": 392477053992250, "seconds": 10.998458665970247}
+{"kind": "first", "ns": 392477199756958, "size": [1280, 1041], "callback": 392477174393750}
+{"kind": "discontinuity", "ns": 392478779966666, "frame": 17, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392478895506791, "frame": 0, "pts_ms": 0, "commit": 1, "frames": [0], "age_ms": 1721.103291, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392480364572208, "frame": 34, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392480466000041, "frame": 17, "pts_ms": 1601, "commit": 2, "frames": [17], "age_ms": 1693.357083, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392481972945791, "frame": 52, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392482080711375, "frame": 34, "pts_ms": 3189, "commit": 3, "frames": [34], "age_ms": 1720.697708, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392483570841875, "frame": 69, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392483687198833, "frame": 52, "pts_ms": 4780, "commit": 4, "frames": [52], "age_ms": 1736.732333, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392485164530625, "mode": "plan", "frame": 8, "pts_ms": 670, "generation": 1, "commit": 1, "reply": {"action": "CLICK", "args": "150 434", "evidence": "The keyword field is empty; department and location are unrestricted."}, "usage": {"totalTokens": 8066, "inputTokens": 8029, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 37, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 7297.710583, "output_sha256": "6c5c1c9fe63e08907adc0415a850edb64ac636c5b35eb419ebe59a1a8489cb03"}
+{"kind": "proposal", "ns": 392485172313791, "id": 1, "frame": 85, "source": 8, "action": "CLICK"}
+{"kind": "discontinuity", "ns": 392485176341375, "frame": 86, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392485280658333, "frame": 69, "pts_ms": 6390, "commit": 5, "frames": [69], "age_ms": 1720.144042, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "receipt", "ns": 392485735417541, "id": 1, "frame": 92}
+{"kind": "wake", "ns": 392485735536416, "id": 1, "source": "pixels", "frame": 91, "anchor": 85, "delay_ms": 421.378458}
+{"kind": "discontinuity", "ns": 392486770383625, "frame": 103, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392486891175166, "frame": 86, "pts_ms": 7989, "commit": 6, "frames": [86], "age_ms": 1731.180833, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392488415629958, "frame": 121, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392488544079375, "frame": 103, "pts_ms": 9591, "commit": 7, "frames": [103], "age_ms": 1782.792667, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392490070921791, "frame": 139, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392490192712708, "frame": 121, "pts_ms": 11226, "commit": 8, "frames": [121], "age_ms": 1796.292459, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392490929764833, "mode": "plan", "frame": 97, "pts_ms": 8911, "generation": 1, "commit": 2, "reply": {"action": "TYPE", "args": "Robotics", "evidence": "The keyword field is focused; department and location are unrestricted."}, "usage": {"totalTokens": 8084, "inputTokens": 8048, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 36, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 4827.096208, "output_sha256": "fb3d19aa3338ba48a46bab3520842ab893fb36d05ed4b99d7741abb7d6eb6baa"}
+{"kind": "proposal", "ns": 392490944004958, "id": 2, "frame": 149, "source": 97, "action": "TYPE"}
+{"kind": "receipt", "ns": 392491713777041, "id": 2, "frame": 153}
+{"kind": "wake", "ns": 392491713873166, "id": 2, "source": "pixels", "frame": 151, "anchor": 149, "delay_ms": 143.931208}
+{"kind": "discontinuity", "ns": 392491735788583, "frame": 157, "reason": "capture_dropped_1"}
+{"kind": "update", "ns": 392491853518583, "frame": 139, "pts_ms": 12897, "commit": 9, "frames": [139], "age_ms": 1785.740333, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392493416697333, "frame": 175, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392493556403375, "frame": 157, "pts_ms": 14545, "commit": 10, "frames": [157], "age_ms": 1841.055375, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392495194055000, "frame": 194, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392495258142041, "frame": 175, "pts_ms": 16230, "commit": 11, "frames": [175], "age_ms": 1857.222791, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392496845723000, "frame": 211, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392496987051791, "frame": 194, "pts_ms": 18018, "commit": 12, "frames": [194], "age_ms": 1798.294125, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392497625408708, "mode": "plan", "frame": 154, "pts_ms": 14148, "generation": 1, "commit": 3, "reply": {"action": "DONE", "args": "", "evidence": "The keyword field contains Robotics, with All Departments and All Locations selected. The search button remains available."}, "usage": {"totalTokens": 8108, "inputTokens": 8067, "cachedInputTokens": 6272, "cacheWriteInputTokens": 0, "outputTokens": 41, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 5897.349375, "output_sha256": "bcf4ed4dce4aa177508a0cd9be4d633af885e74e64bb9d339ecfe56cc9ebab7a"}
+{"kind": "discontinuity", "ns": 392498681893291, "frame": 230, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392498763393041, "frame": 211, "pts_ms": 19650, "commit": 13, "frames": [211], "age_ms": 1940.849917, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392500437889583, "frame": 248, "reason": "capture_dropped_3"}
+{"kind": "update", "ns": 392500511991041, "frame": 230, "pts_ms": 21502, "commit": 14, "frames": [230], "age_ms": 1838.76125, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392502137431083, "frame": 266, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392502287477583, "frame": 248, "pts_ms": 23258, "commit": 15, "frames": [248], "age_ms": 1858.933125, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "discontinuity", "ns": 392503928082458, "frame": 285, "reason": "capture_dropped_2"}
+{"kind": "update", "ns": 392504089506291, "frame": 266, "pts_ms": 24954, "commit": 16, "frames": [266], "age_ms": 1964.891, "listen": true, "complete": false, "vision": 1, "response": false, "token": 151705}
+{"kind": "decision", "ns": 392505059390208, "mode": "verify", "frame": 220, "pts_ms": 20406, "generation": 1, "commit": 4, "reply": {"action": "DONE", "args": "", "evidence": "The keyword field shows Robotics, with All Departments and All Locations selected; the search button remains available."}, "usage": {"totalTokens": 8066, "inputTokens": 8025, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 41, "reasoningOutputTokens": 0}, "transport": {"reported_model": "gpt-6.1-terra", "session_turn": 1, "image_inputs": 1, "persistent": false}, "latency_ms": 7416.729375, "output_sha256": "7bff0023516868e0139e9dbebd3689a88a8eb4d3cb547c6d5debc0a174f4f967"}
+{"kind": "finish", "ns": 392505075648208, "outcome": "confirmed", "stage": "verify", "error": null, "elapsed": 27.901241208, "calls": 4, "tokens": 32324, "wakes": ["pixels", "pixels"], "received": 299, "sampled": 104, "processed": 16, "skipped": 86, "incomplete_buffers": 0, "capture_queue_full": 30}

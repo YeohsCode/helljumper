@@ -17,6 +17,7 @@ class Frame:
     scale: float = 1.0
     discontinuity: str | None = None
     idle: bool = False
+    callback_ns: int | None = None
 
 
 @dataclass(frozen=True)

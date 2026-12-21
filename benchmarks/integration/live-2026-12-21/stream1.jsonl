@@ -1,0 +1,51 @@
+{"event": "start", "arm": "stream", "window": 14976, "region": [1034, 96, 1510, 1228], "display_id": 1, "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1", "elapsed_s": 0.0}
+{"event": "stream_reset", "frame": 8, "elapsed_s": 2.745}
+{"event": "update", "generation": 1, "frame": 8, "pts_ms": 276, "commit": 1, "callback_to_commit_ms": 532.554, "elapsed_s": 2.749}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 8, "pts_ms": 276, "age_ms": 742, "commit": 1, "page": 0, "additional_vision_calls": 0, "latency_ms": 1121.68675, "callback_to_answer_ms": 877.02825, "answer_sha256": "572ed632af10d817c72762b07969635f9861a0535c1fe567104f7438beb3efb7", "elapsed_s": 3.096}
+{"event": "update", "generation": 1, "frame": 23, "pts_ms": 781, "commit": 2, "callback_to_commit_ms": 545.848, "elapsed_s": 3.263}
+{"event": "update", "generation": 1, "frame": 37, "pts_ms": 1262, "commit": 3, "callback_to_commit_ms": 415.51, "elapsed_s": 3.617}
+{"event": "update", "generation": 1, "frame": 52, "pts_ms": 1770, "commit": 4, "callback_to_commit_ms": 458.953, "elapsed_s": 4.165}
+{"event": "update", "generation": 1, "frame": 67, "pts_ms": 2280, "commit": 5, "callback_to_commit_ms": 430.661, "elapsed_s": 4.648}
+{"event": "update", "generation": 1, "frame": 81, "pts_ms": 2754, "commit": 6, "callback_to_commit_ms": 482.601, "elapsed_s": 5.173}
+{"event": "update", "generation": 1, "frame": 96, "pts_ms": 3269, "commit": 7, "callback_to_commit_ms": 441.096, "elapsed_s": 5.647}
+{"event": "update", "generation": 1, "frame": 110, "pts_ms": 3753, "commit": 8, "callback_to_commit_ms": 471.571, "elapsed_s": 6.161}
+{"event": "update", "generation": 1, "frame": 125, "pts_ms": 4258, "commit": 9, "callback_to_commit_ms": 488.66, "elapsed_s": 6.683}
+{"event": "update", "generation": 1, "frame": 140, "pts_ms": 4766, "commit": 10, "callback_to_commit_ms": 466.76, "elapsed_s": 7.171}
+{"event": "update", "generation": 1, "frame": 155, "pts_ms": 5266, "commit": 11, "callback_to_commit_ms": 499.424, "elapsed_s": 7.701}
+{"event": "update", "generation": 1, "frame": 170, "pts_ms": 5782, "commit": 12, "callback_to_commit_ms": 442.193, "elapsed_s": 8.16}
+{"event": "update", "generation": 1, "frame": 184, "pts_ms": 6259, "commit": 13, "callback_to_commit_ms": 487.93, "elapsed_s": 8.684}
+{"event": "state_plan", "call": 1, "frame": 8, "latency_ms": 5965.790125, "transport": {"thread_id": "thread-8", "reported_model": "gpt-6.1-terra", "turn_id": "turn-13", "session_turn": 1, "image_inputs": 0, "persistent": true}, "usage": {"totalTokens": 6739, "inputTokens": 6699, "cachedInputTokens": 3840, "cacheWriteInputTokens": 0, "outputTokens": 40, "reasoningOutputTokens": 0}, "raw_sha256": "4913a4e194b8af4423f13f0a64db0cbba3b17d71aaa3fb99f3636ee5ef36b444", "kinds": ["CLICK"], "elapsed_s": 9.062}
+{"event": "update", "generation": 1, "frame": 199, "pts_ms": 6767, "commit": 14, "callback_to_commit_ms": 467.331, "elapsed_s": 9.17}
+{"event": "update", "generation": 1, "frame": 214, "pts_ms": 7274, "commit": 15, "callback_to_commit_ms": 472.652, "elapsed_s": 9.683}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 214, "pts_ms": 7274, "age_ms": 476, "commit": 15, "page": 0, "additional_vision_calls": 0, "latency_ms": 911.729125, "callback_to_answer_ms": 765.604417, "answer_sha256": "068e8d6b0fc4211d557efde790dc8956367b03210d6822ed166682a67c64aa7f", "elapsed_s": 9.985}
+{"event": "locate", "status": "unavailable", "frame": 214, "elapsed_s": 9.986}
+{"event": "update", "generation": 1, "frame": 228, "pts_ms": 7750, "commit": 16, "callback_to_commit_ms": 493.365, "elapsed_s": 10.185}
+{"event": "update", "generation": 1, "frame": 243, "pts_ms": 8261, "commit": 17, "callback_to_commit_ms": 481.568, "elapsed_s": 10.682}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 243, "pts_ms": 8261, "age_ms": 992, "commit": 17, "page": 0, "additional_vision_calls": 0, "latency_ms": 1250.734084, "callback_to_answer_ms": 1073.8545, "answer_sha256": "faa2de2604e4baf83fb092e2a09f24f290e51bd1f1bb8719d9b284014d38ad2a", "elapsed_s": 11.28}
+{"event": "update", "generation": 1, "frame": 258, "pts_ms": 8774, "commit": 18, "callback_to_commit_ms": 780.729, "elapsed_s": 11.493}
+{"event": "update", "generation": 1, "frame": 272, "pts_ms": 9253, "commit": 19, "callback_to_commit_ms": 531.349, "elapsed_s": 11.724}
+{"event": "update", "generation": 1, "frame": 287, "pts_ms": 9759, "commit": 20, "callback_to_commit_ms": 489.033, "elapsed_s": 12.184}
+{"event": "update", "generation": 1, "frame": 302, "pts_ms": 10273, "commit": 21, "callback_to_commit_ms": 494.807, "elapsed_s": 12.705}
+{"event": "update", "generation": 1, "frame": 317, "pts_ms": 10782, "commit": 22, "callback_to_commit_ms": 466.528, "elapsed_s": 13.186}
+{"event": "update", "generation": 1, "frame": 331, "pts_ms": 11257, "commit": 23, "callback_to_commit_ms": 501.119, "elapsed_s": 13.695}
+{"event": "update", "generation": 1, "frame": 346, "pts_ms": 11771, "commit": 24, "callback_to_commit_ms": 479.869, "elapsed_s": 14.191}
+{"event": "update", "generation": 1, "frame": 361, "pts_ms": 12281, "commit": 25, "callback_to_commit_ms": 488.731, "elapsed_s": 14.709}
+{"event": "update", "generation": 1, "frame": 375, "pts_ms": 12755, "commit": 26, "callback_to_commit_ms": 525.287, "elapsed_s": 15.222}
+{"event": "state_plan", "call": 2, "frame": 243, "latency_ms": 4078.725, "transport": {"thread_id": "thread-8", "reported_model": "gpt-6.1-terra", "turn_id": "turn-14", "session_turn": 2, "image_inputs": 0, "persistent": true}, "usage": {"totalTokens": 7041, "inputTokens": 6985, "cachedInputTokens": 6696, "cacheWriteInputTokens": 0, "outputTokens": 56, "reasoningOutputTokens": 0}, "raw_sha256": "7dfc5d2e646043b2885edf120064061b3aca40bae1679c12a13dc49565c9844c", "kinds": ["LOOK"], "elapsed_s": 15.359}
+{"event": "update", "generation": 1, "frame": 390, "pts_ms": 13257, "commit": 27, "callback_to_commit_ms": 476.709, "elapsed_s": 15.673}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 390, "pts_ms": 13257, "age_ms": 750, "commit": 27, "page": 0, "additional_vision_calls": 0, "latency_ms": 826.970375, "callback_to_answer_ms": 993.929083, "answer_sha256": "4e7e6e0b24bb6a3be4a8786656c9bff08467bc9923b3f425af3bfa743316596d", "elapsed_s": 16.2}
+{"event": "update", "generation": 1, "frame": 405, "pts_ms": 13771, "commit": 28, "callback_to_commit_ms": 727.584, "elapsed_s": 16.436}
+{"event": "update", "generation": 1, "frame": 420, "pts_ms": 14275, "commit": 29, "callback_to_commit_ms": 445.392, "elapsed_s": 16.658}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 420, "pts_ms": 14275, "age_ms": 748, "commit": 29, "page": 0, "additional_vision_calls": 0, "latency_ms": 890.175667, "callback_to_answer_ms": 908.695875, "answer_sha256": "6bfaed7fd25b7a4163834e637f9fd11368f156511fffdf88af61480fd98a7e24", "elapsed_s": 17.131}
+{"event": "update", "generation": 1, "frame": 434, "pts_ms": 14752, "commit": 30, "callback_to_commit_ms": 666.632, "elapsed_s": 17.357}
+{"event": "update", "generation": 1, "frame": 449, "pts_ms": 15258, "commit": 31, "callback_to_commit_ms": 483.085, "elapsed_s": 17.68}
+{"event": "update", "generation": 1, "frame": 464, "pts_ms": 15775, "commit": 32, "callback_to_commit_ms": 486.365, "elapsed_s": 18.21}
+{"event": "update", "generation": 1, "frame": 478, "pts_ms": 16252, "commit": 33, "callback_to_commit_ms": 496.139, "elapsed_s": 18.692}
+{"event": "state_plan", "call": 3, "frame": 420, "latency_ms": 1880.16925, "transport": {"thread_id": "thread-8", "reported_model": "gpt-6.1-terra", "turn_id": "turn-15", "session_turn": 3, "image_inputs": 0, "persistent": true}, "usage": {"totalTokens": 7478, "inputTokens": 7438, "cachedInputTokens": 6982, "cacheWriteInputTokens": 0, "outputTokens": 40, "reasoningOutputTokens": 0}, "raw_sha256": "4913a4e194b8af4423f13f0a64db0cbba3b17d71aaa3fb99f3636ee5ef36b444", "kinds": ["CLICK"], "elapsed_s": 19.012}
+{"event": "update", "generation": 1, "frame": 493, "pts_ms": 16760, "commit": 34, "callback_to_commit_ms": 517.16, "elapsed_s": 19.217}
+{"event": "update", "generation": 1, "frame": 508, "pts_ms": 17274, "commit": 35, "callback_to_commit_ms": 471.502, "elapsed_s": 19.683}
+{"event": "state_query", "status": "available", "generation": 1, "frame": 508, "pts_ms": 17274, "age_ms": 745, "commit": 35, "page": 0, "additional_vision_calls": 0, "latency_ms": 978.846208, "callback_to_answer_ms": 818.459125, "answer_sha256": "6e8d7d4c6d267e25208c10dacbd33092dfefd5c47b3c564b3fc8bd43b9443d4f", "elapsed_s": 20.031}
+{"event": "locate", "status": "unavailable", "frame": 508, "elapsed_s": 20.031}
+{"event": "task_stopped", "elapsed_s": 20.031}
+{"event": "stop", "status": "UNAVAILABLE", "frame": 530, "elapsed_s": 20.031}
+{"event": "end", "counts": {"delivered": 532, "sampled": 73, "submitted": 72, "committed": 70, "dropped": 0}, "elapsed_s": 20.193}

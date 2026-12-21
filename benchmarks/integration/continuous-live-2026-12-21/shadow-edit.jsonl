@@ -1,0 +1,199 @@
+{"kind": "config", "ns": 398717171185250, "condition": "edit", "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1", "window": 14976, "region": [1034, 96, 1510, 1228], "sha256": {"live_quiet.py": "87153664f9d10c6ff3af6fbf4d4bcaf1247484b57bb11247eb98127ec9cc52b2", "live_pair.py": "20dad59fc5323c74ad3d77c768092e7ddc9cb6b53cdb9f7a73c4334ad66ffb07", "capture.py": "3f675a28c74b4f60a0d4996c92bb2d9e5f4be74733770e2717f0f735a759a7bb"}}
+{"kind": "first", "ns": 398719142926750, "size": [1280, 1041], "callback": 398719118562125}
+{"kind": "update", "ns": 398719860221875, "frame": 3, "pts_ms": 256, "commit": 1, "event": "Silence", "refresh": false, "generation": 1, "phase": "load", "encoded": 2, "idle": 0, "page": 0, "comparison": null, "extra_vision": null, "frames": [0, 3], "age_ms": 489.046, "reset": "new_task", "gap": 0}
+{"kind": "update", "ns": 398720534122708, "frame": 9, "pts_ms": 760, "commit": 2, "event": "Silence", "refresh": true, "generation": 1, "phase": "load", "encoded": 2, "idle": 0, "page": 1, "comparison": "Yes", "extra_vision": 0, "frames": [6, 9], "age_ms": 658.833, "reset": null, "gap": 0}
+{"kind": "update", "ns": 398720997795916, "frame": 15, "pts_ms": 1270, "commit": 3, "event": "Silence", "refresh": true, "generation": 1, "phase": "load", "encoded": 2, "idle": 0, "page": 2, "comparison": "Yes", "extra_vision": 0, "frames": [12, 15], "age_ms": 612.745, "reset": null, "gap": 0}
+{"kind": "baseline", "ns": 398721152231000, "frame": 24, "pts_ms": 2022, "states": 2}
+{"kind": "state", "ns": 398721236735000, "frame": 25, "pts_ms": 2107, "repeated": true}
+{"kind": "state", "ns": 398721313787958, "frame": 26, "pts_ms": 2188, "repeated": true}
+{"kind": "state", "ns": 398721419634875, "frame": 27, "pts_ms": 2273, "repeated": true}
+{"kind": "state", "ns": 398721503723875, "frame": 28, "pts_ms": 2357, "repeated": true}
+{"kind": "update", "ns": 398721510038625, "frame": 21, "pts_ms": 1770, "commit": 4, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 3, "comparison": "Yes", "extra_vision": 0, "frames": [18, 21], "age_ms": 620.865, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398721570154416, "frame": 29, "pts_ms": 2441, "repeated": true}
+{"kind": "state", "ns": 398721659217000, "frame": 30, "pts_ms": 2526, "repeated": true}
+{"kind": "delta", "ns": 398721660246208, "frame": 30, "pts_ms": 2526, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398721738111375, "frame": 31, "pts_ms": 2611, "repeated": true}
+{"kind": "state", "ns": 398721842827208, "frame": 32, "pts_ms": 2695, "repeated": true}
+{"kind": "state", "ns": 398721923815833, "frame": 33, "pts_ms": 2778, "repeated": true}
+{"kind": "state", "ns": 398722003946541, "frame": 34, "pts_ms": 2862, "repeated": true}
+{"kind": "update", "ns": 398722014223041, "frame": 27, "pts_ms": 2273, "commit": 5, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 4, "comparison": "Yes", "extra_vision": 0, "frames": [24, 27], "age_ms": 625.308, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398722074373500, "frame": 35, "pts_ms": 2947, "repeated": true}
+{"kind": "state", "ns": 398722161185291, "frame": 36, "pts_ms": 3030, "repeated": true}
+{"kind": "delta", "ns": 398722164854166, "frame": 36, "pts_ms": 3030, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398722239789125, "frame": 37, "pts_ms": 3113, "repeated": true}
+{"kind": "state", "ns": 398722332069416, "frame": 38, "pts_ms": 3197, "repeated": true}
+{"kind": "state", "ns": 398722423800041, "frame": 39, "pts_ms": 3280, "repeated": true}
+{"kind": "state", "ns": 398722498822000, "frame": 40, "pts_ms": 3363, "repeated": true}
+{"kind": "update", "ns": 398722519134250, "frame": 33, "pts_ms": 2778, "commit": 6, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 5, "comparison": "Yes", "extra_vision": 0, "frames": [30, 33], "age_ms": 624.429, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398722582321666, "frame": 41, "pts_ms": 3454, "repeated": true}
+{"kind": "state", "ns": 398722671023291, "frame": 42, "pts_ms": 3538, "repeated": true}
+{"kind": "delta", "ns": 398722672405208, "frame": 42, "pts_ms": 3538, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398722743223458, "frame": 43, "pts_ms": 3621, "repeated": true}
+{"kind": "state", "ns": 398722840023833, "frame": 44, "pts_ms": 3704, "repeated": true}
+{"kind": "state", "ns": 398722925377041, "frame": 45, "pts_ms": 3788, "repeated": true}
+{"kind": "state", "ns": 398723000589833, "frame": 46, "pts_ms": 3871, "repeated": true}
+{"kind": "update", "ns": 398723024350375, "frame": 39, "pts_ms": 3280, "commit": 7, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 6, "comparison": "Yes", "extra_vision": 0, "frames": [36, 39], "age_ms": 623.027, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398723083505666, "frame": 47, "pts_ms": 3955, "repeated": true}
+{"kind": "state", "ns": 398723171510125, "frame": 48, "pts_ms": 4039, "repeated": true}
+{"kind": "delta", "ns": 398723172269458, "frame": 48, "pts_ms": 4039, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398723245412041, "frame": 49, "pts_ms": 4123, "repeated": true}
+{"kind": "state", "ns": 398723348054458, "frame": 50, "pts_ms": 4207, "repeated": true}
+{"kind": "state", "ns": 398723438695625, "frame": 51, "pts_ms": 4290, "repeated": true}
+{"kind": "state", "ns": 398723515825666, "frame": 52, "pts_ms": 4374, "repeated": true}
+{"kind": "update", "ns": 398723542766375, "frame": 45, "pts_ms": 3788, "commit": 8, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 7, "comparison": "Yes", "extra_vision": 0, "frames": [42, 45], "age_ms": 634.263, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398723581663833, "frame": 53, "pts_ms": 4458, "repeated": true}
+{"kind": "state", "ns": 398723671604750, "frame": 54, "pts_ms": 4543, "repeated": true}
+{"kind": "delta", "ns": 398723672232541, "frame": 54, "pts_ms": 4543, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398723755843875, "frame": 55, "pts_ms": 4627, "repeated": true}
+{"kind": "state", "ns": 398723850895625, "frame": 56, "pts_ms": 4710, "repeated": true}
+{"kind": "state", "ns": 398723939688375, "frame": 57, "pts_ms": 4794, "repeated": true}
+{"kind": "state", "ns": 398724017559666, "frame": 58, "pts_ms": 4878, "repeated": true}
+{"kind": "update", "ns": 398724046163500, "frame": 51, "pts_ms": 4290, "commit": 9, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 8, "comparison": "Yes", "extra_vision": 0, "frames": [48, 51], "age_ms": 633.01, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398724091508041, "frame": 59, "pts_ms": 4962, "repeated": true}
+{"kind": "state", "ns": 398724172312541, "frame": 60, "pts_ms": 5046, "repeated": true}
+{"kind": "delta", "ns": 398724173238875, "frame": 60, "pts_ms": 5046, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398724255832541, "frame": 61, "pts_ms": 5128, "repeated": true}
+{"kind": "state", "ns": 398724352795375, "frame": 62, "pts_ms": 5212, "repeated": true}
+{"kind": "state", "ns": 398724444666208, "frame": 63, "pts_ms": 5296, "repeated": true}
+{"kind": "state", "ns": 398724525559125, "frame": 64, "pts_ms": 5381, "repeated": true}
+{"kind": "update", "ns": 398724554593666, "frame": 57, "pts_ms": 4794, "commit": 10, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 9, "comparison": "Yes", "extra_vision": 0, "frames": [54, 57], "age_ms": 641.929, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398724585778291, "frame": 65, "pts_ms": 5464, "repeated": true}
+{"kind": "state", "ns": 398724675604958, "frame": 66, "pts_ms": 5548, "repeated": true}
+{"kind": "delta", "ns": 398724676405333, "frame": 66, "pts_ms": 5548, "bbox": [97, 312, 105, 337]}
+{"kind": "state", "ns": 398724758385208, "frame": 67, "pts_ms": 5631, "repeated": true}
+{"kind": "state", "ns": 398724856789791, "frame": 68, "pts_ms": 5714, "repeated": false}
+{"kind": "delta", "ns": 398724857579416, "frame": 68, "pts_ms": 5714, "bbox": [57, 311, 1222, 1041]}
+{"kind": "state", "ns": 398724956996166, "frame": 69, "pts_ms": 5798, "repeated": false}
+{"kind": "state", "ns": 398725035897250, "frame": 70, "pts_ms": 5882, "repeated": false}
+{"kind": "update", "ns": 398725071036666, "frame": 63, "pts_ms": 5296, "commit": 11, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 10, "comparison": "Yes", "extra_vision": 0, "frames": [60, 63], "age_ms": 652.525, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398725092082583, "frame": 71, "pts_ms": 5967, "repeated": false}
+{"kind": "state", "ns": 398725175775708, "frame": 72, "pts_ms": 6049, "repeated": false}
+{"kind": "state", "ns": 398725263806458, "frame": 73, "pts_ms": 6138, "repeated": false}
+{"kind": "state", "ns": 398725357407708, "frame": 74, "pts_ms": 6222, "repeated": false}
+{"kind": "delta", "ns": 398725358433375, "frame": 74, "pts_ms": 6222, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398725456655833, "frame": 75, "pts_ms": 6306, "repeated": false}
+{"kind": "state", "ns": 398725535236833, "frame": 76, "pts_ms": 6390, "repeated": false}
+{"kind": "update", "ns": 398725570913666, "frame": 69, "pts_ms": 5798, "commit": 12, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 11, "comparison": "Yes", "extra_vision": 0, "frames": [66, 69], "age_ms": 657.231, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398725596751583, "frame": 77, "pts_ms": 6473, "repeated": false}
+{"kind": "state", "ns": 398725689049208, "frame": 78, "pts_ms": 6557, "repeated": false}
+{"kind": "state", "ns": 398725764931375, "frame": 79, "pts_ms": 6641, "repeated": false}
+{"kind": "state", "ns": 398725858503166, "frame": 80, "pts_ms": 6724, "repeated": false}
+{"kind": "delta", "ns": 398725859760208, "frame": 80, "pts_ms": 6724, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398725951564083, "frame": 81, "pts_ms": 6807, "repeated": false}
+{"kind": "state", "ns": 398726032266958, "frame": 82, "pts_ms": 6890, "repeated": false}
+{"kind": "update", "ns": 398726063090250, "frame": 75, "pts_ms": 6306, "commit": 13, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 12, "comparison": "Yes", "extra_vision": 0, "frames": [72, 75], "age_ms": 639.472, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398726101488375, "frame": 83, "pts_ms": 6974, "repeated": false}
+{"kind": "state", "ns": 398726190055291, "frame": 84, "pts_ms": 7058, "repeated": false}
+{"kind": "state", "ns": 398726265723500, "frame": 85, "pts_ms": 7141, "repeated": false}
+{"kind": "state", "ns": 398726352685625, "frame": 86, "pts_ms": 7224, "repeated": false}
+{"kind": "delta", "ns": 398726353377333, "frame": 86, "pts_ms": 7224, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398726446292291, "frame": 87, "pts_ms": 7308, "repeated": false}
+{"kind": "state", "ns": 398726527253750, "frame": 88, "pts_ms": 7391, "repeated": false}
+{"kind": "update", "ns": 398726554986875, "frame": 81, "pts_ms": 6807, "commit": 14, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 13, "comparison": "Yes", "extra_vision": 0, "frames": [78, 81], "age_ms": 632.496, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398726600666041, "frame": 89, "pts_ms": 7475, "repeated": false}
+{"kind": "state", "ns": 398726690013583, "frame": 90, "pts_ms": 7558, "repeated": false}
+{"kind": "state", "ns": 398726765981083, "frame": 91, "pts_ms": 7641, "repeated": false}
+{"kind": "state", "ns": 398726858371833, "frame": 92, "pts_ms": 7724, "repeated": false}
+{"kind": "delta", "ns": 398726859252416, "frame": 92, "pts_ms": 7724, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398726951734166, "frame": 93, "pts_ms": 7808, "repeated": false}
+{"kind": "state", "ns": 398727031795958, "frame": 94, "pts_ms": 7892, "repeated": false}
+{"kind": "update", "ns": 398727062411291, "frame": 87, "pts_ms": 7308, "commit": 15, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 14, "comparison": "Yes", "extra_vision": 0, "frames": [84, 87], "age_ms": 639.149, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398727101248291, "frame": 95, "pts_ms": 7975, "repeated": false}
+{"kind": "state", "ns": 398727182678958, "frame": 96, "pts_ms": 8058, "repeated": false}
+{"kind": "state", "ns": 398727270967833, "frame": 97, "pts_ms": 8142, "repeated": false}
+{"kind": "state", "ns": 398727359224916, "frame": 98, "pts_ms": 8225, "repeated": false}
+{"kind": "delta", "ns": 398727360040166, "frame": 98, "pts_ms": 8225, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398727454430291, "frame": 99, "pts_ms": 8308, "repeated": false}
+{"kind": "state", "ns": 398727536411125, "frame": 100, "pts_ms": 8392, "repeated": false}
+{"kind": "update", "ns": 398727571814250, "frame": 93, "pts_ms": 7808, "commit": 16, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 15, "comparison": "Yes", "extra_vision": 0, "frames": [90, 93], "age_ms": 648.16, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398727597195958, "frame": 101, "pts_ms": 8475, "repeated": false}
+{"kind": "state", "ns": 398727684964833, "frame": 102, "pts_ms": 8559, "repeated": false}
+{"kind": "state", "ns": 398727766013125, "frame": 103, "pts_ms": 8642, "repeated": false}
+{"kind": "state", "ns": 398727855725333, "frame": 104, "pts_ms": 8727, "repeated": false}
+{"kind": "delta", "ns": 398727856662375, "frame": 104, "pts_ms": 8727, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398727960999166, "frame": 105, "pts_ms": 8810, "repeated": false}
+{"kind": "state", "ns": 398728038040625, "frame": 106, "pts_ms": 8895, "repeated": false}
+{"kind": "update", "ns": 398728073639208, "frame": 99, "pts_ms": 8308, "commit": 17, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 16, "comparison": "Yes", "extra_vision": 0, "frames": [96, 99], "age_ms": 649.995, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398728106537666, "frame": 107, "pts_ms": 8979, "repeated": false}
+{"kind": "state", "ns": 398728191991833, "frame": 108, "pts_ms": 9063, "repeated": false}
+{"kind": "state", "ns": 398728272653583, "frame": 109, "pts_ms": 9147, "repeated": false}
+{"kind": "state", "ns": 398728363968750, "frame": 110, "pts_ms": 9230, "repeated": false}
+{"kind": "delta", "ns": 398728364881666, "frame": 110, "pts_ms": 9230, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398728459307333, "frame": 111, "pts_ms": 9314, "repeated": false}
+{"kind": "state", "ns": 398728542169041, "frame": 112, "pts_ms": 9398, "repeated": false}
+{"kind": "update", "ns": 398728578506875, "frame": 105, "pts_ms": 8810, "commit": 18, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 17, "comparison": "Yes", "extra_vision": 0, "frames": [102, 105], "age_ms": 644.533, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398728611612791, "frame": 113, "pts_ms": 9483, "repeated": false}
+{"kind": "state", "ns": 398728693073000, "frame": 114, "pts_ms": 9566, "repeated": false}
+{"kind": "state", "ns": 398728773712750, "frame": 115, "pts_ms": 9649, "repeated": false}
+{"kind": "state", "ns": 398728862102833, "frame": 116, "pts_ms": 9734, "repeated": false}
+{"kind": "delta", "ns": 398728863079708, "frame": 116, "pts_ms": 9734, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398728960751291, "frame": 117, "pts_ms": 9817, "repeated": false}
+{"kind": "state", "ns": 398729039007833, "frame": 118, "pts_ms": 9902, "repeated": false}
+{"kind": "update", "ns": 398729071525500, "frame": 111, "pts_ms": 9314, "commit": 19, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 18, "comparison": "Yes", "extra_vision": 0, "frames": [108, 111], "age_ms": 640.186, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398729111295250, "frame": 119, "pts_ms": 9985, "repeated": false}
+{"kind": "state", "ns": 398729195126666, "frame": 120, "pts_ms": 10068, "repeated": false}
+{"kind": "state", "ns": 398729275236041, "frame": 121, "pts_ms": 10152, "repeated": false}
+{"kind": "state", "ns": 398729365390916, "frame": 122, "pts_ms": 10237, "repeated": false}
+{"kind": "delta", "ns": 398729366817708, "frame": 122, "pts_ms": 10237, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398729460352583, "frame": 123, "pts_ms": 10319, "repeated": false}
+{"kind": "state", "ns": 398729546384208, "frame": 124, "pts_ms": 10403, "repeated": false}
+{"kind": "update", "ns": 398729567245208, "frame": 117, "pts_ms": 9817, "commit": 20, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 19, "comparison": "Yes", "extra_vision": 0, "frames": [114, 117], "age_ms": 625.783, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398729614720708, "frame": 125, "pts_ms": 10492, "repeated": false}
+{"kind": "state", "ns": 398729709060708, "frame": 126, "pts_ms": 10577, "repeated": false}
+{"kind": "state", "ns": 398729787744916, "frame": 127, "pts_ms": 10660, "repeated": false}
+{"kind": "state", "ns": 398729871129458, "frame": 128, "pts_ms": 10744, "repeated": false}
+{"kind": "delta", "ns": 398729872441000, "frame": 128, "pts_ms": 10744, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398729965418666, "frame": 129, "pts_ms": 10827, "repeated": false}
+{"kind": "state", "ns": 398730046697250, "frame": 130, "pts_ms": 10911, "repeated": false}
+{"kind": "update", "ns": 398730077882416, "frame": 123, "pts_ms": 10319, "commit": 21, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 20, "comparison": "Yes", "extra_vision": 0, "frames": [120, 123], "age_ms": 638.202, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398730120041958, "frame": 131, "pts_ms": 10994, "repeated": false}
+{"kind": "state", "ns": 398730210582083, "frame": 132, "pts_ms": 11078, "repeated": false}
+{"kind": "state", "ns": 398730284152458, "frame": 133, "pts_ms": 11161, "repeated": false}
+{"kind": "state", "ns": 398730372398083, "frame": 134, "pts_ms": 11245, "repeated": false}
+{"kind": "delta", "ns": 398730373178208, "frame": 134, "pts_ms": 11245, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398730462546375, "frame": 135, "pts_ms": 11327, "repeated": false}
+{"kind": "state", "ns": 398730554380000, "frame": 136, "pts_ms": 11411, "repeated": false}
+{"kind": "update", "ns": 398730579893583, "frame": 129, "pts_ms": 10827, "commit": 22, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 21, "comparison": "Yes", "extra_vision": 0, "frames": [126, 129], "age_ms": 636.242, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398730619109416, "frame": 137, "pts_ms": 11495, "repeated": false}
+{"kind": "state", "ns": 398730703937541, "frame": 138, "pts_ms": 11579, "repeated": false}
+{"kind": "state", "ns": 398730783081708, "frame": 139, "pts_ms": 11662, "repeated": false}
+{"kind": "state", "ns": 398730869876166, "frame": 140, "pts_ms": 11746, "repeated": false}
+{"kind": "delta", "ns": 398730871201875, "frame": 140, "pts_ms": 11746, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398730965981625, "frame": 141, "pts_ms": 11829, "repeated": false}
+{"kind": "state", "ns": 398731050585500, "frame": 142, "pts_ms": 11912, "repeated": false}
+{"kind": "update", "ns": 398731086531041, "frame": 135, "pts_ms": 11327, "commit": 23, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 22, "comparison": "Yes", "extra_vision": 0, "frames": [132, 135], "age_ms": 640.229, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398731119517750, "frame": 143, "pts_ms": 11996, "repeated": false}
+{"kind": "state", "ns": 398731213374000, "frame": 144, "pts_ms": 12079, "repeated": false}
+{"kind": "state", "ns": 398731285116958, "frame": 145, "pts_ms": 12163, "repeated": false}
+{"kind": "state", "ns": 398731372555625, "frame": 146, "pts_ms": 12246, "repeated": false}
+{"kind": "delta", "ns": 398731373318125, "frame": 146, "pts_ms": 12246, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398731471311500, "frame": 147, "pts_ms": 12329, "repeated": false}
+{"kind": "state", "ns": 398731558494541, "frame": 148, "pts_ms": 12413, "repeated": false}
+{"kind": "update", "ns": 398731593806166, "frame": 141, "pts_ms": 11829, "commit": 24, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 23, "comparison": "Yes", "extra_vision": 0, "frames": [138, 141], "age_ms": 649.271, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398731619495833, "frame": 149, "pts_ms": 12497, "repeated": false}
+{"kind": "state", "ns": 398731711317833, "frame": 150, "pts_ms": 12582, "repeated": false}
+{"kind": "state", "ns": 398731791672416, "frame": 151, "pts_ms": 12665, "repeated": false}
+{"kind": "delta", "ns": 398731792490541, "frame": 151, "pts_ms": 12665, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398731878200541, "frame": 152, "pts_ms": 12751, "repeated": false}
+{"kind": "state", "ns": 398731961510833, "frame": 153, "pts_ms": 12834, "repeated": false}
+{"kind": "state", "ns": 398732056920083, "frame": 154, "pts_ms": 12918, "repeated": false}
+{"kind": "update", "ns": 398732079436541, "frame": 147, "pts_ms": 12329, "commit": 25, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 24, "comparison": "Yes", "extra_vision": 0, "frames": [144, 147], "age_ms": 630.36, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398732155279166, "frame": 155, "pts_ms": 13003, "repeated": false}
+{"kind": "state", "ns": 398732210824375, "frame": 156, "pts_ms": 13086, "repeated": false}
+{"kind": "state", "ns": 398732291752916, "frame": 157, "pts_ms": 13169, "repeated": false}
+{"kind": "delta", "ns": 398732293038625, "frame": 157, "pts_ms": 13169, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398732408543750, "frame": 158, "pts_ms": 13253, "repeated": false}
+{"kind": "state", "ns": 398732466915750, "frame": 159, "pts_ms": 13337, "repeated": false}
+{"kind": "state", "ns": 398732556941625, "frame": 160, "pts_ms": 13419, "repeated": false}
+{"kind": "update", "ns": 398732578442166, "frame": 152, "pts_ms": 12751, "commit": 26, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 25, "comparison": "Yes", "extra_vision": 0, "frames": [150, 152], "age_ms": 712.395, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398732662983250, "frame": 161, "pts_ms": 13505, "repeated": false}
+{"kind": "state", "ns": 398732714775958, "frame": 162, "pts_ms": 13589, "repeated": false}
+{"kind": "state", "ns": 398732795571958, "frame": 163, "pts_ms": 13672, "repeated": false}
+{"kind": "delta", "ns": 398732796275708, "frame": 163, "pts_ms": 13672, "bbox": [118, 311, 126, 336]}
+{"kind": "state", "ns": 398732910214125, "frame": 164, "pts_ms": 13755, "repeated": false}
+{"kind": "state", "ns": 398732967769666, "frame": 165, "pts_ms": 13840, "repeated": false}
+{"kind": "state", "ns": 398733079850375, "frame": 166, "pts_ms": 13922, "repeated": false}
+{"kind": "update", "ns": 398733081388541, "frame": 158, "pts_ms": 13253, "commit": 27, "event": "Silence", "refresh": true, "generation": 1, "phase": "quiet", "encoded": 2, "idle": 0, "page": 26, "comparison": "Yes", "extra_vision": 0, "frames": [155, 158], "age_ms": 711.576, "reset": null, "gap": 0}
+{"kind": "state", "ns": 398733166356916, "frame": 167, "pts_ms": 14014, "repeated": false}
+{"kind": "state", "ns": 398733226848208, "frame": 168, "pts_ms": 14099, "repeated": false}
+{"kind": "quiet_end", "ns": 398733229781833, "pts_ms": 14099, "signals": [["efficient", 27, 398722014278791]], "calls": 0, "processed": 54, "incomplete_buffers": 0, "capture_queue_full": 0, "idle_callbacks": 0, "complete_callbacks": 169, "idle_discarded": 0, "complete_discarded": 0, "untrusted_idle": 0, "queue_capacity": 3}

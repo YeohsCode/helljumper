@@ -1,0 +1,1 @@
+{"requested_model": "gpt-6.1-terra", "ignore_user_config": false, "usage": {"input_tokens": 10159, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 15, "reasoning_output_tokens": 0}, "elapsed_ms": 9591.95, "reply": "{\"seen\":false}"}

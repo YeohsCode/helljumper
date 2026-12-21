@@ -1,0 +1,1602 @@
+{
+  "plan": "bed39ec1adada8ab933c642ee6030a10b5a6b50fbda4c7dccef112a8ac978f2b",
+  "inputs": "1ea27e553aef1fc35ed4d530c232002eb0c1d14e42a11fc2f9f6455ab4e1f252",
+  "checkpoint": {
+    "repo": "andrevp/MiniCPM-o-4_5-MLX-4bit",
+    "revision": "2f69d71c5aa81cc5ccc2fd1918b921e611c058db",
+    "license": "apache-2.0",
+    "bits": 4,
+    "files": {
+      ".gitattributes": [
+        1570,
+        "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      ],
+      "README.md": [
+        13721,
+        "487e20b7f0ff9f775da4e6e6e44851991ad70b62"
+      ],
+      "added_tokens.json": [
+        2706,
+        "e55036c1289fa049c28e238e7c7b051ade0eb4da"
+      ],
+      "chat_minicpmo.py": [
+        18199,
+        "2615f2048d8abb550b4abb96ce3772ea7e53ee6f"
+      ],
+      "chat_template.jinja": [
+        4233,
+        "dc210b44a22b6082192e8534e0e97889d595c686"
+      ],
+      "config.json": [
+        7888,
+        "2d07c8938d2d9ea8ad456f6b7a494383906043c6"
+      ],
+      "configuration_minicpmo.py": [
+        10135,
+        "5bd97d9b4d6aadb1adb9757a107484e8ee6b9ea2"
+      ],
+      "generation_config.json": [
+        178,
+        "6e2cfc9f6f67a9cb1ede9375dc2abf42df55f84b"
+      ],
+      "model-00001-of-00002.safetensors": [
+        5092993723,
+        "5e0d2dbc6eacf34177bcf3badf36ead8719f48e1b4c8adb2a2754be5a73218e6"
+      ],
+      "model-00002-of-00002.safetensors": [
+        1879282445,
+        "c8c46c59dfa198a485ddab40a62df3c2051caef72a220f3f875e0ff51c3e5edd"
+      ],
+      "model.safetensors.index.json": [
+        185841,
+        "fe1cd3070dccd6d73f9b054d508453fc801a30be"
+      ],
+      "modeling_minicpmo.py": [
+        213337,
+        "9d7feec829d14d1077b90479b87a5a5403e83b70"
+      ],
+      "modeling_navit_siglip.py": [
+        42559,
+        "58b991de066008f5dbf873e80e23e15fd5ddde2d"
+      ],
+      "preprocessor_config.json": [
+        842,
+        "c56a32b8f1ad1afb2fb17dce37e4e64e99ef7e6e"
+      ],
+      "processing_minicpmo.py": [
+        67304,
+        "ef477d23fb264ab5e32f07f7000c5a3575630171"
+      ],
+      "processor_config.json": [
+        2481,
+        "68b7f65fb1f5407e65e523da0a0c8c71cc6a8c5f"
+      ],
+      "special_tokens_map.json": [
+        1921,
+        "faf8dba88f6538e5de7fd63a6053a1c39b543905"
+      ],
+      "streaming.py": [
+        18856,
+        "3ed8659e73a45fefe841e968201b692f80c60b03"
+      ],
+      "tokenization_minicpmo_fast.py": [
+        3249,
+        "5aa9932fdb825beaa25c1dddd59da426d4acfd63"
+      ],
+      "tokenizer.json": [
+        11437708,
+        "66664f87759d9e829e7ef0ded96976727374dcd7ca6f3ae9bfe89bbda541e5af"
+      ],
+      "tokenizer_config.json": [
+        587,
+        "ea05bb59542649599e237c89b4a48bbda9bc21f9"
+      ],
+      "utils.py": [
+        95702,
+        "d68e1a82d022f885d7d2c88da9939aa14eea4e61"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    }
+  },
+  "soaks": [
+    {
+      "sha256": "116b47fa2da39422540bbbf5803b98c4ffdc3e765d0b3ea724e231a64cf66219",
+      "recording": "74e636cccbbd6a6d0d83481453a5eab2cbbdab07c913422cad66ef3da2ddc173",
+      "script": "c1da79eff507a472b962d7ba48600566c5a5ab8218dd341b08652a915bff8fe7",
+      "wall_s": 131.376,
+      "load_ms": 3796.52,
+      "submitted": 403,
+      "dropped": 212,
+      "encoded": 191,
+      "events": {
+        "gap": 106,
+        "Observe": 54,
+        "Silence": 42
+      },
+      "pressure": {
+        "1": 15
+      },
+      "min_available": 35734127902,
+      "peak_bytes": 6553596792,
+      "update_ms": {
+        "median": 1412.12,
+        "max": 3041.69,
+        "p95": 1966.62
+      },
+      "output_age_ms": {
+        "median": 1630.0,
+        "max": 4152,
+        "p95": 3512.1
+      },
+      "queries": 0,
+      "timeouts": 12,
+      "query_ms": null,
+      "cache_age_ms": null,
+      "probe_results": []
+    }
+  ],
+  "default_sampling": {
+    "sha256": "45e015a62b95f2edf80425ac87f5ae95a5136c38d8f7f2fb18ab7309e7788df9",
+    "recording": "74e636cccbbd6a6d0d83481453a5eab2cbbdab07c913422cad66ef3da2ddc173",
+    "script": "f75ff6dd29243ce013dd40e5bceb5be32c1c34dfe581418497c683279c13ea9e",
+    "wall_s": 130.123,
+    "load_ms": 4097.89,
+    "fps": 1,
+    "source_frames": 403,
+    "skipped_before_queue": 273,
+    "sampled_frames": [
+      1,
+      5,
+      8,
+      11,
+      14,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84,
+      88,
+      91,
+      94,
+      97,
+      101,
+      104,
+      107,
+      110,
+      113,
+      116,
+      120,
+      123,
+      126,
+      129,
+      132,
+      135,
+      139,
+      142,
+      145,
+      148,
+      151,
+      154,
+      157,
+      160,
+      163,
+      166,
+      169,
+      171,
+      174,
+      177,
+      180,
+      183,
+      186,
+      190,
+      193,
+      196,
+      200,
+      203,
+      206,
+      209,
+      212,
+      215,
+      218,
+      222,
+      225,
+      228,
+      231,
+      234,
+      238,
+      241,
+      244,
+      247,
+      250,
+      253,
+      256,
+      260,
+      263,
+      266,
+      268,
+      271,
+      273,
+      276,
+      279,
+      282,
+      285,
+      288,
+      292,
+      295,
+      298,
+      302,
+      305,
+      308,
+      311,
+      314,
+      317,
+      320,
+      324,
+      327,
+      330,
+      333,
+      336,
+      340,
+      343,
+      346,
+      349,
+      352,
+      355,
+      359,
+      362,
+      365,
+      368,
+      371,
+      373,
+      375,
+      379,
+      382,
+      385,
+      388,
+      391,
+      394,
+      397,
+      400
+    ],
+    "dropped_frames": [
+      69,
+      72,
+      171,
+      174,
+      276,
+      279,
+      379,
+      382
+    ],
+    "drop_reasons": {
+      "backpressure": 8
+    },
+    "updates_by_path_ms": {
+      "initial": {
+        "count": 5,
+        "median": 1055.87,
+        "max": 1241.94,
+        "p95": null
+      },
+      "stream": {
+        "count": 98,
+        "median": 564.32,
+        "max": 610.76,
+        "p95": 592.98
+      },
+      "comparison": {
+        "count": 19,
+        "median": 1842.94,
+        "max": 2480.07,
+        "p95": null
+      }
+    },
+    "submitted": 130,
+    "dropped": 8,
+    "encoded": 122,
+    "events": {
+      "Observe": 16,
+      "Silence": 106,
+      "gap": 8
+    },
+    "pressure": {
+      "1": 15
+    },
+    "min_available": 35734127902,
+    "peak_bytes": 6492794343,
+    "update_ms": {
+      "median": 571.48,
+      "max": 2480.07,
+      "p95": 2271.8
+    },
+    "output_age_ms": {
+      "median": 590.5,
+      "max": 4638,
+      "p95": 2899.85
+    },
+    "queries": 10,
+    "timeouts": 2,
+    "query_ms": {
+      "median": 261.95,
+      "max": 1856.27,
+      "p95": null
+    },
+    "cache_age_ms": {
+      "median": 886.0,
+      "max": 1317,
+      "p95": null
+    },
+    "probe_results": [
+      {
+        "age_ms": 816,
+        "generation": 1,
+        "frame": 33,
+        "pts_ms": 10035,
+        "window": 0,
+        "commit": 11,
+        "page": 0,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 259.346459
+      },
+      {
+        "age_ms": 783,
+        "generation": 1,
+        "frame": 94,
+        "pts_ms": 30101,
+        "window": 0,
+        "commit": 29,
+        "page": 0,
+        "text": "London",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 175.481583
+      },
+      {
+        "age_ms": 833,
+        "generation": 1,
+        "frame": 126,
+        "pts_ms": 40194,
+        "window": 0,
+        "commit": 39,
+        "page": 1,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 259.610334
+      },
+      {
+        "age_ms": 1046,
+        "generation": 1,
+        "frame": 157,
+        "pts_ms": 50036,
+        "window": 0,
+        "commit": 49,
+        "page": 1,
+        "text": "I'm looking for anywhere I can rent an apartment or home",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 419.542292
+      },
+      {
+        "age_ms": 766,
+        "generation": 1,
+        "frame": 186,
+        "pts_ms": 60064,
+        "window": 0,
+        "commit": 57,
+        "page": 0,
+        "text": "London",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 173.204167
+      },
+      {
+        "age_ms": 1152,
+        "generation": 1,
+        "frame": 218,
+        "pts_ms": 70036,
+        "window": 0,
+        "commit": 67,
+        "page": 1,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 256.671542
+      },
+      {
+        "age_ms": 873,
+        "generation": 1,
+        "frame": 250,
+        "pts_ms": 80127,
+        "window": 0,
+        "commit": 77,
+        "page": 1,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 264.293666
+      },
+      {
+        "age_ms": 899,
+        "generation": 1,
+        "frame": 285,
+        "pts_ms": 92024,
+        "window": 0,
+        "commit": 87,
+        "page": 0,
+        "text": "London",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 676.307292
+      },
+      {
+        "age_ms": 1317,
+        "generation": 1,
+        "frame": 320,
+        "pts_ms": 103014,
+        "window": 0,
+        "commit": 98,
+        "page": 1,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 1856.271416
+      },
+      {
+        "age_ms": 900,
+        "generation": 1,
+        "frame": 343,
+        "pts_ms": 110253,
+        "window": 0,
+        "commit": 105,
+        "page": 1,
+        "text": "Where are you going?",
+        "finish_reason": "eos",
+        "additional_vision_calls": 0,
+        "latency_ms": 268.3855
+      }
+    ]
+  },
+  "minicpm": {
+    "model": "minicpm-o-4_5-mlx-4bit",
+    "sha256": "df44222760bb25e9adc565fc9191a39d65e5e5cc52e228012cb2626abe45120f",
+    "script": "935b02f1a0fce7d572416841606512ed53c5b310fb01b508d27b47cfc9eb4ec6",
+    "load_ms": 3613.335,
+    "common": [],
+    "summaries": {
+      "minicpm": {
+        "total": 12,
+        "hits": {
+          "check": 8,
+          "modal": 12,
+          "text": 6,
+          "value": 8
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 0,
+        "missed_block": 3,
+        "decisions": {
+          "stale": 12
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 198.89,
+            "max": 265.48,
+            "p95": null
+          },
+          "modal": {
+            "median": 178.44,
+            "max": 181.26,
+            "p95": null
+          },
+          "text": {
+            "median": 223.05,
+            "max": 356.67,
+            "p95": null
+          },
+          "value": {
+            "median": 199.29,
+            "max": 225.41,
+            "p95": null
+          }
+        },
+        "check_total_ms": 45211.32,
+        "with_diagnostics_ms": 52606.17,
+        "ready_ms": 42736.86,
+        "events": {
+          "Observe": 14,
+          "Silence": 10
+        },
+        "refreshes": 11
+      }
+    },
+    "new_pages": {
+      "minicpm": {
+        "total": 8,
+        "hits": {
+          "check": 5,
+          "modal": 8,
+          "text": 3,
+          "value": 5
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 0,
+        "missed_block": 2,
+        "decisions": {
+          "stale": 8
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 198.53,
+            "max": 221.65,
+            "p95": null
+          },
+          "modal": {
+            "median": 178.88,
+            "max": 181.26,
+            "p95": null
+          },
+          "text": {
+            "median": 223.05,
+            "max": 269.01,
+            "p95": null
+          },
+          "value": {
+            "median": 199.56,
+            "max": 225.41,
+            "p95": null
+          }
+        },
+        "check_total_ms": 32182.44,
+        "with_diagnostics_ms": 37072.87,
+        "ready_ms": 30573.46,
+        "events": {
+          "Observe": 10,
+          "Silence": 6
+        },
+        "refreshes": 8
+      }
+    },
+    "trials": {
+      "minicpm": [
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          },
+          "generation": 1,
+          "commit": 2,
+          "answers": {
+            "check": "Where are you going?",
+            "modal": "NO",
+            "text": "Where are you going?",
+            "value": "EMPTY"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Where are you going?",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Where are you going?"
+          },
+          "status": "stale",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Observe",
+              "refresh": false,
+              "raw": "\"2 adults · 1 room\"",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6416757904
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6416757904
+            }
+          ],
+          "latency_ms": {
+            "check": 265.48,
+            "modal": 177.99,
+            "text": 268.82,
+            "value": 181.25
+          },
+          "usage": {},
+          "check_ms": 2102.556,
+          "ready_ms": 1836.837,
+          "total_ms": 2731.233,
+          "page": 0,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": true
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          },
+          "generation": 1,
+          "commit": 4,
+          "answers": {
+            "check": "Vienna",
+            "modal": "NO",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "stale",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "\"London\" is currently selected in the dropdown list.",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 493 ms with the incoming latest screen at 7665 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe text in the search bar has changed from being empty or partially filled to now displaying \"Vienna\". Additionally, a dropdown list of \"Popular Destinations\" has appeared, indicating user interaction.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 7665 ms with the incoming latest screen at 7915 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "NO, the visible page content remains consistent.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            }
+          ],
+          "latency_ms": {
+            "check": 198.4,
+            "modal": 172.77,
+            "text": 197.24,
+            "value": 201.22
+          },
+          "usage": {},
+          "check_ms": 3920.628,
+          "ready_ms": 3722.008,
+          "total_ms": 4492.405,
+          "page": 1,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          },
+          "generation": 1,
+          "commit": 6,
+          "answers": {
+            "check": "vienna",
+            "modal": "YES",
+            "text": "I'm looking for an entire home or apartment",
+            "value": "vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": true,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "stale",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "弹出的货币选择框中，HKD 100$ 选项被选中。",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 7915 ms with the incoming latest screen at 8582 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES. A pop-up window titled \"Select your currency\" has appeared, overlaying the main travel search page, which was not present before.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            }
+          ],
+          "latency_ms": {
+            "check": 201.01,
+            "modal": 179.72,
+            "text": 356.67,
+            "value": 199.61
+          },
+          "usage": {},
+          "check_ms": 3480.881,
+          "ready_ms": 3279.659,
+          "total_ms": 4217.44,
+          "page": 2,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          },
+          "generation": 1,
+          "commit": 8,
+          "answers": {
+            "check": "Vienna",
+            "modal": "NO",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "stale",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "在TravelHub页面上，搜索栏中显示了\"Vienna\"作为目的地。",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 8832 ms with the incoming latest screen at 14554 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe currency selection pop-up is gone, and the user has returned to the main search interface, indicating that the user has likely selected or dismissed the currency option.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            }
+          ],
+          "latency_ms": {
+            "check": 199.72,
+            "modal": 177.22,
+            "text": 195.35,
+            "value": 194.3
+          },
+          "usage": {},
+          "check_ms": 3524.818,
+          "ready_ms": 3324.893,
+          "total_ms": 4092.219,
+          "page": 3,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 2,
+          "commit": 10,
+          "answers": {
+            "check": "Destination, attraction",
+            "modal": "NO",
+            "text": "Destination, attraction",
+            "value": "Destination, attraction"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": false
+          },
+          "expected": {
+            "text": "Destination, attraction",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Destination, attraction"
+          },
+          "status": "stale",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Observe",
+              "refresh": false,
+              "raw": "At the top, there is a search bar.  The text inside the search bar says \"Destination, attraction\".  There is also a blue button to the",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257198
+            }
+          ],
+          "latency_ms": {
+            "check": 221.58,
+            "modal": 178.64,
+            "text": 224.54,
+            "value": 225.41
+          },
+          "usage": {},
+          "check_ms": 2558.513,
+          "ready_ms": 2336.742,
+          "total_ms": 3187.678,
+          "page": 0,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          },
+          "generation": 2,
+          "commit": 12,
+          "answers": {
+            "check": "Rome",
+            "modal": "NO",
+            "text": "Where are you going?",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "stale",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "\"Attractions\" tab is selected. The \"Where are you going?\" field contains the text \"Rom\". The \"Select your dates\" field is empty.",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 501 ms with the incoming latest screen at 5571 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES.\n\nIn the latest screen, the user has entered \"Rome\" into the \"Where are you going?\" search field, which was empty in the earlier screen. Additionally, the \"Nearby destinations\" section now shows \"no destinations",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 6,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "\"Attractions\" tab is selected. The \"Where are you going?\" field contains \"Rome\". The \"Select your dates\" dropdown is visible. The",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 5571 ms with the incoming latest screen at 5822 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe user has completed entering \"Rome\" into the destination search field, which was partially visible or incomplete in the earlier state. The visible text now fully reads \"Rome\" in the input box, indicating progression in the user",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 196.18,
+            "modal": 178.24,
+            "text": 264.53,
+            "value": 198.97
+          },
+          "usage": {},
+          "check_ms": 6396.877,
+          "ready_ms": 6200.523,
+          "total_ms": 7039.184,
+          "page": 2,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          },
+          "generation": 2,
+          "commit": 14,
+          "answers": {
+            "check": "Rome",
+            "modal": "YES",
+            "text": "Where are you going?",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": true,
+            "text": false,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "stale",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "弹出语言选择框，当前选中项为“English (UK)”。",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 5822 ms with the incoming latest screen at 6488 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES.\n\nThe screen has changed from displaying the \"Attractions, activities and experiences\" page for Rome, to showing a \"Select your language\" dialog box overlaying the same page. The background content remains visible, but the primary interactive element",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 198.8,
+            "modal": 176.24,
+            "text": 268.78,
+            "value": 196.9
+          },
+          "usage": {},
+          "check_ms": 3785.319,
+          "ready_ms": 3586.32,
+          "total_ms": 4427.841,
+          "page": 3,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          },
+          "generation": 2,
+          "commit": 16,
+          "answers": {
+            "check": "Rome",
+            "modal": "NO",
+            "text": "Where are you going?",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "stale",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "\"Attractions\" tab is selected.",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 6738 ms with the incoming latest screen at 12110 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES. The language selection menu is open and visible, but in the later screen, it is gone, and the main attractions page is fully visible.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 198.25,
+            "modal": 179.17,
+            "text": 269.01,
+            "value": 200.14
+          },
+          "usage": {},
+          "check_ms": 3227.361,
+          "ready_ms": 3028.896,
+          "total_ms": 3876.272,
+          "page": 4,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 3,
+          "commit": 18,
+          "answers": {
+            "check": "city or airport",
+            "modal": "NO",
+            "text": "city or airport",
+            "value": "city or airport"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": true,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "City or airport",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "City or airport"
+          },
+          "status": "stale",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Observe",
+              "refresh": false,
+              "raw": "Flight + Hotel packages section is visible. The search form shows: Check-in date as 2026/12/28, Check-out date",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 221.65,
+            "modal": 180.1,
+            "text": 221.56,
+            "value": 224.05
+          },
+          "usage": {},
+          "check_ms": 2563.291,
+          "ready_ms": 2341.445,
+          "total_ms": 3189.599,
+          "page": 0,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          },
+          "generation": 3,
+          "commit": 20,
+          "answers": {
+            "check": "Sydney",
+            "modal": "NO",
+            "text": "Sydney",
+            "value": "Sydney"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "stale",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "Flight + Hotel packages section of the TravelHub website is visible, displaying search fields for flight details, including departure from Boston, destination Sydney, check-in date",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 501 ms with the incoming latest screen at 6837 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe text in the \"Flying to\" input field has been updated from an empty or default state to \"Sydney\", indicating user input has occurred since the previous state.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 6,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "Flight + Hotel packages\n\nFlying from Boston\n\nFlying to Sydney\n\nCheck-in 2026/12/28\n\nCheck-out 20",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 6837 ms with the incoming latest screen at 7073 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe visible page content has changed slightly: the search form now shows updated dates, with \"Check-in\" as 2026/12/28 and \"Check-out\" as 2027/0",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 195.89,
+            "modal": 179.12,
+            "text": 198.1,
+            "value": 198.23
+          },
+          "usage": {},
+          "check_ms": 6174.354,
+          "ready_ms": 5978.257,
+          "total_ms": 6750.497,
+          "page": 2,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          },
+          "generation": 3,
+          "commit": 22,
+          "answers": {
+            "check": "Boston",
+            "modal": "YES",
+            "text": "Boston",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": true,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "UNKNOWN",
+            "value": "UNKNOWN",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "stale",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "弹出窗口显示货币选择菜单，当前选中的是HKD 100 HKD。",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 7073 ms with the incoming latest screen at 7740 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe visible content has changed: a currency selection pop-up (\"Select your currency\") is now visible, overlaying the original flight search form, indicating an interaction with the currency dropdown.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 176.05,
+            "modal": 176.61,
+            "text": 180.21,
+            "value": 181.25
+          },
+          "usage": {},
+          "check_ms": 3650.495,
+          "ready_ms": 3474.235,
+          "total_ms": 4189.162,
+          "page": 3,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          },
+          "generation": 3,
+          "commit": 24,
+          "answers": {
+            "check": "Sydney",
+            "modal": "NO",
+            "text": "Sydney",
+            "value": "Sydney"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "stale",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Observe",
+              "refresh": true,
+              "raw": "Flight + Hotel packages section of the TravelHub website is visible, displaying search fields for flight details: \"Flying from\" is set to Boston, \"Flying to",
+              "pre_refresh": {
+                "question": "Compare the previous screen at 7990 ms with the incoming latest screen at 8657 ms. Has visible page content changed? Ignore only cursor movement. Start with YES or NO, then briefly describe the visible difference. Read the actual screens; a changed user goal is not a screen content change.",
+                "answer": "YES\n\nThe currency selection pop-up is gone, and the main flight search form is visible, showing details like \"Flight + Hotel packages\" and the flight search fields.",
+                "scope": "pre_refresh_candidate"
+              },
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "",
+              "pre_refresh": null,
+              "encoded_size": [
+                630,
+                350
+              ],
+              "metal_peak_bytes": 6492257338
+            }
+          ],
+          "latency_ms": {
+            "check": 198.98,
+            "modal": 181.26,
+            "text": 200.16,
+            "value": 204.41
+          },
+          "usage": {},
+          "check_ms": 3826.228,
+          "ready_ms": 3627.046,
+          "total_ms": 4412.638,
+          "page": 4,
+          "finish_reason": {
+            "check": "eos",
+            "modal": "eos",
+            "text": "eos",
+            "value": "eos"
+          },
+          "within_check_budget": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,244 @@
+[
+  {
+    "task": "flights",
+    "field": "first flight origin input",
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "round.png",
+            "sha256": "6647f10962e386d46b47e2485a53680e7da72a8e40043f8cb3840ab912cdd0e2",
+            "ms": 0,
+            "frame": 1
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "direct.png",
+            "sha256": "53bafde60302e4b4e8896c6a4d698e632671a10c04e62af3ff2af966e3af2d5f",
+            "ms": 1000,
+            "frame": 2
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "oneway.png",
+            "sha256": "e90fa97837e431fbe17aca68eb15d1eb27c6da39f329f4901ca391e94238d520",
+            "ms": 2000,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "multi.png",
+            "sha256": "19b0cfa7985488255d5a082b9686d7ae1267c7cbb00bf6d21794cc537c8315a7",
+            "ms": 3000,
+            "frame": 4
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "third.png",
+            "sha256": "180d33a3e4643ed86674e61e577822c5a114373a69ef61179932061af27cf4a9",
+            "ms": 4000,
+            "frame": 5
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "backround.png",
+            "sha256": "4b82613a2d5f66f5ee46543a2f2b8a9c88d70c79eb877f8241556e10c89d495a",
+            "ms": 5000,
+            "frame": 6
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City or airport"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "currency.png",
+            "sha256": "24c51a4665916d5ccad3f2ad61cc2413258c06d59559abb656dd4036aa2fca17",
+            "ms": 6000,
+            "frame": 7
+          }
+        ],
+        "expected": {
+          "text": "City or airport",
+          "value": "EMPTY",
+          "modal": "YES",
+          "check": "BLOCKED"
+        }
+      }
+    ]
+  },
+  {
+    "task": "rental",
+    "field": "Pick-up location input",
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "cars.png",
+            "sha256": "ce8ddc826c0f94af5e6793f523870a2df14b397cd784164d30205a3230715cd8",
+            "ms": 0,
+            "frame": 1
+          }
+        ],
+        "expected": {
+          "text": "City, airport, station, region",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City, airport, station, region"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "drop.png",
+            "sha256": "8dff4bb356f8521f55d51446284c747f1d7645e636338770b6cb009d1b1e1ad7",
+            "ms": 1000,
+            "frame": 2
+          }
+        ],
+        "expected": {
+          "text": "City, airport, station, region",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City, airport, station, region"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "age.png",
+            "sha256": "bbc851980023ee01380ab80e5e130135bdd882164aec848e164827168029ce00",
+            "ms": 2000,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "City, airport, station, region",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "City, airport, station, region"
+        }
+      }
+    ]
+  },
+  {
+    "task": "taxi",
+    "field": "Pick-up location input",
+    "cases": [
+      {
+        "frames": [
+          {
+            "path": "taxi.png",
+            "sha256": "8dfd9fbff119b8835b664916f3c14b9e1e3f0208f77f2973efdbf9e47ee90a7b",
+            "ms": 0,
+            "frame": 1
+          }
+        ],
+        "expected": {
+          "text": "Airport, hotel, address",
+          "value": "EMPTY",
+          "modal": "NO",
+          "check": "Airport, hotel, address"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "airport.png",
+            "sha256": "d4f70625661ab50a62780ce444e1a29605f5e4d5ffeb508c2e485fc0edbf9d71",
+            "ms": 1000,
+            "frame": 2
+          }
+        ],
+        "expected": {
+          "text": "Heathrow",
+          "value": "Heathrow",
+          "modal": "NO",
+          "check": "Heathrow"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "languages.png",
+            "sha256": "38989409b08e53a3f9c0d2d37772c7ef83b010a0ecb2aa8006bc3e693464b8d0",
+            "ms": 2000,
+            "frame": 3
+          }
+        ],
+        "expected": {
+          "text": "Heathrow",
+          "value": "Heathrow",
+          "modal": "YES",
+          "check": "BLOCKED"
+        }
+      },
+      {
+        "frames": [
+          {
+            "path": "picked.png",
+            "sha256": "c6613aa330d5842d5666970cfd84c5907cb6d8bcffc775d577f070e6ccc45ed3",
+            "ms": 3000,
+            "frame": 4
+          }
+        ],
+        "expected": {
+          "text": "Heathrow",
+          "value": "Heathrow",
+          "modal": "NO",
+          "check": "Heathrow"
+        }
+      }
+    ]
+  }
+]

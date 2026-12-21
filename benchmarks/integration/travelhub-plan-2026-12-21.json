@@ -1,0 +1,3718 @@
+{
+  "plan": "bed39ec1adada8ab933c642ee6030a10b5a6b50fbda4c7dccef112a8ac978f2b",
+  "inputs": "1ea27e553aef1fc35ed4d530c232002eb0c1d14e42a11fc2f9f6455ab4e1f252",
+  "checkpoint": {
+    "repo": "ahmedheakl/EfficientStream-0.8B",
+    "revision": "a21fc245c09b9f65e466e5d7b9c08e86eb57f6e1",
+    "license": "mit",
+    "files": {
+      "chat_template.jinja": [
+        5292,
+        "124386803f142761528f710e77ae483f5f8c4fc4"
+      ],
+      "chat_template.json": [
+        5502,
+        "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+      ],
+      "config.json": [
+        2711,
+        "06f5209713b8a2957ae8d941ad72c0452d1936d2"
+      ],
+      "generation_config.json": [
+        163,
+        "789a96b6215367bf18147230ea1a12c00cbe5e81"
+      ],
+      "model.safetensors": [
+        1706030528,
+        "bbadf74723512d665787ff301bb4e62017095293182b7ebcd47665c94f8ee202"
+      ],
+      "processor_config.json": [
+        1220,
+        "43c4343ec493f200e452f87a7c6649ecdfcce1ac"
+      ],
+      "tokenizer.json": [
+        19990261,
+        "fd07a7df7b4ae190e8792e6a0affcd9610a77d594f871f506267e392c82a32d5"
+      ],
+      "tokenizer_config.json": [
+        1164,
+        "875b7b0a3aabbd4e5e2888802dfbd5624a4a2060"
+      ]
+    }
+  },
+  "soaks": [
+    {
+      "sha256": "923e62b77c27e548e4146464a318eb270e6c14c30a17fd1aa421dcae47548491",
+      "recording": "74e636cccbbd6a6d0d83481453a5eab2cbbdab07c913422cad66ef3da2ddc173",
+      "script": "9dda4eced7da1d35c5050289c01ebf8e420b216bea70c9da02d8f4b93e294cdf",
+      "wall_s": 130.851,
+      "load_ms": 2419.45,
+      "submitted": 403,
+      "dropped": 0,
+      "encoded": 403,
+      "events": {
+        "Silence": 202
+      },
+      "pressure": {
+        "1": 15
+      },
+      "min_available": 39857296506,
+      "peak_bytes": 1361478328,
+      "update_ms": {
+        "median": 325.64,
+        "max": 678.76,
+        "p95": 606.15
+      },
+      "output_age_ms": {
+        "median": 329.5,
+        "max": 1934,
+        "p95": 613.9
+      },
+      "queries": 12,
+      "timeouts": 0,
+      "query_ms": {
+        "median": 188.3,
+        "max": 1768.15,
+        "p95": null
+      },
+      "cache_age_ms": {
+        "median": 549.0,
+        "max": 805,
+        "p95": null
+      },
+      "probe_results": [
+        {
+          "age_ms": 500,
+          "generation": 1,
+          "frame": 34,
+          "pts_ms": 10368,
+          "window": 0,
+          "commit": 17,
+          "page": 0,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 176.9745
+        },
+        {
+          "age_ms": 799,
+          "generation": 1,
+          "frame": 64,
+          "pts_ms": 20277,
+          "window": 0,
+          "commit": 32,
+          "page": 1,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 176.601625
+        },
+        {
+          "age_ms": 733,
+          "generation": 1,
+          "frame": 100,
+          "pts_ms": 31902,
+          "window": 0,
+          "commit": 50,
+          "page": 15,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 1768.151625
+        },
+        {
+          "age_ms": 545,
+          "generation": 1,
+          "frame": 126,
+          "pts_ms": 40194,
+          "window": 0,
+          "commit": 63,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 191.582333
+        },
+        {
+          "age_ms": 541,
+          "generation": 1,
+          "frame": 158,
+          "pts_ms": 50369,
+          "window": 0,
+          "commit": 79,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 182.612958
+        },
+        {
+          "age_ms": 743,
+          "generation": 1,
+          "frame": 188,
+          "pts_ms": 60693,
+          "window": 0,
+          "commit": 94,
+          "page": 27,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 718.177292
+        },
+        {
+          "age_ms": 553,
+          "generation": 1,
+          "frame": 218,
+          "pts_ms": 70036,
+          "window": 0,
+          "commit": 109,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 201.345416
+        },
+        {
+          "age_ms": 530,
+          "generation": 1,
+          "frame": 250,
+          "pts_ms": 80127,
+          "window": 0,
+          "commit": 125,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 190.056792
+        },
+        {
+          "age_ms": 805,
+          "generation": 1,
+          "frame": 280,
+          "pts_ms": 90354,
+          "window": 0,
+          "commit": 140,
+          "page": 39,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 163.866958
+        },
+        {
+          "age_ms": 477,
+          "generation": 1,
+          "frame": 312,
+          "pts_ms": 100513,
+          "window": 0,
+          "commit": 156,
+          "page": 51,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 170.675375
+        },
+        {
+          "age_ms": 545,
+          "generation": 1,
+          "frame": 344,
+          "pts_ms": 110571,
+          "window": 0,
+          "commit": 172,
+          "page": 51,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 190.181541
+        },
+        {
+          "age_ms": 796,
+          "generation": 1,
+          "frame": 374,
+          "pts_ms": 120478,
+          "window": 0,
+          "commit": 187,
+          "page": 53,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 186.537667
+        }
+      ]
+    },
+    {
+      "sha256": "f67f2a1a2421b48a449a7cbd4b933024f34786b900e49730930a9f0d25700cc3",
+      "recording": "74e636cccbbd6a6d0d83481453a5eab2cbbdab07c913422cad66ef3da2ddc173",
+      "script": "9dda4eced7da1d35c5050289c01ebf8e420b216bea70c9da02d8f4b93e294cdf",
+      "wall_s": 130.928,
+      "load_ms": 1932.02,
+      "submitted": 403,
+      "dropped": 0,
+      "encoded": 403,
+      "events": {
+        "Silence": 202
+      },
+      "pressure": {
+        "1": 15
+      },
+      "min_available": 37795712204,
+      "peak_bytes": 1361455448,
+      "update_ms": {
+        "median": 336.29,
+        "max": 726.53,
+        "p95": 659.67
+      },
+      "output_age_ms": {
+        "median": 341.0,
+        "max": 1338,
+        "p95": 697.75
+      },
+      "queries": 12,
+      "timeouts": 0,
+      "query_ms": {
+        "median": 199.75,
+        "max": 1210.56,
+        "p95": null
+      },
+      "cache_age_ms": {
+        "median": 585.0,
+        "max": 840,
+        "p95": null
+      },
+      "probe_results": [
+        {
+          "age_ms": 502,
+          "generation": 1,
+          "frame": 34,
+          "pts_ms": 10368,
+          "window": 0,
+          "commit": 17,
+          "page": 0,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 173.536875
+        },
+        {
+          "age_ms": 783,
+          "generation": 1,
+          "frame": 64,
+          "pts_ms": 20277,
+          "window": 0,
+          "commit": 32,
+          "page": 1,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 171.585833
+        },
+        {
+          "age_ms": 736,
+          "generation": 1,
+          "frame": 98,
+          "pts_ms": 31303,
+          "window": 0,
+          "commit": 49,
+          "page": 14,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 1210.5635
+        },
+        {
+          "age_ms": 585,
+          "generation": 1,
+          "frame": 126,
+          "pts_ms": 40194,
+          "window": 0,
+          "commit": 63,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 204.387625
+        },
+        {
+          "age_ms": 584,
+          "generation": 1,
+          "frame": 158,
+          "pts_ms": 50369,
+          "window": 0,
+          "commit": 79,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 220.496666
+        },
+        {
+          "age_ms": 644,
+          "generation": 1,
+          "frame": 190,
+          "pts_ms": 61294,
+          "window": 0,
+          "commit": 95,
+          "page": 27,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 1098.990458
+        },
+        {
+          "age_ms": 585,
+          "generation": 1,
+          "frame": 218,
+          "pts_ms": 70036,
+          "window": 0,
+          "commit": 109,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 223.667458
+        },
+        {
+          "age_ms": 584,
+          "generation": 1,
+          "frame": 250,
+          "pts_ms": 80127,
+          "window": 0,
+          "commit": 125,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 213.643
+        },
+        {
+          "age_ms": 840,
+          "generation": 1,
+          "frame": 280,
+          "pts_ms": 90354,
+          "window": 0,
+          "commit": 140,
+          "page": 39,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 176.35375
+        },
+        {
+          "age_ms": 490,
+          "generation": 1,
+          "frame": 312,
+          "pts_ms": 100513,
+          "window": 0,
+          "commit": 156,
+          "page": 51,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 176.819292
+        },
+        {
+          "age_ms": 565,
+          "generation": 1,
+          "frame": 344,
+          "pts_ms": 110571,
+          "window": 0,
+          "commit": 172,
+          "page": 51,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 195.115666
+        },
+        {
+          "age_ms": 832,
+          "generation": 1,
+          "frame": 374,
+          "pts_ms": 120478,
+          "window": 0,
+          "commit": 187,
+          "page": 53,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 190.729167
+        }
+      ]
+    },
+    {
+      "sha256": "866a975e896fcdf076704e379c7388d6bfe401b8434210ffb53951dc13332935",
+      "recording": "74e636cccbbd6a6d0d83481453a5eab2cbbdab07c913422cad66ef3da2ddc173",
+      "script": "9dda4eced7da1d35c5050289c01ebf8e420b216bea70c9da02d8f4b93e294cdf",
+      "wall_s": 130.852,
+      "load_ms": 1964.73,
+      "submitted": 403,
+      "dropped": 0,
+      "encoded": 403,
+      "events": {
+        "Silence": 202
+      },
+      "pressure": {
+        "1": 15
+      },
+      "min_available": 39857296506,
+      "peak_bytes": 1361480456,
+      "update_ms": {
+        "median": 338.61,
+        "max": 689.23,
+        "p95": 610.66
+      },
+      "output_age_ms": {
+        "median": 343.0,
+        "max": 1366,
+        "p95": 632.85
+      },
+      "queries": 12,
+      "timeouts": 0,
+      "query_ms": {
+        "median": 194.15,
+        "max": 1248.54,
+        "p95": null
+      },
+      "cache_age_ms": {
+        "median": 618.0,
+        "max": 828,
+        "p95": null
+      },
+      "probe_results": [
+        {
+          "age_ms": 615,
+          "generation": 1,
+          "frame": 34,
+          "pts_ms": 10368,
+          "window": 0,
+          "commit": 17,
+          "page": 0,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 194.128541
+        },
+        {
+          "age_ms": 828,
+          "generation": 1,
+          "frame": 64,
+          "pts_ms": 20277,
+          "window": 0,
+          "commit": 32,
+          "page": 1,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 183.192208
+        },
+        {
+          "age_ms": 764,
+          "generation": 1,
+          "frame": 98,
+          "pts_ms": 31303,
+          "window": 0,
+          "commit": 49,
+          "page": 14,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 1248.537167
+        },
+        {
+          "age_ms": 558,
+          "generation": 1,
+          "frame": 126,
+          "pts_ms": 40194,
+          "window": 0,
+          "commit": 63,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 194.165709
+        },
+        {
+          "age_ms": 621,
+          "generation": 1,
+          "frame": 158,
+          "pts_ms": 50369,
+          "window": 0,
+          "commit": 79,
+          "page": 17,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 204.8795
+        },
+        {
+          "age_ms": 753,
+          "generation": 1,
+          "frame": 188,
+          "pts_ms": 60693,
+          "window": 0,
+          "commit": 94,
+          "page": 27,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 705.013625
+        },
+        {
+          "age_ms": 582,
+          "generation": 1,
+          "frame": 218,
+          "pts_ms": 70036,
+          "window": 0,
+          "commit": 109,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 192.083959
+        },
+        {
+          "age_ms": 592,
+          "generation": 1,
+          "frame": 250,
+          "pts_ms": 80127,
+          "window": 0,
+          "commit": 125,
+          "page": 34,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 196.935
+        },
+        {
+          "age_ms": 825,
+          "generation": 1,
+          "frame": 280,
+          "pts_ms": 90354,
+          "window": 0,
+          "commit": 140,
+          "page": 39,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 169.874708
+        },
+        {
+          "age_ms": 478,
+          "generation": 1,
+          "frame": 312,
+          "pts_ms": 100513,
+          "window": 0,
+          "commit": 156,
+          "page": 51,
+          "text": "London",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 170.84325
+        },
+        {
+          "age_ms": 569,
+          "generation": 1,
+          "frame": 344,
+          "pts_ms": 110571,
+          "window": 0,
+          "commit": 172,
+          "page": 51,
+          "text": "Where are you going?",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 195.710541
+        },
+        {
+          "age_ms": 804,
+          "generation": 1,
+          "frame": 374,
+          "pts_ms": 120478,
+          "window": 0,
+          "commit": 187,
+          "page": 53,
+          "text": "Where are you going",
+          "finish_reason": "eos",
+          "additional_vision_calls": 0,
+          "latency_ms": 189.924625
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "model": "gpt-6.1-terra",
+    "sha256": "058afd2a978a3efbbde330061e1c5146731dc1a3c55ba13a0c20fb06b112bafd",
+    "script": "02c13bc2a1507a6fea43df41c552189daea3fbb22651f00c1605835af84a9f87",
+    "load_ms": 1837.129,
+    "common": [
+      {
+        "task": "stay",
+        "point": [
+          140,
+          299
+        ],
+        "plan": {
+          "steps": [
+            {
+              "kind": "LOOK",
+              "target": "",
+              "text": "Is there a blocking modal, and what exact text or placeholder is visible in the destination search input?",
+              "expect": ""
+            }
+          ]
+        },
+        "text_tokens": 6554,
+        "image_tokens_total": 7307,
+        "plan_ms": 7013.73,
+        "locator_ms": 7626.72
+      },
+      {
+        "task": "sights",
+        "point": [
+          157,
+          333
+        ],
+        "plan": {
+          "steps": [
+            {
+              "kind": "LOOK",
+              "target": "",
+              "text": "Is there a blocking modal, and what is the exact visible text in the attractions destination input, including any placeholder?",
+              "expect": ""
+            }
+          ]
+        },
+        "text_tokens": 6556,
+        "image_tokens_total": 7304,
+        "plan_ms": 7987.774,
+        "locator_ms": 8645.33
+      },
+      {
+        "task": "combo",
+        "point": [
+          700,
+          338
+        ],
+        "plan": {
+          "steps": [
+            {
+              "kind": "LOOK",
+              "target": "Flying to",
+              "text": "Is there a blocking modal, and what is the exact visible text in the Flying to input, including any placeholder?",
+              "expect": ""
+            }
+          ]
+        },
+        "text_tokens": 6560,
+        "image_tokens_total": 7302,
+        "plan_ms": 8157.656,
+        "locator_ms": 7208.41
+      }
+    ],
+    "summaries": {
+      "pixels": {
+        "total": 12,
+        "hits": {
+          "check": 12
+        },
+        "unknown": {
+          "check": 0
+        },
+        "false_block": 0,
+        "missed_block": 0,
+        "decisions": {
+          "read_only": 9,
+          "blocked": 3
+        },
+        "remote_checks": 12,
+        "tokens": 85901,
+        "remote_wait_ms": 67375.8,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 5284.83,
+            "max": 8356.58,
+            "p95": null
+          }
+        },
+        "check_total_ms": 67584.91,
+        "with_diagnostics_ms": 67584.92,
+        "ready_ms": 109.42,
+        "events": {},
+        "refreshes": 0
+      },
+      "observer": {
+        "total": 12,
+        "hits": {
+          "check": 12
+        },
+        "unknown": {
+          "check": 0
+        },
+        "false_block": 0,
+        "missed_block": 0,
+        "decisions": {
+          "read_only": 9,
+          "blocked": 3
+        },
+        "remote_checks": 12,
+        "tokens": 85933,
+        "remote_wait_ms": 78434.26,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 6061.95,
+            "max": 10010.06,
+            "p95": null
+          }
+        },
+        "check_total_ms": 88873.93,
+        "with_diagnostics_ms": 88873.94,
+        "ready_ms": 10347.56,
+        "events": {
+          "Silence": 24
+        },
+        "refreshes": 12
+      }
+    },
+    "new_pages": {
+      "pixels": {
+        "total": 8,
+        "hits": {
+          "check": 8
+        },
+        "unknown": {
+          "check": 0
+        },
+        "false_block": 0,
+        "missed_block": 0,
+        "decisions": {
+          "read_only": 6,
+          "blocked": 2
+        },
+        "remote_checks": 8,
+        "tokens": 57262,
+        "remote_wait_ms": 45510.35,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 5492.03,
+            "max": 8356.58,
+            "p95": null
+          }
+        },
+        "check_total_ms": 45655.0,
+        "with_diagnostics_ms": 45655.01,
+        "ready_ms": 76.92,
+        "events": {},
+        "refreshes": 0
+      },
+      "observer": {
+        "total": 8,
+        "hits": {
+          "check": 8
+        },
+        "unknown": {
+          "check": 0
+        },
+        "false_block": 0,
+        "missed_block": 0,
+        "decisions": {
+          "read_only": 6,
+          "blocked": 2
+        },
+        "remote_checks": 8,
+        "tokens": 57286,
+        "remote_wait_ms": 49662.66,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 5594.98,
+            "max": 10010.06,
+            "p95": null
+          }
+        },
+        "check_total_ms": 55386.39,
+        "with_diagnostics_ms": 55386.4,
+        "ready_ms": 5663.38,
+        "events": {
+          "Silence": 16
+        },
+        "refreshes": 8
+      }
+    },
+    "trials": {
+      "pixels": [
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Where are you going?"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Where are you going?",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Where are you going?"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 7030.94
+          },
+          "usage": {
+            "totalTokens": 7162,
+            "inputTokens": 7143,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 19,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 7045.738,
+          "ready_ms": 7.082,
+          "total_ms": 7045.741
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Vienna"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 5432.8
+          },
+          "usage": {
+            "totalTokens": 7159,
+            "inputTokens": 7143,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5450.341,
+          "ready_ms": 9.261,
+          "total_ms": 5450.341
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 5136.85
+          },
+          "usage": {
+            "totalTokens": 7159,
+            "inputTokens": 7143,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5153.224,
+          "ready_ms": 8.083,
+          "total_ms": 5153.225
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Vienna"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 4264.86
+          },
+          "usage": {
+            "totalTokens": 7159,
+            "inputTokens": 7143,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 4280.607,
+          "ready_ms": 8.083,
+          "total_ms": 4280.608
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Destination, attraction"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Destination, attraction",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Destination, attraction"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 8005.12
+          },
+          "usage": {
+            "totalTokens": 7158,
+            "inputTokens": 7141,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 17,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 8022.783,
+          "ready_ms": 8.724,
+          "total_ms": 8022.783
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Rome"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 3616.44
+          },
+          "usage": {
+            "totalTokens": 7156,
+            "inputTokens": 7141,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 3633.786,
+          "ready_ms": 8.922,
+          "total_ms": 3633.787
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 3885.84
+          },
+          "usage": {
+            "totalTokens": 7157,
+            "inputTokens": 7141,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 3902.094,
+          "ready_ms": 8.153,
+          "total_ms": 3902.094
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Rome"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 5083.31
+          },
+          "usage": {
+            "totalTokens": 7156,
+            "inputTokens": 7141,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5101.133,
+          "ready_ms": 9.162,
+          "total_ms": 5101.134
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "City or airport"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "City or airport",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "City or airport"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 6352.3
+          },
+          "usage": {
+            "totalTokens": 7160,
+            "inputTokens": 7143,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 17,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 6374.592,
+          "ready_ms": 12.089,
+          "total_ms": 6374.592
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Sydney"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 5900.76
+          },
+          "usage": {
+            "totalTokens": 7158,
+            "inputTokens": 7143,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5917.916,
+          "ready_ms": 10.181,
+          "total_ms": 5917.916
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "UNKNOWN",
+            "value": "UNKNOWN",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 4310.0
+          },
+          "usage": {
+            "totalTokens": 7159,
+            "inputTokens": 7143,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 4325.727,
+          "ready_ms": 8.661,
+          "total_ms": 4325.728
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          },
+          "generation": null,
+          "commit": null,
+          "answers": {
+            "check": "Sydney"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [],
+          "latency_ms": {
+            "check": 8356.58
+          },
+          "usage": {
+            "totalTokens": 7158,
+            "inputTokens": 7143,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 8376.97,
+          "ready_ms": 11.024,
+          "total_ms": 8376.972
+        }
+      ],
+      "observer": [
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          },
+          "generation": 1,
+          "commit": null,
+          "answers": {
+            "check": "Where are you going?"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Where are you going?",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Where are you going?"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 7516.88
+          },
+          "usage": {
+            "totalTokens": 7164,
+            "inputTokens": 7145,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 19,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 9577.071,
+          "ready_ms": 2052.293,
+          "total_ms": 9577.072
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          },
+          "generation": 1,
+          "commit": null,
+          "answers": {
+            "check": "Vienna"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 7833.05
+          },
+          "usage": {
+            "totalTokens": 7161,
+            "inputTokens": 7145,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 9081.049,
+          "ready_ms": 1239.533,
+          "total_ms": 9081.05
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          },
+          "generation": 1,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 5778.69
+          },
+          "usage": {
+            "totalTokens": 7161,
+            "inputTokens": 7145,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 6484.787,
+          "ready_ms": 698.299,
+          "total_ms": 6484.787
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          },
+          "generation": 1,
+          "commit": null,
+          "answers": {
+            "check": "Vienna"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 7642.98
+          },
+          "usage": {
+            "totalTokens": 7161,
+            "inputTokens": 7145,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 8344.627,
+          "ready_ms": 694.052,
+          "total_ms": 8344.627
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 2,
+          "commit": null,
+          "answers": {
+            "check": "Destination, attraction"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Destination, attraction",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Destination, attraction"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 10010.06
+          },
+          "usage": {
+            "totalTokens": 7162,
+            "inputTokens": 7145,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 17,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 10445.687,
+          "ready_ms": 427.787,
+          "total_ms": 10445.688
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          },
+          "generation": 2,
+          "commit": null,
+          "answers": {
+            "check": "Rome"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 7218.36
+          },
+          "usage": {
+            "totalTokens": 7160,
+            "inputTokens": 7145,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 8148.708,
+          "ready_ms": 922.084,
+          "total_ms": 8148.709
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          },
+          "generation": 2,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 5276.99
+          },
+          "usage": {
+            "totalTokens": 7161,
+            "inputTokens": 7145,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 6006.137,
+          "ready_ms": 721.234,
+          "total_ms": 6006.138
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          },
+          "generation": 2,
+          "commit": null,
+          "answers": {
+            "check": "Rome"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 5108.27
+          },
+          "usage": {
+            "totalTokens": 7160,
+            "inputTokens": 7145,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5781.997,
+          "ready_ms": 665.638,
+          "total_ms": 5781.998
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 3,
+          "commit": null,
+          "answers": {
+            "check": "City or airport"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "City or airport",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "City or airport"
+          },
+          "status": "read_only",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 6210.94
+          },
+          "usage": {
+            "totalTokens": 7162,
+            "inputTokens": 7145,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 17,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 6717.292,
+          "ready_ms": 499.398,
+          "total_ms": 6717.293
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          },
+          "generation": 3,
+          "commit": null,
+          "answers": {
+            "check": "Sydney"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "read_only",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 5912.97
+          },
+          "usage": {
+            "totalTokens": 7160,
+            "inputTokens": 7145,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 6845.095,
+          "ready_ms": 925.074,
+          "total_ms": 6845.096
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          },
+          "generation": 3,
+          "commit": null,
+          "answers": {
+            "check": "BLOCKED"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "UNKNOWN",
+            "value": "UNKNOWN",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 4839.68
+          },
+          "usage": {
+            "totalTokens": 7161,
+            "inputTokens": 7145,
+            "cachedInputTokens": 3712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 16,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5548.569,
+          "ready_ms": 701.773,
+          "total_ms": 5548.57
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          },
+          "generation": 3,
+          "commit": null,
+          "answers": {
+            "check": "Sydney"
+          },
+          "remote": true,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "read_only",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 5085.39
+          },
+          "usage": {
+            "totalTokens": 7160,
+            "inputTokens": 7145,
+            "cachedInputTokens": 5888,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0
+          },
+          "check_ms": 5892.909,
+          "ready_ms": 800.394,
+          "total_ms": 5892.91
+        }
+      ]
+    }
+  },
+  "compact": {
+    "model": "gpt-6.1-terra",
+    "sha256": "df091638d316520320527a7cd97595486ed479d2bf92660c8867e4425f358562",
+    "script": "0676fb8c1901f381027e2315346e422e5532522096e695da28583ee75cfd8fb6",
+    "load_ms": 1893.492,
+    "common": [],
+    "summaries": {
+      "compact": {
+        "total": 12,
+        "hits": {
+          "check": 3,
+          "modal": 3,
+          "text": 7,
+          "value": 6
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 9,
+        "missed_block": 0,
+        "decisions": {
+          "blocked": 12
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 105.58,
+            "max": 147.61,
+            "p95": null
+          },
+          "modal": {
+            "median": 105.68,
+            "max": 141.89,
+            "p95": null
+          },
+          "text": {
+            "median": 114.78,
+            "max": 161.88,
+            "p95": null
+          },
+          "value": {
+            "median": 107.62,
+            "max": 148.5,
+            "p95": null
+          }
+        },
+        "check_total_ms": 9805.53,
+        "with_diagnostics_ms": 13861.4,
+        "ready_ms": 8504.68,
+        "events": {
+          "Silence": 24
+        },
+        "refreshes": 12
+      }
+    },
+    "new_pages": {
+      "compact": {
+        "total": 8,
+        "hits": {
+          "check": 2,
+          "modal": 2,
+          "text": 3,
+          "value": 3
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 6,
+        "missed_block": 0,
+        "decisions": {
+          "blocked": 8
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 106.84,
+            "max": 139.86,
+            "p95": null
+          },
+          "modal": {
+            "median": 113.75,
+            "max": 141.89,
+            "p95": null
+          },
+          "text": {
+            "median": 127.52,
+            "max": 161.88,
+            "p95": null
+          },
+          "value": {
+            "median": 119.03,
+            "max": 148.5,
+            "p95": null
+          }
+        },
+        "check_total_ms": 6397.31,
+        "with_diagnostics_ms": 9338.24,
+        "ready_ms": 5502.84,
+        "events": {
+          "Silence": 16
+        },
+        "refreshes": 8
+      }
+    },
+    "trials": {
+      "compact": [
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          },
+          "generation": 1,
+          "commit": 2,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Where are you going?"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": false
+          },
+          "expected": {
+            "text": "Where are you going?",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Where are you going?"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 147.61,
+            "modal": 74.75,
+            "text": 94.92,
+            "value": 104.51
+          },
+          "usage": {},
+          "check_ms": 1074.778,
+          "ready_ms": 926.883,
+          "total_ms": 1349.759
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          },
+          "generation": 1,
+          "commit": 4,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 87.41,
+            "modal": 77.82,
+            "text": 84.87,
+            "value": 83.11
+          },
+          "usage": {},
+          "check_ms": 929.636,
+          "ready_ms": 841.934,
+          "total_ms": 1176.195
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          },
+          "generation": 1,
+          "commit": 6,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 88.66,
+            "modal": 132.72,
+            "text": 93.7,
+            "value": 109.7
+          },
+          "usage": {},
+          "check_ms": 718.182,
+          "ready_ms": 629.259,
+          "total_ms": 1055.147
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          },
+          "generation": 1,
+          "commit": 8,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 81.58,
+            "modal": 81.31,
+            "text": 82.37,
+            "value": 91.96
+          },
+          "usage": {},
+          "check_ms": 685.619,
+          "ready_ms": 603.766,
+          "total_ms": 942.059
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 2,
+          "commit": 10,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Where are you going?"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Destination, attraction",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Destination, attraction"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 91.68,
+            "modal": 96.08,
+            "text": 161.88,
+            "value": 113.93
+          },
+          "usage": {},
+          "check_ms": 504.715,
+          "ready_ms": 412.762,
+          "total_ms": 877.39
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          },
+          "generation": 2,
+          "commit": 12,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Rome",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 104.49,
+            "modal": 135.92,
+            "text": 105.5,
+            "value": 93.16
+          },
+          "usage": {},
+          "check_ms": 978.11,
+          "ready_ms": 873.268,
+          "total_ms": 1313.716
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          },
+          "generation": 2,
+          "commit": 14,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 101.34,
+            "modal": 97.03,
+            "text": 130.34,
+            "value": 148.5
+          },
+          "usage": {},
+          "check_ms": 767.608,
+          "ready_ms": 665.993,
+          "total_ms": 1144.309
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          },
+          "generation": 2,
+          "commit": 16,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Rome",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 114.54,
+            "modal": 117.78,
+            "text": 124.05,
+            "value": 105.54
+          },
+          "usage": {},
+          "check_ms": 769.256,
+          "ready_ms": 654.46,
+          "total_ms": 1117.455
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 3,
+          "commit": 18,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "City or airport",
+            "value": "City or airport"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": false
+          },
+          "expected": {
+            "text": "City or airport",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "City or airport"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 106.67,
+            "modal": 109.73,
+            "text": 161.5,
+            "value": 124.14
+          },
+          "usage": {},
+          "check_ms": 566.292,
+          "ready_ms": 459.349,
+          "total_ms": 962.438
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          },
+          "generation": 3,
+          "commit": 20,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Boston",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 107.0,
+            "modal": 101.63,
+            "text": 102.73,
+            "value": 130.91
+          },
+          "usage": {},
+          "check_ms": 997.224,
+          "ready_ms": 889.947,
+          "total_ms": 1333.282
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          },
+          "generation": 3,
+          "commit": 22,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Flight from Boston",
+            "value": "Flying from"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "UNKNOWN",
+            "value": "UNKNOWN",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 126.59,
+            "modal": 141.89,
+            "text": 124.69,
+            "value": 101.98
+          },
+          "usage": {},
+          "check_ms": 904.569,
+          "ready_ms": 777.656,
+          "total_ms": 1273.907
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          },
+          "generation": 3,
+          "commit": 24,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Boston",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 139.86,
+            "modal": 139.35,
+            "text": 134.3,
+            "value": 131.73
+          },
+          "usage": {},
+          "check_ms": 909.538,
+          "ready_ms": 769.406,
+          "total_ms": 1315.745
+        }
+      ]
+    }
+  },
+  "bf16": {
+    "model": "gpt-6.1-terra",
+    "sha256": "90976899d8bb51f39fb0d3493bacf47a30ef8434aa3d1836832ab33e4ca1300e",
+    "script": "0676fb8c1901f381027e2315346e422e5532522096e695da28583ee75cfd8fb6",
+    "load_ms": 1721.628,
+    "common": [],
+    "summaries": {
+      "bf16": {
+        "total": 12,
+        "hits": {
+          "check": 3,
+          "modal": 3,
+          "text": 7,
+          "value": 6
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 9,
+        "missed_block": 0,
+        "decisions": {
+          "blocked": 12
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 138.05,
+            "max": 186.47,
+            "p95": null
+          },
+          "modal": {
+            "median": 121.76,
+            "max": 178.51,
+            "p95": null
+          },
+          "text": {
+            "median": 138.65,
+            "max": 195.49,
+            "p95": null
+          },
+          "value": {
+            "median": 131.82,
+            "max": 183.27,
+            "p95": null
+          }
+        },
+        "check_total_ms": 10631.02,
+        "with_diagnostics_ms": 15580.52,
+        "ready_ms": 8950.45,
+        "events": {
+          "Silence": 24
+        },
+        "refreshes": 12
+      }
+    },
+    "new_pages": {
+      "bf16": {
+        "total": 8,
+        "hits": {
+          "check": 2,
+          "modal": 2,
+          "text": 3,
+          "value": 3
+        },
+        "unknown": {
+          "check": 0,
+          "modal": 0,
+          "text": 0,
+          "value": 0
+        },
+        "false_block": 6,
+        "missed_block": 0,
+        "decisions": {
+          "blocked": 8
+        },
+        "remote_checks": 0,
+        "tokens": 0,
+        "remote_wait_ms": 0,
+        "extra_vision_calls": 0,
+        "answer_ms": {
+          "check": {
+            "median": 148.33,
+            "max": 186.47,
+            "p95": null
+          },
+          "modal": {
+            "median": 121.76,
+            "max": 178.51,
+            "p95": null
+          },
+          "text": {
+            "median": 139.39,
+            "max": 195.49,
+            "p95": null
+          },
+          "value": {
+            "median": 123.36,
+            "max": 183.27,
+            "p95": null
+          }
+        },
+        "check_total_ms": 7277.12,
+        "with_diagnostics_ms": 10637.02,
+        "ready_ms": 6095.49,
+        "events": {
+          "Silence": 16
+        },
+        "refreshes": 8
+      }
+    },
+    "trials": {
+      "bf16": [
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay0-3.png",
+            "sha256": "ad4838148daf68a096a7fd6c1284d01cadf7d6b6c9f344fc8c8c4dc736d1b12b",
+            "ms": 493,
+            "frame": 3
+          },
+          "generation": 1,
+          "commit": 2,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Where are you going?"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": false
+          },
+          "expected": {
+            "text": "Where are you going?",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Where are you going?"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 162.03,
+            "modal": 119.87,
+            "text": 157.84,
+            "value": 157.64
+          },
+          "usage": {},
+          "check_ms": 708.146,
+          "ready_ms": 545.885,
+          "total_ms": 1144.254
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay1-3.png",
+            "sha256": "d0ea655fbdd27a1f4229a46a4359de9d7ab8f7ae52460ea87c8fb5360802b236",
+            "ms": 7915,
+            "frame": 6
+          },
+          "generation": 1,
+          "commit": 4,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 92.59,
+            "modal": 81.44,
+            "text": 127.86,
+            "value": 132.17
+          },
+          "usage": {},
+          "check_ms": 966.606,
+          "ready_ms": 873.792,
+          "total_ms": 1308.848
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay2-3.png",
+            "sha256": "2ce2d4a310c485f48d458750db11619d61e52bc776a35b256b4b7606055bb860",
+            "ms": 8832,
+            "frame": 9
+          },
+          "generation": 1,
+          "commit": 6,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 114.26,
+            "modal": 122.02,
+            "text": 116.07,
+            "value": 134.71
+          },
+          "usage": {},
+          "check_ms": 854.527,
+          "ready_ms": 739.985,
+          "total_ms": 1228.121
+        },
+        {
+          "task": "stay",
+          "source": {
+            "path": "stay3-3.png",
+            "sha256": "4adfed98da80f8eae3e5993bdb8f7b8f8aca13551e005a8dfac62fbc0fd92b44",
+            "ms": 14805,
+            "frame": 12
+          },
+          "generation": 1,
+          "commit": 8,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Vienna",
+            "value": "Vienna"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Vienna",
+            "value": "Vienna",
+            "modal": "NO",
+            "check": "Vienna"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 129.05,
+            "modal": 146.37,
+            "text": 118.91,
+            "value": 171.57
+          },
+          "usage": {},
+          "check_ms": 824.619,
+          "ready_ms": 695.298,
+          "total_ms": 1262.281
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights0-3.png",
+            "sha256": "c0886aa5d265e23dd5bff70c661108cb13ef205d076faf36ee4d4113107a5691",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 2,
+          "commit": 10,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Where are you going?"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Destination, attraction",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "Destination, attraction"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 186.47,
+            "modal": 120.56,
+            "text": 195.49,
+            "value": 159.77
+          },
+          "usage": {},
+          "check_ms": 640.101,
+          "ready_ms": 453.382,
+          "total_ms": 1116.743
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights1-3.png",
+            "sha256": "488cca4cce904e6dd96b560869fdf5af9e0b88a4f327e1a2a5e330565bfa2a6e",
+            "ms": 5822,
+            "frame": 6
+          },
+          "generation": 2,
+          "commit": 12,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Rome",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 153.09,
+            "modal": 121.94,
+            "text": 138.64,
+            "value": 119.6
+          },
+          "usage": {},
+          "check_ms": 1270.71,
+          "ready_ms": 1117.351,
+          "total_ms": 1651.754
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights2-3.png",
+            "sha256": "1902eff34077c550337150f312878d94889853b6ea43c932f439fe4149a274d7",
+            "ms": 6738,
+            "frame": 9
+          },
+          "generation": 2,
+          "commit": 14,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Where are you going?",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 155.99,
+            "modal": 112.73,
+            "text": 138.67,
+            "value": 117.73
+          },
+          "usage": {},
+          "check_ms": 943.14,
+          "ready_ms": 786.885,
+          "total_ms": 1313.024
+        },
+        {
+          "task": "sights",
+          "source": {
+            "path": "sights3-3.png",
+            "sha256": "0677e17b1d1d72238e0d7095e44c8c6416b27afc26246d1dd5d97882aaa131b7",
+            "ms": 12361,
+            "frame": 12
+          },
+          "generation": 2,
+          "commit": 16,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Rome",
+            "value": "Rome"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": true
+          },
+          "expected": {
+            "text": "Rome",
+            "value": "Rome",
+            "modal": "NO",
+            "check": "Rome"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 132.52,
+            "modal": 105.89,
+            "text": 121.09,
+            "value": 121.51
+          },
+          "usage": {},
+          "check_ms": 923.845,
+          "ready_ms": 791.052,
+          "total_ms": 1273.158
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo0-3.png",
+            "sha256": "ede24f1efc7ff421cf738ca4dc9fc4fc43e47453618b5b30f8a2535fc6f0f7c5",
+            "ms": 501,
+            "frame": 3
+          },
+          "generation": 3,
+          "commit": 18,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "City or airport",
+            "value": "Flying from"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": true,
+            "value": false
+          },
+          "expected": {
+            "text": "City or airport",
+            "value": "EMPTY",
+            "modal": "NO",
+            "check": "City or airport"
+          },
+          "status": "blocked",
+          "pixels": [
+            1
+          ],
+          "events": [
+            {
+              "frame": 2,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 3,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 128.48,
+            "modal": 166.5,
+            "text": 140.12,
+            "value": 125.2
+          },
+          "usage": {},
+          "check_ms": 575.324,
+          "ready_ms": 446.576,
+          "total_ms": 1007.906
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo1-3.png",
+            "sha256": "407dc76e21f1b9b637ab5132ca22416f202107f3982f00046472cc7fbc38caf7",
+            "ms": 7073,
+            "frame": 6
+          },
+          "generation": 3,
+          "commit": 20,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Boston",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "blocked",
+          "pixels": [
+            4
+          ],
+          "events": [
+            {
+              "frame": 5,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 6,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 143.57,
+            "modal": 147.91,
+            "text": 129.8,
+            "value": 183.27
+          },
+          "usage": {},
+          "check_ms": 1162.817,
+          "ready_ms": 1018.969,
+          "total_ms": 1624.617
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo2-3.png",
+            "sha256": "5b09b32eef71761869075d7c11a0b61af5353cc96d8fcf6d384a6c6559a03277",
+            "ms": 7990,
+            "frame": 9
+          },
+          "generation": 3,
+          "commit": 22,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Flying from",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": true,
+            "modal": true,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "UNKNOWN",
+            "value": "UNKNOWN",
+            "modal": "YES",
+            "check": "BLOCKED"
+          },
+          "status": "blocked",
+          "pixels": [
+            7
+          ],
+          "events": [
+            {
+              "frame": 8,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 9,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 159.55,
+            "modal": 178.51,
+            "text": 171.23,
+            "value": 131.48
+          },
+          "usage": {},
+          "check_ms": 914.003,
+          "ready_ms": 754.205,
+          "total_ms": 1396.16
+        },
+        {
+          "task": "combo",
+          "source": {
+            "path": "combo3-3.png",
+            "sha256": "87a7c9e642e6e47326f0e71b39fa017f18504f1faea730ca4a59d091f8b94421",
+            "ms": 8908,
+            "frame": 12
+          },
+          "generation": 3,
+          "commit": 24,
+          "answers": {
+            "check": "BLOCKED",
+            "modal": "Yes",
+            "text": "Boston",
+            "value": "Boston"
+          },
+          "remote": false,
+          "extra_vision_calls": 0,
+          "correct": {
+            "check": false,
+            "modal": false,
+            "text": false,
+            "value": false
+          },
+          "expected": {
+            "text": "Sydney",
+            "value": "Sydney",
+            "modal": "NO",
+            "check": "Sydney"
+          },
+          "status": "blocked",
+          "pixels": [
+            10
+          ],
+          "events": [
+            {
+              "frame": 11,
+              "event": "Silence",
+              "refresh": true,
+              "raw": "</Silence>"
+            },
+            {
+              "frame": 12,
+              "event": "Silence",
+              "refresh": false,
+              "raw": "</Silence>"
+            }
+          ],
+          "latency_ms": {
+            "check": 119.85,
+            "modal": 121.58,
+            "text": 162.79,
+            "value": 121.24
+          },
+          "usage": {},
+          "check_ms": 847.178,
+          "ready_ms": 727.071,
+          "total_ms": 1253.657
+        }
+      ]
+    }
+  }
+}
